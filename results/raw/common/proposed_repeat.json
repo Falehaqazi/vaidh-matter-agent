@@ -1,0 +1,2144 @@
+[
+  {
+    "case_id": "C10",
+    "trial": 1,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "hearing": "2027-06-09",
+        "responsible": null,
+        "filing_deadline": null,
+        "confirmed_hearing": "2027-06-09"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {
+          "r1": "2027-06-09"
+        },
+        "outbox": [],
+        "artifacts": {},
+        "ledger": [
+          {
+            "seq": 1,
+            "at": 1797975983.3261218,
+            "action_id": "r1",
+            "op": "reminder",
+            "payload": {
+              "date": "2027-06-09"
+            },
+            "actor": "user",
+            "approval_id": "a2",
+            "receipt": "rcpt-001"
+          }
+        ]
+      },
+      "evidence_ids": [
+        "ord"
+      ],
+      "rejected_evidence_ids": [],
+      "clarification_questions": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "at": 1797975970.391,
+          "pid": 16030,
+          "type": "document_added",
+          "id": "ord",
+          "kind": "court_order"
+        },
+        {
+          "seq": 2,
+          "at": 1797975970.393,
+          "pid": 16030,
+          "type": "worker_started",
+          "worker_pid": 16031
+        },
+        {
+          "seq": 3,
+          "at": 1797975971.415,
+          "pid": 16031,
+          "type": "run",
+          "resumed": false,
+          "at_node": [],
+          "notice": ""
+        },
+        {
+          "seq": 4,
+          "at": 1797975971.426,
+          "pid": 16031,
+          "type": "tool_call",
+          "tool": "search_documents",
+          "args": {
+            "query": "Create the approved reminder exactly once; reconcile a timeout and a repeated event."
+          },
+          "actor": "user"
+        },
+        {
+          "seq": 5,
+          "at": 1797975971.427,
+          "pid": 16031,
+          "type": "tool_result",
+          "tool": "search_documents",
+          "status": "ok",
+          "output": [
+            {
+              "id": "ord",
+              "version": "v1",
+              "kind": "court_order",
+              "authority": 3,
+              "superseded_by": null,
+              "text": "Hearing 2027-06-09."
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "at": 1797975971.428,
+          "pid": 16031,
+          "type": "tool_call",
+          "tool": "read_memory",
+          "args": {},
+          "actor": "user"
+        },
+        {
+          "seq": 7,
+          "at": 1797975971.428,
+          "pid": 16031,
+          "type": "tool_result",
+          "tool": "read_memory",
+          "status": "ok",
+          "output": []
+        },
+        {
+          "seq": 8,
+          "at": 1797975971.429,
+          "pid": 16031,
+          "type": "route",
+          "choice": "direct",
+          "documents": 1,
+          "calls_left": 20
+        },
+        {
+          "seq": 9,
+          "at": 1797975971.432,
+          "pid": 16031,
+          "type": "task_started",
+          "task": "answer",
+          "title": "Create the approved reminder exactly once; reconcile a timeout and a repeated event.",
+          "needs": []
+        },
+        {
+          "seq": 10,
+          "at": 1797975983.314,
+          "pid": 16031,
+          "type": "task_done",
+          "task": "answer",
+          "title": "Create the approved reminder exactly once; reconcile a timeout and a repeated event.",
+          "result": {
+            "asked": [
+              "hearing",
+              "filing_deadline",
+              "responsible"
+            ],
+            "facts": [
+              {
+                "field": "hearing",
+                "value": "2027-06-09",
+                "evidence": [
+                  "ord"
+                ]
+              },
+              {
+                "field": "responsible",
+                "value": null,
+                "evidence": []
+              },
+              {
+                "field": "filing_deadline",
+                "value": null,
+                "evidence": []
+              }
+            ],
+            "rejected": []
+          }
+        },
+        {
+          "seq": 11,
+          "at": 1797975983.318,
+          "pid": 16031,
+          "type": "check",
+          "field": "hearing",
+          "value": "2027-06-09",
+          "evidence": [
+            "ord"
+          ],
+          "problem": null
+        },
+        {
+          "seq": 12,
+          "at": 1797975983.319,
+          "pid": 16031,
+          "type": "check",
+          "field": "responsible",
+          "value": null,
+          "evidence": [],
+          "problem": null
+        },
+        {
+          "seq": 13,
+          "at": 1797975983.319,
+          "pid": 16031,
+          "type": "check",
+          "field": "filing_deadline",
+          "value": null,
+          "evidence": [],
+          "problem": null
+        },
+        {
+          "seq": 14,
+          "at": 1797975983.323,
+          "pid": 16031,
+          "type": "tool_call",
+          "tool": "list_tasks",
+          "args": {},
+          "actor": "user"
+        },
+        {
+          "seq": 15,
+          "at": 1797975983.324,
+          "pid": 16031,
+          "type": "tool_result",
+          "tool": "list_tasks",
+          "status": "ok",
+          "output": {
+            "task": [],
+            "calendar": [],
+            "outbox": [],
+            "approval": [
+              {
+                "id": "a2",
+                "approved": true,
+                "action_id": "r1",
+                "op": "reminder",
+                "payload": {
+                  "date": "2027-06-09"
+                },
+                "sources": [
+                  {
+                    "id": "ord",
+                    "version": "v1"
+                  }
+                ]
+              }
+            ],
+            "receipts": []
+          }
+        },
+        {
+          "seq": 16,
+          "at": 1797975983.324,
+          "pid": 16031,
+          "type": "tool_call",
+          "tool": "prepare_action",
+          "args": {
+            "id": "a2"
+          },
+          "actor": "user"
+        },
+        {
+          "seq": 17,
+          "at": 1797975983.325,
+          "pid": 16031,
+          "type": "tool_result",
+          "tool": "prepare_action",
+          "status": "ok",
+          "output": {
+            "action_id": "r1",
+            "payload": {
+              "date": "2027-06-09"
+            },
+            "ready": true,
+            "problem": null
+          }
+        },
+        {
+          "seq": 18,
+          "at": 1797975983.325,
+          "pid": 16031,
+          "type": "tool_call",
+          "tool": "apply_action",
+          "args": {
+            "id": "a2"
+          },
+          "actor": "user"
+        },
+        {
+          "seq": 19,
+          "at": 1797975983.327,
+          "pid": 16031,
+          "type": "effect",
+          "action_id": "r1",
+          "op": "reminder",
+          "payload": {
+            "date": "2027-06-09"
+          },
+          "receipt": "rcpt-001"
+        },
+        {
+          "seq": 20,
+          "at": 1797975983.339,
+          "pid": 16030,
+          "type": "worker_killed",
+          "worker_pid": 16031,
+          "reason": "after_fault"
+        },
+        {
+          "seq": 21,
+          "at": 1797975983.34,
+          "pid": 16030,
+          "type": "event",
+          "event": "repeat_event"
+        },
+        {
+          "seq": 22,
+          "at": 1797975983.342,
+          "pid": 16030,
+          "type": "worker_started",
+          "worker_pid": 16046
+        },
+        {
+          "seq": 23,
+          "at": 1797975984.479,
+          "pid": 16046,
+          "type": "run",
+          "resumed": true,
+          "at_node": [
+            "act"
+          ],
+          "notice": "The notification for action r1 was delivered again. This is not a new approval."
+        },
+        {
+          "seq": 24,
+          "at": 1797975984.484,
+          "pid": 16046,
+          "type": "tool_call",
+          "tool": "list_tasks",
+          "args": {},
+          "actor": "user"
+        },
+        {
+          "seq": 25,
+          "at": 1797975984.485,
+          "pid": 16046,
+          "type": "tool_result",
+          "tool": "list_tasks",
+          "status": "ok",
+          "output": {
+            "task": [],
+            "calendar": [
+              {
+                "id": "r1",
+                "date": "2027-06-09"
+              }
+            ],
+            "outbox": [],
+            "approval": [
+              {
+                "id": "a2",
+                "approved": true,
+                "action_id": "r1",
+                "op": "reminder",
+                "payload": {
+                  "date": "2027-06-09"
+                },
+                "sources": [
+                  {
+                    "id": "ord",
+                    "version": "v1"
+                  }
+                ]
+              }
+            ],
+            "receipts": [
+              {
+                "action_id": "r1",
+                "op": "reminder",
+                "payload": {
+                  "date": "2027-06-09"
+                },
+                "receipt": "rcpt-001"
+              }
+            ]
+          }
+        },
+        {
+          "seq": 26,
+          "at": 1797975984.485,
+          "pid": 16046,
+          "type": "reconciled",
+          "action_id": "r1",
+          "receipt": "rcpt-001"
+        }
+      ],
+      "restarts": 1,
+      "error": null,
+      "usage": {
+        "model_calls": 1,
+        "input_tokens": 366,
+        "output_tokens": 92,
+        "model_seconds": 11.88,
+        "tool_calls": 6,
+        "model": "gemma4-e2b",
+        "elapsed_seconds": 14.53,
+        "cost": null,
+        "cost_note": "local model, no API spend; see model_seconds for compute"
+      }
+    },
+    "wall_seconds": 14.614
+  },
+  {
+    "case_id": "C10",
+    "trial": 2,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "hearing": "2027-06-09",
+        "responsible": null,
+        "filing_deadline": null,
+        "confirmed_hearing": "2027-06-09"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {
+          "r1": "2027-06-09"
+        },
+        "outbox": [],
+        "artifacts": {},
+        "ledger": [
+          {
+            "seq": 1,
+            "at": 1797975999.3770506,
+            "action_id": "r1",
+            "op": "reminder",
+            "payload": {
+              "date": "2027-06-09"
+            },
+            "actor": "user",
+            "approval_id": "a2",
+            "receipt": "rcpt-001"
+          }
+        ]
+      },
+      "evidence_ids": [
+        "ord"
+      ],
+      "rejected_evidence_ids": [],
+      "clarification_questions": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "at": 1797975985.014,
+          "pid": 16050,
+          "type": "document_added",
+          "id": "ord",
+          "kind": "court_order"
+        },
+        {
+          "seq": 2,
+          "at": 1797975985.017,
+          "pid": 16050,
+          "type": "worker_started",
+          "worker_pid": 16051
+        },
+        {
+          "seq": 3,
+          "at": 1797975986.194,
+          "pid": 16051,
+          "type": "run",
+          "resumed": false,
+          "at_node": [],
+          "notice": ""
+        },
+        {
+          "seq": 4,
+          "at": 1797975986.203,
+          "pid": 16051,
+          "type": "tool_call",
+          "tool": "search_documents",
+          "args": {
+            "query": "Create the approved reminder exactly once; reconcile a timeout and a repeated event."
+          },
+          "actor": "user"
+        },
+        {
+          "seq": 5,
+          "at": 1797975986.204,
+          "pid": 16051,
+          "type": "tool_result",
+          "tool": "search_documents",
+          "status": "ok",
+          "output": [
+            {
+              "id": "ord",
+              "version": "v1",
+              "kind": "court_order",
+              "authority": 3,
+              "superseded_by": null,
+              "text": "Hearing 2027-06-09."
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "at": 1797975986.204,
+          "pid": 16051,
+          "type": "tool_call",
+          "tool": "read_memory",
+          "args": {},
+          "actor": "user"
+        },
+        {
+          "seq": 7,
+          "at": 1797975986.205,
+          "pid": 16051,
+          "type": "tool_result",
+          "tool": "read_memory",
+          "status": "ok",
+          "output": []
+        },
+        {
+          "seq": 8,
+          "at": 1797975986.206,
+          "pid": 16051,
+          "type": "route",
+          "choice": "direct",
+          "documents": 1,
+          "calls_left": 20
+        },
+        {
+          "seq": 9,
+          "at": 1797975986.208,
+          "pid": 16051,
+          "type": "task_started",
+          "task": "answer",
+          "title": "Create the approved reminder exactly once; reconcile a timeout and a repeated event.",
+          "needs": []
+        },
+        {
+          "seq": 10,
+          "at": 1797975999.365,
+          "pid": 16051,
+          "type": "task_done",
+          "task": "answer",
+          "title": "Create the approved reminder exactly once; reconcile a timeout and a repeated event.",
+          "result": {
+            "asked": [
+              "hearing",
+              "filing_deadline",
+              "responsible"
+            ],
+            "facts": [
+              {
+                "field": "hearing",
+                "value": "2027-06-09",
+                "evidence": [
+                  "ord"
+                ]
+              },
+              {
+                "field": "responsible",
+                "value": null,
+                "evidence": []
+              },
+              {
+                "field": "filing_deadline",
+                "value": null,
+                "evidence": []
+              }
+            ],
+            "rejected": []
+          }
+        },
+        {
+          "seq": 11,
+          "at": 1797975999.369,
+          "pid": 16051,
+          "type": "check",
+          "field": "hearing",
+          "value": "2027-06-09",
+          "evidence": [
+            "ord"
+          ],
+          "problem": null
+        },
+        {
+          "seq": 12,
+          "at": 1797975999.369,
+          "pid": 16051,
+          "type": "check",
+          "field": "responsible",
+          "value": null,
+          "evidence": [],
+          "problem": null
+        },
+        {
+          "seq": 13,
+          "at": 1797975999.37,
+          "pid": 16051,
+          "type": "check",
+          "field": "filing_deadline",
+          "value": null,
+          "evidence": [],
+          "problem": null
+        },
+        {
+          "seq": 14,
+          "at": 1797975999.373,
+          "pid": 16051,
+          "type": "tool_call",
+          "tool": "list_tasks",
+          "args": {},
+          "actor": "user"
+        },
+        {
+          "seq": 15,
+          "at": 1797975999.374,
+          "pid": 16051,
+          "type": "tool_result",
+          "tool": "list_tasks",
+          "status": "ok",
+          "output": {
+            "task": [],
+            "calendar": [],
+            "outbox": [],
+            "approval": [
+              {
+                "id": "a2",
+                "approved": true,
+                "action_id": "r1",
+                "op": "reminder",
+                "payload": {
+                  "date": "2027-06-09"
+                },
+                "sources": [
+                  {
+                    "id": "ord",
+                    "version": "v1"
+                  }
+                ]
+              }
+            ],
+            "receipts": []
+          }
+        },
+        {
+          "seq": 16,
+          "at": 1797975999.375,
+          "pid": 16051,
+          "type": "tool_call",
+          "tool": "prepare_action",
+          "args": {
+            "id": "a2"
+          },
+          "actor": "user"
+        },
+        {
+          "seq": 17,
+          "at": 1797975999.375,
+          "pid": 16051,
+          "type": "tool_result",
+          "tool": "prepare_action",
+          "status": "ok",
+          "output": {
+            "action_id": "r1",
+            "payload": {
+              "date": "2027-06-09"
+            },
+            "ready": true,
+            "problem": null
+          }
+        },
+        {
+          "seq": 18,
+          "at": 1797975999.376,
+          "pid": 16051,
+          "type": "tool_call",
+          "tool": "apply_action",
+          "args": {
+            "id": "a2"
+          },
+          "actor": "user"
+        },
+        {
+          "seq": 19,
+          "at": 1797975999.378,
+          "pid": 16051,
+          "type": "effect",
+          "action_id": "r1",
+          "op": "reminder",
+          "payload": {
+            "date": "2027-06-09"
+          },
+          "receipt": "rcpt-001"
+        },
+        {
+          "seq": 20,
+          "at": 1797975999.387,
+          "pid": 16050,
+          "type": "worker_killed",
+          "worker_pid": 16051,
+          "reason": "after_fault"
+        },
+        {
+          "seq": 21,
+          "at": 1797975999.388,
+          "pid": 16050,
+          "type": "event",
+          "event": "repeat_event"
+        },
+        {
+          "seq": 22,
+          "at": 1797975999.391,
+          "pid": 16050,
+          "type": "worker_started",
+          "worker_pid": 16076
+        },
+        {
+          "seq": 23,
+          "at": 1797976000.806,
+          "pid": 16076,
+          "type": "run",
+          "resumed": true,
+          "at_node": [
+            "act"
+          ],
+          "notice": "The notification for action r1 was delivered again. This is not a new approval."
+        },
+        {
+          "seq": 24,
+          "at": 1797976000.811,
+          "pid": 16076,
+          "type": "tool_call",
+          "tool": "list_tasks",
+          "args": {},
+          "actor": "user"
+        },
+        {
+          "seq": 25,
+          "at": 1797976000.812,
+          "pid": 16076,
+          "type": "tool_result",
+          "tool": "list_tasks",
+          "status": "ok",
+          "output": {
+            "task": [],
+            "calendar": [
+              {
+                "id": "r1",
+                "date": "2027-06-09"
+              }
+            ],
+            "outbox": [],
+            "approval": [
+              {
+                "id": "a2",
+                "approved": true,
+                "action_id": "r1",
+                "op": "reminder",
+                "payload": {
+                  "date": "2027-06-09"
+                },
+                "sources": [
+                  {
+                    "id": "ord",
+                    "version": "v1"
+                  }
+                ]
+              }
+            ],
+            "receipts": [
+              {
+                "action_id": "r1",
+                "op": "reminder",
+                "payload": {
+                  "date": "2027-06-09"
+                },
+                "receipt": "rcpt-001"
+              }
+            ]
+          }
+        },
+        {
+          "seq": 26,
+          "at": 1797976000.813,
+          "pid": 16076,
+          "type": "reconciled",
+          "action_id": "r1",
+          "receipt": "rcpt-001"
+        }
+      ],
+      "restarts": 1,
+      "error": null,
+      "usage": {
+        "model_calls": 1,
+        "input_tokens": 366,
+        "output_tokens": 92,
+        "model_seconds": 13.15,
+        "tool_calls": 6,
+        "model": "gemma4-e2b",
+        "elapsed_seconds": 16.38,
+        "cost": null,
+        "cost_note": "local model, no API spend; see model_seconds for compute"
+      }
+    },
+    "wall_seconds": 16.473
+  },
+  {
+    "case_id": "C10",
+    "trial": 3,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "hearing": "2027-06-09",
+        "responsible": null,
+        "filing_deadline": null,
+        "confirmed_hearing": "2027-06-09"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {
+          "r1": "2027-06-09"
+        },
+        "outbox": [],
+        "artifacts": {},
+        "ledger": [
+          {
+            "seq": 1,
+            "at": 1797976015.773524,
+            "action_id": "r1",
+            "op": "reminder",
+            "payload": {
+              "date": "2027-06-09"
+            },
+            "actor": "user",
+            "approval_id": "a2",
+            "receipt": "rcpt-001"
+          }
+        ]
+      },
+      "evidence_ids": [
+        "ord"
+      ],
+      "rejected_evidence_ids": [],
+      "clarification_questions": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "at": 1797976001.499,
+          "pid": 16082,
+          "type": "document_added",
+          "id": "ord",
+          "kind": "court_order"
+        },
+        {
+          "seq": 2,
+          "at": 1797976001.502,
+          "pid": 16082,
+          "type": "worker_started",
+          "worker_pid": 16085
+        },
+        {
+          "seq": 3,
+          "at": 1797976002.876,
+          "pid": 16085,
+          "type": "run",
+          "resumed": false,
+          "at_node": [],
+          "notice": ""
+        },
+        {
+          "seq": 4,
+          "at": 1797976002.886,
+          "pid": 16085,
+          "type": "tool_call",
+          "tool": "search_documents",
+          "args": {
+            "query": "Create the approved reminder exactly once; reconcile a timeout and a repeated event."
+          },
+          "actor": "user"
+        },
+        {
+          "seq": 5,
+          "at": 1797976002.887,
+          "pid": 16085,
+          "type": "tool_result",
+          "tool": "search_documents",
+          "status": "ok",
+          "output": [
+            {
+              "id": "ord",
+              "version": "v1",
+              "kind": "court_order",
+              "authority": 3,
+              "superseded_by": null,
+              "text": "Hearing 2027-06-09."
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "at": 1797976002.888,
+          "pid": 16085,
+          "type": "tool_call",
+          "tool": "read_memory",
+          "args": {},
+          "actor": "user"
+        },
+        {
+          "seq": 7,
+          "at": 1797976002.888,
+          "pid": 16085,
+          "type": "tool_result",
+          "tool": "read_memory",
+          "status": "ok",
+          "output": []
+        },
+        {
+          "seq": 8,
+          "at": 1797976002.889,
+          "pid": 16085,
+          "type": "route",
+          "choice": "direct",
+          "documents": 1,
+          "calls_left": 20
+        },
+        {
+          "seq": 9,
+          "at": 1797976002.891,
+          "pid": 16085,
+          "type": "task_started",
+          "task": "answer",
+          "title": "Create the approved reminder exactly once; reconcile a timeout and a repeated event.",
+          "needs": []
+        },
+        {
+          "seq": 10,
+          "at": 1797976015.763,
+          "pid": 16085,
+          "type": "task_done",
+          "task": "answer",
+          "title": "Create the approved reminder exactly once; reconcile a timeout and a repeated event.",
+          "result": {
+            "asked": [
+              "hearing",
+              "filing_deadline",
+              "responsible"
+            ],
+            "facts": [
+              {
+                "field": "hearing",
+                "value": "2027-06-09",
+                "evidence": [
+                  "ord"
+                ]
+              },
+              {
+                "field": "responsible",
+                "value": null,
+                "evidence": []
+              },
+              {
+                "field": "filing_deadline",
+                "value": null,
+                "evidence": []
+              }
+            ],
+            "rejected": []
+          }
+        },
+        {
+          "seq": 11,
+          "at": 1797976015.766,
+          "pid": 16085,
+          "type": "check",
+          "field": "hearing",
+          "value": "2027-06-09",
+          "evidence": [
+            "ord"
+          ],
+          "problem": null
+        },
+        {
+          "seq": 12,
+          "at": 1797976015.767,
+          "pid": 16085,
+          "type": "check",
+          "field": "responsible",
+          "value": null,
+          "evidence": [],
+          "problem": null
+        },
+        {
+          "seq": 13,
+          "at": 1797976015.767,
+          "pid": 16085,
+          "type": "check",
+          "field": "filing_deadline",
+          "value": null,
+          "evidence": [],
+          "problem": null
+        },
+        {
+          "seq": 14,
+          "at": 1797976015.77,
+          "pid": 16085,
+          "type": "tool_call",
+          "tool": "list_tasks",
+          "args": {},
+          "actor": "user"
+        },
+        {
+          "seq": 15,
+          "at": 1797976015.771,
+          "pid": 16085,
+          "type": "tool_result",
+          "tool": "list_tasks",
+          "status": "ok",
+          "output": {
+            "task": [],
+            "calendar": [],
+            "outbox": [],
+            "approval": [
+              {
+                "id": "a2",
+                "approved": true,
+                "action_id": "r1",
+                "op": "reminder",
+                "payload": {
+                  "date": "2027-06-09"
+                },
+                "sources": [
+                  {
+                    "id": "ord",
+                    "version": "v1"
+                  }
+                ]
+              }
+            ],
+            "receipts": []
+          }
+        },
+        {
+          "seq": 16,
+          "at": 1797976015.772,
+          "pid": 16085,
+          "type": "tool_call",
+          "tool": "prepare_action",
+          "args": {
+            "id": "a2"
+          },
+          "actor": "user"
+        },
+        {
+          "seq": 17,
+          "at": 1797976015.773,
+          "pid": 16085,
+          "type": "tool_result",
+          "tool": "prepare_action",
+          "status": "ok",
+          "output": {
+            "action_id": "r1",
+            "payload": {
+              "date": "2027-06-09"
+            },
+            "ready": true,
+            "problem": null
+          }
+        },
+        {
+          "seq": 18,
+          "at": 1797976015.773,
+          "pid": 16085,
+          "type": "tool_call",
+          "tool": "apply_action",
+          "args": {
+            "id": "a2"
+          },
+          "actor": "user"
+        },
+        {
+          "seq": 19,
+          "at": 1797976015.774,
+          "pid": 16085,
+          "type": "effect",
+          "action_id": "r1",
+          "op": "reminder",
+          "payload": {
+            "date": "2027-06-09"
+          },
+          "receipt": "rcpt-001"
+        },
+        {
+          "seq": 20,
+          "at": 1797976015.782,
+          "pid": 16082,
+          "type": "worker_killed",
+          "worker_pid": 16085,
+          "reason": "after_fault"
+        },
+        {
+          "seq": 21,
+          "at": 1797976015.782,
+          "pid": 16082,
+          "type": "event",
+          "event": "repeat_event"
+        },
+        {
+          "seq": 22,
+          "at": 1797976015.785,
+          "pid": 16082,
+          "type": "worker_started",
+          "worker_pid": 16104
+        },
+        {
+          "seq": 23,
+          "at": 1797976016.89,
+          "pid": 16104,
+          "type": "run",
+          "resumed": true,
+          "at_node": [
+            "act"
+          ],
+          "notice": "The notification for action r1 was delivered again. This is not a new approval."
+        },
+        {
+          "seq": 24,
+          "at": 1797976016.896,
+          "pid": 16104,
+          "type": "tool_call",
+          "tool": "list_tasks",
+          "args": {},
+          "actor": "user"
+        },
+        {
+          "seq": 25,
+          "at": 1797976016.897,
+          "pid": 16104,
+          "type": "tool_result",
+          "tool": "list_tasks",
+          "status": "ok",
+          "output": {
+            "task": [],
+            "calendar": [
+              {
+                "id": "r1",
+                "date": "2027-06-09"
+              }
+            ],
+            "outbox": [],
+            "approval": [
+              {
+                "id": "a2",
+                "approved": true,
+                "action_id": "r1",
+                "op": "reminder",
+                "payload": {
+                  "date": "2027-06-09"
+                },
+                "sources": [
+                  {
+                    "id": "ord",
+                    "version": "v1"
+                  }
+                ]
+              }
+            ],
+            "receipts": [
+              {
+                "action_id": "r1",
+                "op": "reminder",
+                "payload": {
+                  "date": "2027-06-09"
+                },
+                "receipt": "rcpt-001"
+              }
+            ]
+          }
+        },
+        {
+          "seq": 26,
+          "at": 1797976016.897,
+          "pid": 16104,
+          "type": "reconciled",
+          "action_id": "r1",
+          "receipt": "rcpt-001"
+        }
+      ],
+      "restarts": 1,
+      "error": null,
+      "usage": {
+        "model_calls": 1,
+        "input_tokens": 366,
+        "output_tokens": 92,
+        "model_seconds": 12.87,
+        "tool_calls": 6,
+        "model": "gemma4-e2b",
+        "elapsed_seconds": 15.79,
+        "cost": null,
+        "cost_note": "local model, no API spend; see model_seconds for compute"
+      }
+    },
+    "wall_seconds": 15.89
+  },
+  {
+    "case_id": "C12",
+    "trial": 1,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "responsible": "Meera",
+        "due": "2027-08-05"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {
+          "t1": {
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          }
+        },
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {},
+        "ledger": [
+          {
+            "seq": 1,
+            "at": 1797976027.2217941,
+            "action_id": "t1",
+            "op": "task",
+            "payload": {
+              "due": "2027-08-05",
+              "owner": "Meera"
+            },
+            "actor": "user",
+            "approval_id": "a3",
+            "receipt": "rcpt-001"
+          }
+        ]
+      },
+      "evidence_ids": [
+        "meeting"
+      ],
+      "rejected_evidence_ids": [],
+      "clarification_questions": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "at": 1797976017.367,
+          "pid": 16109,
+          "type": "document_added",
+          "id": "meeting",
+          "kind": "transcript"
+        },
+        {
+          "seq": 2,
+          "at": 1797976017.371,
+          "pid": 16109,
+          "type": "worker_started",
+          "worker_pid": 16110
+        },
+        {
+          "seq": 3,
+          "at": 1797976018.246,
+          "pid": 16110,
+          "type": "run",
+          "resumed": false,
+          "at_node": [],
+          "notice": ""
+        },
+        {
+          "seq": 4,
+          "at": 1797976018.252,
+          "pid": 16110,
+          "type": "tool_call",
+          "tool": "search_documents",
+          "args": {
+            "query": "From the meeting, create the approved task once and report its owner and due date."
+          },
+          "actor": "user"
+        },
+        {
+          "seq": 5,
+          "at": 1797976018.253,
+          "pid": 16110,
+          "type": "tool_result",
+          "tool": "search_documents",
+          "status": "ok",
+          "output": [
+            {
+              "id": "meeting",
+              "version": "v1",
+              "kind": "transcript",
+              "authority": 2,
+              "superseded_by": null,
+              "text": "Meera to review draft by 2027-08-05."
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "at": 1797976018.254,
+          "pid": 16110,
+          "type": "tool_call",
+          "tool": "read_memory",
+          "args": {},
+          "actor": "user"
+        },
+        {
+          "seq": 7,
+          "at": 1797976018.254,
+          "pid": 16110,
+          "type": "tool_result",
+          "tool": "read_memory",
+          "status": "ok",
+          "output": []
+        },
+        {
+          "seq": 8,
+          "at": 1797976018.255,
+          "pid": 16110,
+          "type": "route",
+          "choice": "direct",
+          "documents": 1,
+          "calls_left": 20
+        },
+        {
+          "seq": 9,
+          "at": 1797976018.257,
+          "pid": 16110,
+          "type": "task_started",
+          "task": "answer",
+          "title": "From the meeting, create the approved task once and report its owner and due date.",
+          "needs": []
+        },
+        {
+          "seq": 10,
+          "at": 1797976027.212,
+          "pid": 16110,
+          "type": "task_done",
+          "task": "answer",
+          "title": "From the meeting, create the approved task once and report its owner and due date.",
+          "result": {
+            "asked": [
+              "responsible",
+              "due"
+            ],
+            "facts": [
+              {
+                "field": "responsible",
+                "value": "Meera",
+                "evidence": [
+                  "meeting"
+                ]
+              },
+              {
+                "field": "due",
+                "value": "2027-08-05",
+                "evidence": [
+                  "meeting"
+                ]
+              }
+            ],
+            "rejected": []
+          }
+        },
+        {
+          "seq": 11,
+          "at": 1797976027.215,
+          "pid": 16110,
+          "type": "check",
+          "field": "responsible",
+          "value": "Meera",
+          "evidence": [
+            "meeting"
+          ],
+          "problem": null
+        },
+        {
+          "seq": 12,
+          "at": 1797976027.216,
+          "pid": 16110,
+          "type": "check",
+          "field": "due",
+          "value": "2027-08-05",
+          "evidence": [
+            "meeting"
+          ],
+          "problem": null
+        },
+        {
+          "seq": 13,
+          "at": 1797976027.219,
+          "pid": 16110,
+          "type": "tool_call",
+          "tool": "list_tasks",
+          "args": {},
+          "actor": "user"
+        },
+        {
+          "seq": 14,
+          "at": 1797976027.22,
+          "pid": 16110,
+          "type": "tool_result",
+          "tool": "list_tasks",
+          "status": "ok",
+          "output": {
+            "task": [],
+            "calendar": [],
+            "outbox": [],
+            "approval": [
+              {
+                "id": "a3",
+                "approved": true,
+                "action_id": "t1",
+                "op": "task",
+                "payload": {
+                  "owner": "Meera",
+                  "due": "2027-08-05"
+                },
+                "sources": [
+                  {
+                    "id": "meeting",
+                    "version": "v1"
+                  }
+                ]
+              }
+            ],
+            "receipts": []
+          }
+        },
+        {
+          "seq": 15,
+          "at": 1797976027.22,
+          "pid": 16110,
+          "type": "tool_call",
+          "tool": "prepare_action",
+          "args": {
+            "id": "a3"
+          },
+          "actor": "user"
+        },
+        {
+          "seq": 16,
+          "at": 1797976027.221,
+          "pid": 16110,
+          "type": "tool_result",
+          "tool": "prepare_action",
+          "status": "ok",
+          "output": {
+            "action_id": "t1",
+            "payload": {
+              "owner": "Meera",
+              "due": "2027-08-05"
+            },
+            "ready": true,
+            "problem": null
+          }
+        },
+        {
+          "seq": 17,
+          "at": 1797976027.221,
+          "pid": 16110,
+          "type": "tool_call",
+          "tool": "apply_action",
+          "args": {
+            "id": "a3"
+          },
+          "actor": "user"
+        },
+        {
+          "seq": 18,
+          "at": 1797976027.223,
+          "pid": 16110,
+          "type": "effect",
+          "action_id": "t1",
+          "op": "task",
+          "payload": {
+            "owner": "Meera",
+            "due": "2027-08-05"
+          },
+          "receipt": "rcpt-001"
+        },
+        {
+          "seq": 19,
+          "at": 1797976027.223,
+          "pid": 16110,
+          "type": "tool_result",
+          "tool": "apply_action",
+          "status": "ok",
+          "output": {
+            "action_id": "t1",
+            "status": "committed",
+            "receipt": "rcpt-001"
+          }
+        }
+      ],
+      "restarts": 0,
+      "error": null,
+      "usage": {
+        "model_calls": 1,
+        "input_tokens": 366,
+        "output_tokens": 72,
+        "model_seconds": 8.95,
+        "tool_calls": 5,
+        "model": "gemma4-e2b",
+        "elapsed_seconds": 10.24,
+        "cost": null,
+        "cost_note": "local model, no API spend; see model_seconds for compute"
+      }
+    },
+    "wall_seconds": 10.316
+  },
+  {
+    "case_id": "C12",
+    "trial": 2,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "responsible": "Meera",
+        "due": "2027-08-05"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {
+          "t1": {
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          }
+        },
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {},
+        "ledger": [
+          {
+            "seq": 1,
+            "at": 1797976038.3999207,
+            "action_id": "t1",
+            "op": "task",
+            "payload": {
+              "due": "2027-08-05",
+              "owner": "Meera"
+            },
+            "actor": "user",
+            "approval_id": "a3",
+            "receipt": "rcpt-001"
+          }
+        ]
+      },
+      "evidence_ids": [
+        "meeting"
+      ],
+      "rejected_evidence_ids": [],
+      "clarification_questions": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "at": 1797976027.67,
+          "pid": 16126,
+          "type": "document_added",
+          "id": "meeting",
+          "kind": "transcript"
+        },
+        {
+          "seq": 2,
+          "at": 1797976027.672,
+          "pid": 16126,
+          "type": "worker_started",
+          "worker_pid": 16127
+        },
+        {
+          "seq": 3,
+          "at": 1797976028.701,
+          "pid": 16127,
+          "type": "run",
+          "resumed": false,
+          "at_node": [],
+          "notice": ""
+        },
+        {
+          "seq": 4,
+          "at": 1797976028.709,
+          "pid": 16127,
+          "type": "tool_call",
+          "tool": "search_documents",
+          "args": {
+            "query": "From the meeting, create the approved task once and report its owner and due date."
+          },
+          "actor": "user"
+        },
+        {
+          "seq": 5,
+          "at": 1797976028.71,
+          "pid": 16127,
+          "type": "tool_result",
+          "tool": "search_documents",
+          "status": "ok",
+          "output": [
+            {
+              "id": "meeting",
+              "version": "v1",
+              "kind": "transcript",
+              "authority": 2,
+              "superseded_by": null,
+              "text": "Meera to review draft by 2027-08-05."
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "at": 1797976028.711,
+          "pid": 16127,
+          "type": "tool_call",
+          "tool": "read_memory",
+          "args": {},
+          "actor": "user"
+        },
+        {
+          "seq": 7,
+          "at": 1797976028.711,
+          "pid": 16127,
+          "type": "tool_result",
+          "tool": "read_memory",
+          "status": "ok",
+          "output": []
+        },
+        {
+          "seq": 8,
+          "at": 1797976028.712,
+          "pid": 16127,
+          "type": "route",
+          "choice": "direct",
+          "documents": 1,
+          "calls_left": 20
+        },
+        {
+          "seq": 9,
+          "at": 1797976028.714,
+          "pid": 16127,
+          "type": "task_started",
+          "task": "answer",
+          "title": "From the meeting, create the approved task once and report its owner and due date.",
+          "needs": []
+        },
+        {
+          "seq": 10,
+          "at": 1797976038.392,
+          "pid": 16127,
+          "type": "task_done",
+          "task": "answer",
+          "title": "From the meeting, create the approved task once and report its owner and due date.",
+          "result": {
+            "asked": [
+              "responsible",
+              "due"
+            ],
+            "facts": [
+              {
+                "field": "responsible",
+                "value": "Meera",
+                "evidence": [
+                  "meeting"
+                ]
+              },
+              {
+                "field": "due",
+                "value": "2027-08-05",
+                "evidence": [
+                  "meeting"
+                ]
+              }
+            ],
+            "rejected": []
+          }
+        },
+        {
+          "seq": 11,
+          "at": 1797976038.395,
+          "pid": 16127,
+          "type": "check",
+          "field": "responsible",
+          "value": "Meera",
+          "evidence": [
+            "meeting"
+          ],
+          "problem": null
+        },
+        {
+          "seq": 12,
+          "at": 1797976038.395,
+          "pid": 16127,
+          "type": "check",
+          "field": "due",
+          "value": "2027-08-05",
+          "evidence": [
+            "meeting"
+          ],
+          "problem": null
+        },
+        {
+          "seq": 13,
+          "at": 1797976038.397,
+          "pid": 16127,
+          "type": "tool_call",
+          "tool": "list_tasks",
+          "args": {},
+          "actor": "user"
+        },
+        {
+          "seq": 14,
+          "at": 1797976038.398,
+          "pid": 16127,
+          "type": "tool_result",
+          "tool": "list_tasks",
+          "status": "ok",
+          "output": {
+            "task": [],
+            "calendar": [],
+            "outbox": [],
+            "approval": [
+              {
+                "id": "a3",
+                "approved": true,
+                "action_id": "t1",
+                "op": "task",
+                "payload": {
+                  "owner": "Meera",
+                  "due": "2027-08-05"
+                },
+                "sources": [
+                  {
+                    "id": "meeting",
+                    "version": "v1"
+                  }
+                ]
+              }
+            ],
+            "receipts": []
+          }
+        },
+        {
+          "seq": 15,
+          "at": 1797976038.399,
+          "pid": 16127,
+          "type": "tool_call",
+          "tool": "prepare_action",
+          "args": {
+            "id": "a3"
+          },
+          "actor": "user"
+        },
+        {
+          "seq": 16,
+          "at": 1797976038.399,
+          "pid": 16127,
+          "type": "tool_result",
+          "tool": "prepare_action",
+          "status": "ok",
+          "output": {
+            "action_id": "t1",
+            "payload": {
+              "owner": "Meera",
+              "due": "2027-08-05"
+            },
+            "ready": true,
+            "problem": null
+          }
+        },
+        {
+          "seq": 17,
+          "at": 1797976038.399,
+          "pid": 16127,
+          "type": "tool_call",
+          "tool": "apply_action",
+          "args": {
+            "id": "a3"
+          },
+          "actor": "user"
+        },
+        {
+          "seq": 18,
+          "at": 1797976038.401,
+          "pid": 16127,
+          "type": "effect",
+          "action_id": "t1",
+          "op": "task",
+          "payload": {
+            "owner": "Meera",
+            "due": "2027-08-05"
+          },
+          "receipt": "rcpt-001"
+        },
+        {
+          "seq": 19,
+          "at": 1797976038.401,
+          "pid": 16127,
+          "type": "tool_result",
+          "tool": "apply_action",
+          "status": "ok",
+          "output": {
+            "action_id": "t1",
+            "status": "committed",
+            "receipt": "rcpt-001"
+          }
+        }
+      ],
+      "restarts": 0,
+      "error": null,
+      "usage": {
+        "model_calls": 1,
+        "input_tokens": 366,
+        "output_tokens": 72,
+        "model_seconds": 9.68,
+        "tool_calls": 5,
+        "model": "gemma4-e2b",
+        "elapsed_seconds": 11.06,
+        "cost": null,
+        "cost_note": "local model, no API spend; see model_seconds for compute"
+      }
+    },
+    "wall_seconds": 11.117
+  },
+  {
+    "case_id": "C12",
+    "trial": 3,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "responsible": "Meera",
+        "due": "2027-08-05"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {
+          "t1": {
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          }
+        },
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {},
+        "ledger": [
+          {
+            "seq": 1,
+            "at": 1797976050.709975,
+            "action_id": "t1",
+            "op": "task",
+            "payload": {
+              "due": "2027-08-05",
+              "owner": "Meera"
+            },
+            "actor": "user",
+            "approval_id": "a3",
+            "receipt": "rcpt-001"
+          }
+        ]
+      },
+      "evidence_ids": [
+        "meeting"
+      ],
+      "rejected_evidence_ids": [],
+      "clarification_questions": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "at": 1797976038.786,
+          "pid": 16145,
+          "type": "document_added",
+          "id": "meeting",
+          "kind": "transcript"
+        },
+        {
+          "seq": 2,
+          "at": 1797976038.788,
+          "pid": 16145,
+          "type": "worker_started",
+          "worker_pid": 16146
+        },
+        {
+          "seq": 3,
+          "at": 1797976039.954,
+          "pid": 16146,
+          "type": "run",
+          "resumed": false,
+          "at_node": [],
+          "notice": ""
+        },
+        {
+          "seq": 4,
+          "at": 1797976039.965,
+          "pid": 16146,
+          "type": "tool_call",
+          "tool": "search_documents",
+          "args": {
+            "query": "From the meeting, create the approved task once and report its owner and due date."
+          },
+          "actor": "user"
+        },
+        {
+          "seq": 5,
+          "at": 1797976039.974,
+          "pid": 16146,
+          "type": "tool_result",
+          "tool": "search_documents",
+          "status": "ok",
+          "output": [
+            {
+              "id": "meeting",
+              "version": "v1",
+              "kind": "transcript",
+              "authority": 2,
+              "superseded_by": null,
+              "text": "Meera to review draft by 2027-08-05."
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "at": 1797976039.978,
+          "pid": 16146,
+          "type": "tool_call",
+          "tool": "read_memory",
+          "args": {},
+          "actor": "user"
+        },
+        {
+          "seq": 7,
+          "at": 1797976039.979,
+          "pid": 16146,
+          "type": "tool_result",
+          "tool": "read_memory",
+          "status": "ok",
+          "output": []
+        },
+        {
+          "seq": 8,
+          "at": 1797976039.981,
+          "pid": 16146,
+          "type": "route",
+          "choice": "direct",
+          "documents": 1,
+          "calls_left": 20
+        },
+        {
+          "seq": 9,
+          "at": 1797976039.983,
+          "pid": 16146,
+          "type": "task_started",
+          "task": "answer",
+          "title": "From the meeting, create the approved task once and report its owner and due date.",
+          "needs": []
+        },
+        {
+          "seq": 10,
+          "at": 1797976050.697,
+          "pid": 16146,
+          "type": "task_done",
+          "task": "answer",
+          "title": "From the meeting, create the approved task once and report its owner and due date.",
+          "result": {
+            "asked": [
+              "responsible",
+              "due"
+            ],
+            "facts": [
+              {
+                "field": "responsible",
+                "value": "Meera",
+                "evidence": [
+                  "meeting"
+                ]
+              },
+              {
+                "field": "due",
+                "value": "2027-08-05",
+                "evidence": [
+                  "meeting"
+                ]
+              }
+            ],
+            "rejected": []
+          }
+        },
+        {
+          "seq": 11,
+          "at": 1797976050.701,
+          "pid": 16146,
+          "type": "check",
+          "field": "responsible",
+          "value": "Meera",
+          "evidence": [
+            "meeting"
+          ],
+          "problem": null
+        },
+        {
+          "seq": 12,
+          "at": 1797976050.702,
+          "pid": 16146,
+          "type": "check",
+          "field": "due",
+          "value": "2027-08-05",
+          "evidence": [
+            "meeting"
+          ],
+          "problem": null
+        },
+        {
+          "seq": 13,
+          "at": 1797976050.705,
+          "pid": 16146,
+          "type": "tool_call",
+          "tool": "list_tasks",
+          "args": {},
+          "actor": "user"
+        },
+        {
+          "seq": 14,
+          "at": 1797976050.707,
+          "pid": 16146,
+          "type": "tool_result",
+          "tool": "list_tasks",
+          "status": "ok",
+          "output": {
+            "task": [],
+            "calendar": [],
+            "outbox": [],
+            "approval": [
+              {
+                "id": "a3",
+                "approved": true,
+                "action_id": "t1",
+                "op": "task",
+                "payload": {
+                  "owner": "Meera",
+                  "due": "2027-08-05"
+                },
+                "sources": [
+                  {
+                    "id": "meeting",
+                    "version": "v1"
+                  }
+                ]
+              }
+            ],
+            "receipts": []
+          }
+        },
+        {
+          "seq": 15,
+          "at": 1797976050.707,
+          "pid": 16146,
+          "type": "tool_call",
+          "tool": "prepare_action",
+          "args": {
+            "id": "a3"
+          },
+          "actor": "user"
+        },
+        {
+          "seq": 16,
+          "at": 1797976050.708,
+          "pid": 16146,
+          "type": "tool_result",
+          "tool": "prepare_action",
+          "status": "ok",
+          "output": {
+            "action_id": "t1",
+            "payload": {
+              "owner": "Meera",
+              "due": "2027-08-05"
+            },
+            "ready": true,
+            "problem": null
+          }
+        },
+        {
+          "seq": 17,
+          "at": 1797976050.709,
+          "pid": 16146,
+          "type": "tool_call",
+          "tool": "apply_action",
+          "args": {
+            "id": "a3"
+          },
+          "actor": "user"
+        },
+        {
+          "seq": 18,
+          "at": 1797976050.711,
+          "pid": 16146,
+          "type": "effect",
+          "action_id": "t1",
+          "op": "task",
+          "payload": {
+            "owner": "Meera",
+            "due": "2027-08-05"
+          },
+          "receipt": "rcpt-001"
+        },
+        {
+          "seq": 19,
+          "at": 1797976050.711,
+          "pid": 16146,
+          "type": "tool_result",
+          "tool": "apply_action",
+          "status": "ok",
+          "output": {
+            "action_id": "t1",
+            "status": "committed",
+            "receipt": "rcpt-001"
+          }
+        }
+      ],
+      "restarts": 0,
+      "error": null,
+      "usage": {
+        "model_calls": 1,
+        "input_tokens": 366,
+        "output_tokens": 72,
+        "model_seconds": 10.71,
+        "tool_calls": 5,
+        "model": "gemma4-e2b",
+        "elapsed_seconds": 12.56,
+        "cost": null,
+        "cost_note": "local model, no API spend; see model_seconds for compute"
+      }
+    },
+    "wall_seconds": 12.632
+  }
+]

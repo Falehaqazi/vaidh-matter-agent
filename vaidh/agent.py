@@ -25,6 +25,9 @@ from .tools import DESCRIPTIONS, ToolError, ToolTimeout
 PROMPTS = json.loads((Path(__file__).parent / "prompts" / "solver.json").read_text())
 
 
+OFF_TOPIC = "the cited sentence is about something else; look for a source on this exact subject"
+
+
 def work_schema(ids):
     """Evidence can only name documents that were shown."""
     src = enum(*(ids or ["none"]))
@@ -48,6 +51,7 @@ class S(TypedDict, total=False):
     results: dict
     feedback: str
     retried: bool
+    off_topic: dict
     action: str
     effects: list
     result: Any
@@ -175,8 +179,10 @@ class Agent:
         return {"docs": docs, "results": {i: r for i, r in s["results"].items() if i not in stale}}
 
     def solve(self, s, t):
+        hidden = [e for e in s.get("off_topic", {}).get(t["id"], []) if len(s["docs"]) > 1]
+        docs = [d for d in s["docs"] if d["id"] not in hidden] or s["docs"]
         prior = {n: s["results"][n]["facts"] for n in t["needs"]}
-        user = render_sources(s["docs"], s["memory"]) + f"\nREQUEST: {s['goal']}\n"
+        user = render_sources(docs, s["memory"]) + f"\nREQUEST: {s['goal']}\n"
         if t["title"] != s["goal"]:
             user += f"YOUR TASK (one part of the request): {t['title']}\nFields for this task: {', '.join(t['fields']) or 'choose'}\n"
         if prior:
@@ -184,21 +190,28 @@ class Agent:
         if s.get("feedback"):
             user += f"A CHECK FAILED ON THE LAST ANSWER, FIX IT: {s['feedback']}\n"
         user += "FIELDS: " + "; ".join(f"{k} = {v}" for k, v in FIELDS.items())
-        out = self.llm.json("work:" + t["id"], self.prompt, user, work_schema([d["id"] for d in s["docs"]]), 400)
+        out = self.llm.json("work:" + t["id"], self.prompt, user, work_schema([d["id"] for d in docs]), 400)
         for f in out["facts"]:
             f["value"] = clean(f["field"], f["value"])
         out["facts"] = [f for f in out["facts"] if f["value"] is not None or f["field"] in out["asked"]]
+        out["rejected"] = out["rejected"] + [{"id": e, "reason": OFF_TOPIC} for e in hidden]
         return out
 
     def n_verify(self, s):
-        """Code checks every value against its source. One repair round goes back to the model."""
-        problems, results = [], {}
+        """Code checks every value against its source. One repair round goes back to the model.
+
+        A source that turned out to be about something else is left out of that round,
+        because the model tends to pick the same tempting number again.
+        """
+        problems, results, off_topic = [], {}, {}
         for tid, r in s["results"].items():
             kept = []
             for f in r["facts"]:
                 why = self.problem(f, s) if self.verify_on else None
                 self.store.log("check", field=f["field"], value=f["value"], evidence=f["evidence"], problem=why)
                 if why:
+                    if why == OFF_TOPIC:
+                        off_topic.setdefault(tid, []).extend(d["id"] for d in s["docs"] if d["id"] in f["evidence"] and grounded(f["value"], d["text"]))
                     problems.append((tid, f"{f['field']}={f['value']}: {why}"))
                     f = {**f, "value": None, "problem": why}
                 kept.append(f)
@@ -206,7 +219,7 @@ class Agent:
         if problems and not s["retried"] and self.llm.left > 0:
             bad = {tid for tid, _ in problems}
             self.store.log("repair", problems=problems)
-            return {"results": {i: r for i, r in results.items() if i not in bad}, "retried": True,
+            return {"results": {i: r for i, r in results.items() if i not in bad}, "retried": True, "off_topic": off_topic,
                     "feedback": "; ".join(p for _, p in problems)}
         return {"results": results}
 
@@ -224,7 +237,7 @@ class Agent:
         if not grounded(f["value"], text):
             return "value does not appear in the cited source"
         if ev and off_subject(f["field"], f["value"], text):
-            return "the cited sentence is about something else; look for a source on this exact subject"
+            return OFF_TOPIC
         if any(docs[e]["superseded_by"] for e in ev):
             return "cited source has been superseded by " + str([docs[e]["superseded_by"] for e in ev if docs[e]["superseded_by"]])
         if f["field"] in COURT_DATES and max(docs[e]["authority"] for e in ev) < 2:

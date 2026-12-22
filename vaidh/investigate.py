@@ -84,7 +84,7 @@ class Investigator:
             t = lib.judgments()[offered["document_id"]]
             self.pool.add([{"document_id": offered["document_id"], "title": t["title"] + " (offered, unchecked)", "source_version": "clean_v1",
                             "start": offered["start"], "end": offered["end"], "text": t["text"][offered["start"]:offered["end"]]}], "offered")
-        self.fixed = list(self.pool.items)
+        self.fixed, self.said = list(self.pool.items), [question]
         notes, stop = getattr(self, "s_" + strategy)(question, list(seeds))
         report = self.write_up(question, notes)
         report["dropped"] = self.verify(report) if self.verify_on else []
@@ -120,6 +120,7 @@ class Investigator:
                              "passages that support it and one for passages that defeat or limit it. Use words a judgment would use.",
                              obj(proposition=STR, query_for=SHORT, query_against=SHORT), 200)
         self.store.log("enquiry", round=0, **plan)
+        self.said.append(plan["proposition"])
         queries = [plan["query_for"], plan["query_against"]]
         if not seeds:
             seeds = self.starting_cases([question, plan["proposition"], *queries])
@@ -202,12 +203,20 @@ class Investigator:
         if notes is None:
             out = self.llm.json("inv:report", RULES, f"QUESTION: {question}\n{self.pool.show()}\nWrite the result. findings: the material points on both sides, "
                                 f"each one plain sentence citing one passage id. {ask}", obj(findings=arr(finding(self.pool.items), 6), position=STR, **ends), 650)
-            found = out["findings"]
+            found = self.no_echoes(out["findings"])
         else:
-            found = balance(notes)
+            found = balance(self.no_echoes(notes))
             out = self.llm.json("inv:report", RULES, f"QUESTION: {question}\nWHAT THE JUDGMENTS SAY\n" + "\n".join(f"- ({n['stance']}) {n['claim']}" for n in found)
                                 + f"\nCLIENT FILE\n{self.pool.show(self.fixed)}\n{ask}", obj(position=STR, **ends), 330)
         return {"position": out["position"], "findings": found, "missing": out["missing_evidence"], "next_steps": out["ask_or_check_next"]}
+
+    def no_echoes(self, notes):
+        """A 'finding' that only repeats the question or the tested proposition tells the reader nothing."""
+        said = [set(lib.tokens(t)) for t in self.said]
+        out = [n for n in notes if not any(len(set(lib.tokens(n["claim"])) & t) >= 0.8 * len(set(lib.tokens(n["claim"]))) for t in said)]
+        if len(out) < len(notes):
+            self.store.log("echoes_removed", count=len(notes) - len(out))
+        return out
 
     def check_offered(self, question, pid):
         """Someone offered this passage as support. Test it on its own, away from the other evidence."""

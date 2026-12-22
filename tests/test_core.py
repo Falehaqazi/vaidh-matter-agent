@@ -133,3 +133,11 @@ def test_one_sides_corrected_reply_does_not_replace_the_other_sides_petition():
     rec = lambda i, v, seq, text: {"id": i, "version": v, "seq": seq, "org": "O1", "matter": "A", "visibility": "matter_shared", "body": {"kind": "pleading", "text": text}}
     petition, r1, r2 = rec("petition", "v1", 1, "Paid 80,000 only."), rec("reply", "v1", 2, "Paid in full."), rec("reply", "v2", 3, "Corrected reply. Paid in full on 30 March.")
     assert [d["version"] + d["id"] for d in policy.current_docs([petition, r1, r2])] == ["v1petition", "v2reply"]
+
+
+def test_a_finding_that_repeats_the_question_is_removed(tmp_path):
+    from vaidh.investigate import Investigator
+    inv = Investigator(Store(tmp_path / "x.db"), None)
+    inv.said = ["Does a disputed no-dues certificate bar further payment claims?"]
+    echo, real = {"claim": "A disputed no-dues certificate may bar further payment claims."}, {"claim": "The certificate was signed under pressure, so the dispute could go to arbitration."}
+    assert inv.no_echoes([echo, real]) == [real]

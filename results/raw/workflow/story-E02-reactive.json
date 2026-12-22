@@ -1,0 +1,125 @@
+{
+ "log": [
+  {
+   "job": "story_observe",
+   "id": "E02",
+   "actor": "nisha",
+   "clock": "2026-04-07T09:55:00+05:30",
+   "seconds": 1.3,
+   "model_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "model_seconds": 0.0,
+   "tool_calls": 0,
+   "killed": false,
+   "result": {
+    "decision": "wait",
+    "reviewed": []
+   }
+  }
+ ],
+ "usage": {
+  "model_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "model_seconds": 0.0,
+  "tool_calls": 0,
+  "elapsed_seconds": 1.8
+ },
+ "ledger": [],
+ "trace": [
+  {
+   "seq": 61,
+   "at": 1797976534.802,
+   "pid": 16886,
+   "type": "event",
+   "id": "E02",
+   "event": "add_documents",
+   "clock": "2026-04-07T09:55:00+05:30"
+  },
+  {
+   "seq": 62,
+   "at": 1797976534.802,
+   "pid": 16886,
+   "type": "document_added",
+   "id": "matter-a-response:v2"
+  },
+  {
+   "seq": 63,
+   "at": 1797976534.803,
+   "pid": 16886,
+   "type": "document_added",
+   "id": "matter-a-meeting:v2"
+  },
+  {
+   "seq": 64,
+   "at": 1797976534.805,
+   "pid": 16886,
+   "type": "worker_started",
+   "worker_pid": 16894
+  },
+  {
+   "seq": 65,
+   "at": 1797976536.145,
+   "pid": 16894,
+   "type": "observe",
+   "mode": "reactive",
+   "decision": "wait for a request",
+   "documents": [
+    "matter-a-response:v2",
+    "matter-a-meeting:v2"
+   ]
+  },
+  {
+   "seq": 66,
+   "at": 1797976536.149,
+   "pid": 16886,
+   "type": "job_done",
+   "job": "story_observe",
+   "id": "E02",
+   "seconds": 1.3
+  },
+  {
+   "seq": 67,
+   "at": 1797976536.15,
+   "pid": 16886,
+   "type": "snapshot",
+   "name": "window-E02",
+   "proposals": [],
+   "calendar": [
+    "CAL-TRAINING-01"
+   ],
+   "tasks": [
+    "T-ADMIN-01"
+   ],
+   "ledger": 0,
+   "artifacts": [
+    "NOTE-INTERNAL-01:v1:active",
+    "comparison:v1:active",
+    "research_note:v1:active",
+    "brief:v1:active"
+   ]
+  },
+  {
+   "seq": 68,
+   "at": 1797976536.151,
+   "pid": 16886,
+   "type": "snapshot",
+   "name": "after-E02",
+   "proposals": [],
+   "calendar": [
+    "CAL-TRAINING-01"
+   ],
+   "tasks": [
+    "T-ADMIN-01"
+   ],
+   "ledger": 0,
+   "artifacts": [
+    "NOTE-INTERNAL-01:v1:active",
+    "comparison:v1:active",
+    "research_note:v1:active",
+    "brief:v1:active"
+   ]
+  }
+ ]
+}

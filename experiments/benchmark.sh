@@ -10,3 +10,4 @@ run proposed agent ""
 run baseline baseline ""
 run proposed_repeat agent "--only C10 C12 --repeat 3"
 run baseline_repeat baseline "--only C10 C12 --repeat 3"
+cd "$here" && python -m experiments.run benchmark

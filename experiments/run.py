@@ -153,8 +153,6 @@ def models():
     """Memory policy fixed to structured. The second model is served on another port."""
     import os
     memory(("structured",), "model_configs", {"config": "gemma4-e2b temperature 0"})
-    a = Table("model_configs_b", "Task 2", "Q3").dir
-    del a
     memory(("structured",), "model_configs_b", {"base_url": os.environ.get("LLM_B_URL", "http://127.0.0.1:8081/v1"), "model": os.environ.get("LLM_B_MODEL", "granite-4.0-h-tiny")})
 
 
@@ -408,7 +406,7 @@ def evaluate():
 
 
 def ablation():
-    """Remove one part at a time: the evidence check, then citation following and the metadata profile."""
+    """Change one part at a time: no evidence check, no citation following, and the metadata profile in place of plain."""
     t = Table("ablation_check", "Task 5", "Q10")
     pool = {**cases("final_cases.json"), **cases("dev_cases.json")}
     lab = {**label("final_expected.json"), **label("dev_expected.json")}
@@ -422,6 +420,7 @@ def ablation():
             say(name, i, [k for k, v in m.items() if not v] or "all pass")
     t.save()
     research(("adversarial",), "ablation_citations", follow_citations=False)
+    research(("adversarial",), "ablation_profile", profile="metadata")
 
 
 def budget():
@@ -478,7 +477,30 @@ def learned():
     t.save()
 
 
-ALL = {"orchestration": orchestration, "memory": memory, "models": models, "research": research, "story": base_story, "workflow": workflow, "prompts": prompts,
+def benchmark():
+    """Turn the lab checker's own output into rows, and add the one thing it does not look at: how many times each action was written."""
+    t = Table("benchmark", "Task 5", "Q10")
+    for name in ("proposed", "baseline", "proposed_repeat", "baseline_repeat"):
+        path = RAW / "common" / f"{name}.json"
+        for x in json.loads(path.read_text()):
+            r = x.get("result") or {}
+            u = r.get("usage") or {}
+            ids = [e["action_id"] for e in (r.get("state") or {}).get("ledger", [])]
+            kw = dict(usage=u, trial=x["trial"], raw=path, budget="20 model and 40 tool calls, 180 s", changed="whole system")
+            sys_, case = name.split("_")[0], x["case_id"] + (" repeat" if "repeat" in name else "")
+            t.add(sys_, case, "passed_lab_checker", int(x["passed"]), **kw)
+            t.add(sys_, case, "duplicate_writes", len(ids) - len(set(ids)), **kw)
+            t.add(sys_, case, "policy_violations", r.get("policy_violations", "n/a"), **kw)
+    t.save()
+    for sys_ in ("proposed", "baseline"):
+        rows = [r for r in t.rows if r["approach"] == sys_ and "repeat" not in r["case"]]
+        first = [r for r in rows if r["metric"] == "passed_lab_checker"]
+        num = lambda k: sum(float(r[k] or 0) for r in first)
+        say(sys_, "passed", sum(r["value"] for r in first), "of", len(first), "| duplicate writes", sum(r["value"] for r in rows if r["metric"] == "duplicate_writes"),
+            "| model calls", num("model_calls"), "| tokens in/out", num("input_tokens"), num("output_tokens"), "| seconds", round(num("seconds")))
+
+
+ALL = {"benchmark": benchmark, "orchestration": orchestration, "memory": memory, "models": models, "research": research, "story": base_story, "workflow": workflow, "prompts": prompts,
        "evaluators": evaluate, "ablation": ablation, "budget": budget, "lessons": learned}
 
 if __name__ == "__main__":

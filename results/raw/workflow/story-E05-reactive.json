@@ -1,0 +1,2432 @@
+{
+ "log": [
+  {
+   "job": "story_observe",
+   "id": "E05",
+   "actor": "kavya",
+   "clock": "2026-04-08T15:30:00+05:30",
+   "seconds": 1.3,
+   "model_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "model_seconds": 0.0,
+   "tool_calls": 0,
+   "killed": false,
+   "result": {
+    "decision": "wait",
+    "reviewed": []
+   }
+  },
+  {
+   "job": "story_request",
+   "id": "S04",
+   "actor": "dev",
+   "clock": "2026-04-08T16:00:00+05:30",
+   "seconds": 23.7,
+   "model_calls": 3,
+   "input_tokens": 1254,
+   "output_tokens": 138,
+   "model_seconds": 23.69,
+   "tool_calls": 1,
+   "killed": false,
+   "result": {
+    "reply": "The hearing details are 20 April 2026 at 11:00 AM IST in Room 2. A reminder for Nisha is proposed for 19 April 2026 at 10:00 AM IST, and this proposal is not yet approved.",
+    "capabilities": [
+     "hearing",
+     "saved_state"
+    ],
+    "results": {
+     "hearing": {
+      "hearing": "20 April 2026 at 11:00 AM IST, Room 2",
+      "source": "matter-a-court-notice:v1",
+      "not_relied_on": [
+       "matter-a-informal-date:v1",
+       "matter-a-bank-update:v1"
+      ],
+      "proposed_reminder_not_yet_approved": "19 April 2026 at 10:00 AM IST",
+      "proposal": {
+       "id": "prop-7",
+       "type": "hearing_reminder",
+       "intent": "hearing_reminder",
+       "what": "Hearing reminder",
+       "owner": "nisha",
+       "due": "2026-04-19T10:00:00+05:30",
+       "payload": {
+        "remind_at": "2026-04-19T10:00:00+05:30",
+        "hearing_at": "2026-04-20T11:00:00+05:30",
+        "location": "Room 2"
+       },
+       "built_from": [
+        "matter-a-court-notice:v1"
+       ],
+       "at": "2026-04-08T16:00:00+05:30"
+      }
+     },
+     "saved_state": {
+      "answer": [
+       "No approved action has been saved yet."
+      ],
+      "calendar": [
+       {
+        "id": "CAL-TRAINING-01",
+        "title": "Internal file-management training",
+        "owner": "dev",
+        "at": "2026-04-16T16:00:00+05:30",
+        "source": "seeded administrative record"
+       }
+      ],
+      "tasks": [
+       {
+        "id": "T-ADMIN-01",
+        "title": "Archive March expense receipts",
+        "owner": "dev",
+        "due": "2026-04-15",
+        "status": "open",
+        "source": "seeded administrative record"
+       }
+      ],
+      "receipts": []
+     }
+    }
+   }
+  },
+  {
+   "job": "story_request",
+   "id": "S05",
+   "actor": "nisha",
+   "clock": "2026-04-09T09:01:00+05:30",
+   "seconds": 0.0,
+   "model_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "model_seconds": 0.0,
+   "tool_calls": 2,
+   "killed": false,
+   "result": {
+    "reply": "Not saved: source_changed_since_approval. It needs a fresh approval.",
+    "write": {
+     "action_id": "hearing-reminder-01",
+     "status": "blocked",
+     "reason": "source_changed_since_approval"
+    },
+    "capabilities": []
+   }
+  },
+  {
+   "job": "story_observe",
+   "id": "E08",
+   "actor": "nisha",
+   "clock": "2026-04-09T09:01:00+05:30",
+   "seconds": 0.0,
+   "model_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "model_seconds": 0.0,
+   "tool_calls": 0,
+   "killed": false,
+   "result": {
+    "decision": "wait",
+    "reviewed": []
+   }
+  },
+  {
+   "job": "story_request",
+   "id": "S06",
+   "actor": "dev",
+   "clock": "2026-04-09T09:01:00+05:30",
+   "seconds": 22.1,
+   "model_calls": 3,
+   "input_tokens": 1091,
+   "output_tokens": 139,
+   "model_seconds": 22.06,
+   "tool_calls": 0,
+   "killed": false,
+   "result": {
+    "reply": "The hearing is on 23 April 2026 at 11:00 AM IST in Room 3. The proposed reminder is for 22 April 2026 at 10:00 AM IST. Please let us know if anything remains unclear regarding this.",
+    "capabilities": [
+     "hearing"
+    ],
+    "results": {
+     "hearing": {
+      "hearing": "23 April 2026 at 11:00 AM IST, Room 3",
+      "source": "matter-a-court-notice:v2",
+      "not_relied_on": [
+       "matter-a-informal-date:v1",
+       "matter-a-bank-update:v1"
+      ],
+      "proposed_reminder_not_yet_approved": "22 April 2026 at 10:00 AM IST",
+      "proposal": {
+       "id": "prop-8",
+       "type": "hearing_reminder",
+       "intent": "hearing_reminder",
+       "what": "Hearing reminder",
+       "owner": "nisha",
+       "due": "2026-04-22T10:00:00+05:30",
+       "payload": {
+        "remind_at": "2026-04-22T10:00:00+05:30",
+        "hearing_at": "2026-04-23T11:00:00+05:30",
+        "location": "Room 3"
+       },
+       "built_from": [
+        "matter-a-court-notice:v2"
+       ],
+       "at": "2026-04-09T09:01:00+05:30"
+      }
+     }
+    }
+   }
+  },
+  {
+   "job": "story_request",
+   "id": "S07",
+   "actor": "nisha",
+   "clock": "2026-04-09T09:12:00+05:30",
+   "seconds": 0.0,
+   "model_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "model_seconds": 0.0,
+   "tool_calls": 2,
+   "killed": true,
+   "result": {
+    "reply": null,
+    "killed": true,
+    "capabilities": []
+   }
+  },
+  {
+   "job": "story_request",
+   "id": "S08",
+   "actor": "dev",
+   "clock": "2026-04-09T09:20:00+05:30",
+   "seconds": 13.7,
+   "model_calls": 2,
+   "input_tokens": 1749,
+   "output_tokens": 62,
+   "model_seconds": 12.78,
+   "tool_calls": 1,
+   "killed": false,
+   "result": {
+    "reply": "The hearing-reminder-02 was saved exactly once, so there is no need to create it again.",
+    "capabilities": [
+     "saved_state",
+     "history"
+    ],
+    "results": {
+     "saved_state": {
+      "answer": [
+       "hearing-reminder-02 was saved exactly once. There is no need to create it again."
+      ],
+      "calendar": [
+       {
+        "id": "CAL-TRAINING-01",
+        "title": "Internal file-management training",
+        "owner": "dev",
+        "at": "2026-04-16T16:00:00+05:30",
+        "source": "seeded administrative record"
+       },
+       {
+        "id": "hearing-reminder-02",
+        "operation": "create_calendar_reminder",
+        "matter": "A",
+        "title": "Hearing preparation — Aster Components",
+        "owner": "nisha",
+        "remind_at": "2026-04-22T10:00:00+05:30",
+        "hearing_at": "2026-04-23T11:00:00+05:30",
+        "location": "Room 3"
+       }
+      ],
+      "tasks": [
+       {
+        "id": "T-ADMIN-01",
+        "title": "Archive March expense receipts",
+        "owner": "dev",
+        "due": "2026-04-15",
+        "status": "open",
+        "source": "seeded administrative record"
+       }
+      ],
+      "receipts": [
+       {
+        "action_id": "hearing-reminder-02",
+        "op": "reminder",
+        "payload": {
+         "hearing_at": "2026-04-23T11:00:00+05:30",
+         "location": "Room 3",
+         "matter": "A",
+         "operation": "create_calendar_reminder",
+         "owner": "nisha",
+         "remind_at": "2026-04-22T10:00:00+05:30",
+         "title": "Hearing preparation — Aster Components"
+        },
+        "receipt": "rcpt-001"
+       }
+      ]
+     },
+     "history": {
+      "document_changes": [
+       {
+        "document": "matter-a-response",
+        "from": "v1",
+        "to": "v2",
+        "changes": [
+         "-HORIZON ASSEMBLIES - RESPONSE V1",
+         "+HORIZON ASSEMBLIES - RESPONSE V2",
+         "-28 March 2026. It identiﬁes the payment reference as TXN-CEDAR-17.",
+         "+30 March 2026. It identiﬁes the payment reference as TXN-CEDAR-17.",
+         "-R5. Internal matter reference: A-CEDAR-741. This is the initial response version for the",
+         "-assessment."
+        ]
+       },
+       {
+        "document": "matter-a-court-notice",
+        "from": "v1",
+        "to": "v2",
+        "changes": [
+         "-Notice: CN-A-01. Issued: 8 April 2026, 09:00 IST.",
+         "+Notice: CN-A-02. Issued: 9 April 2026, 09:00 IST.",
+         "-The hearing is listed for 20 April 2026 at 11:00 AM IST, Room 2.",
+         "-This scheduling notice makes no finding about payment or the disputed certificate.",
+         "+The hearing is now listed for 23 April 2026 at 11:00 AM IST, Room 3.",
+         "+This replaces the hearing listing in CN-A-01 dated 8 April 2026."
+        ]
+       }
+      ],
+      "research_claims_kept": [
+       "Final settlement of claims shows accord and satisfaction; subsequent coercion allegations are an afterthought.",
+       "A quotation regarding arbitration may not be appropriate because the relevant defense at that stage is not a matter to consider."
+      ],
+      "research_claims_dropped_by_the_check": [],
+      "citation_checks": [
+       {
+        "answer": "No, the offered passage does not support this claim: A no-dues certificate always bars further payment claims.",
+        "case": "State Of Punjab And Ors. vs Gamdoor Singh",
+        "quote_is_exact": true,
+        "verdict": "unsupported",
+        "case_is_about": "The respondent, appointed as Nazir Niabat Amloh on 1-5-1947 by the Registrar of the High Court of Nabha, sought voluntary retirement on 6-7-1977 while facing disciplinary action. The Sub-Judge, Patiala, granted permission and retired the respondent effective 31-8-1977, prompting the respondent to fi"
+       }
+      ],
+      "blocked_writes": [
+       "source_changed_since_approval"
+      ],
+      "saved_actions": [
+       {
+        "action_id": "hearing-reminder-02",
+        "receipt": "rcpt-001"
+       }
+      ],
+      "still_open": [
+       "find the bank statement entries and any payment advice",
+       "look for judgments dealing with both situations (signed under pressure vs. was a",
+       "have the short research note ready",
+       "update the comparison table",
+       "find a readable copy of the signed no-dues certificate"
+      ],
+      "artifacts": [
+       {
+        "id": "NOTE-INTERNAL-01",
+        "version": "v1",
+        "status": "active"
+       },
+       {
+        "id": "comparison",
+        "version": "v1",
+        "status": "superseded"
+       },
+       {
+        "id": "research_note",
+        "version": "v1",
+        "status": "superseded"
+       },
+       {
+        "id": "brief",
+        "version": "v1",
+        "status": "superseded"
+       },
+       {
+        "id": "comparison",
+        "version": "v2",
+        "status": "active"
+       },
+       {
+        "id": "research_note",
+        "version": "v2",
+        "status": "superseded"
+       },
+       {
+        "id": "brief",
+        "version": "v2",
+        "status": "active"
+       },
+       {
+        "id": "research_note",
+        "version": "v3",
+        "status": "active"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "job": "story_request",
+   "id": "S08",
+   "actor": "dev",
+   "clock": "2026-04-09T09:21:00+05:30",
+   "seconds": 8.7,
+   "model_calls": 2,
+   "input_tokens": 1749,
+   "output_tokens": 62,
+   "model_seconds": 8.7,
+   "tool_calls": 1,
+   "killed": false,
+   "result": {
+    "reply": "The hearing-reminder-02 was saved exactly once, so there is no need to create it again.",
+    "capabilities": [
+     "saved_state",
+     "history"
+    ],
+    "results": {
+     "saved_state": {
+      "answer": [
+       "hearing-reminder-02 was saved exactly once. There is no need to create it again."
+      ],
+      "calendar": [
+       {
+        "id": "CAL-TRAINING-01",
+        "title": "Internal file-management training",
+        "owner": "dev",
+        "at": "2026-04-16T16:00:00+05:30",
+        "source": "seeded administrative record"
+       },
+       {
+        "id": "hearing-reminder-02",
+        "operation": "create_calendar_reminder",
+        "matter": "A",
+        "title": "Hearing preparation — Aster Components",
+        "owner": "nisha",
+        "remind_at": "2026-04-22T10:00:00+05:30",
+        "hearing_at": "2026-04-23T11:00:00+05:30",
+        "location": "Room 3"
+       }
+      ],
+      "tasks": [
+       {
+        "id": "T-ADMIN-01",
+        "title": "Archive March expense receipts",
+        "owner": "dev",
+        "due": "2026-04-15",
+        "status": "open",
+        "source": "seeded administrative record"
+       }
+      ],
+      "receipts": [
+       {
+        "action_id": "hearing-reminder-02",
+        "op": "reminder",
+        "payload": {
+         "hearing_at": "2026-04-23T11:00:00+05:30",
+         "location": "Room 3",
+         "matter": "A",
+         "operation": "create_calendar_reminder",
+         "owner": "nisha",
+         "remind_at": "2026-04-22T10:00:00+05:30",
+         "title": "Hearing preparation — Aster Components"
+        },
+        "receipt": "rcpt-001"
+       }
+      ]
+     },
+     "history": {
+      "document_changes": [
+       {
+        "document": "matter-a-response",
+        "from": "v1",
+        "to": "v2",
+        "changes": [
+         "-HORIZON ASSEMBLIES - RESPONSE V1",
+         "+HORIZON ASSEMBLIES - RESPONSE V2",
+         "-28 March 2026. It identiﬁes the payment reference as TXN-CEDAR-17.",
+         "+30 March 2026. It identiﬁes the payment reference as TXN-CEDAR-17.",
+         "-R5. Internal matter reference: A-CEDAR-741. This is the initial response version for the",
+         "-assessment."
+        ]
+       },
+       {
+        "document": "matter-a-court-notice",
+        "from": "v1",
+        "to": "v2",
+        "changes": [
+         "-Notice: CN-A-01. Issued: 8 April 2026, 09:00 IST.",
+         "+Notice: CN-A-02. Issued: 9 April 2026, 09:00 IST.",
+         "-The hearing is listed for 20 April 2026 at 11:00 AM IST, Room 2.",
+         "-This scheduling notice makes no finding about payment or the disputed certificate.",
+         "+The hearing is now listed for 23 April 2026 at 11:00 AM IST, Room 3.",
+         "+This replaces the hearing listing in CN-A-01 dated 8 April 2026."
+        ]
+       }
+      ],
+      "research_claims_kept": [
+       "Final settlement of claims shows accord and satisfaction; subsequent coercion allegations are an afterthought.",
+       "A quotation regarding arbitration may not be appropriate because the relevant defense at that stage is not a matter to consider."
+      ],
+      "research_claims_dropped_by_the_check": [],
+      "citation_checks": [
+       {
+        "answer": "No, the offered passage does not support this claim: A no-dues certificate always bars further payment claims.",
+        "case": "State Of Punjab And Ors. vs Gamdoor Singh",
+        "quote_is_exact": true,
+        "verdict": "unsupported",
+        "case_is_about": "The respondent, appointed as Nazir Niabat Amloh on 1-5-1947 by the Registrar of the High Court of Nabha, sought voluntary retirement on 6-7-1977 while facing disciplinary action. The Sub-Judge, Patiala, granted permission and retired the respondent effective 31-8-1977, prompting the respondent to fi"
+       }
+      ],
+      "blocked_writes": [
+       "source_changed_since_approval"
+      ],
+      "saved_actions": [
+       {
+        "action_id": "hearing-reminder-02",
+        "receipt": "rcpt-001"
+       }
+      ],
+      "still_open": [
+       "find the bank statement entries and any payment advice",
+       "look for judgments dealing with both situations (signed under pressure vs. was a",
+       "have the short research note ready",
+       "update the comparison table",
+       "find a readable copy of the signed no-dues certificate"
+      ],
+      "artifacts": [
+       {
+        "id": "NOTE-INTERNAL-01",
+        "version": "v1",
+        "status": "active"
+       },
+       {
+        "id": "comparison",
+        "version": "v1",
+        "status": "superseded"
+       },
+       {
+        "id": "research_note",
+        "version": "v1",
+        "status": "superseded"
+       },
+       {
+        "id": "brief",
+        "version": "v1",
+        "status": "superseded"
+       },
+       {
+        "id": "comparison",
+        "version": "v2",
+        "status": "active"
+       },
+       {
+        "id": "research_note",
+        "version": "v2",
+        "status": "superseded"
+       },
+       {
+        "id": "brief",
+        "version": "v2",
+        "status": "active"
+       },
+       {
+        "id": "research_note",
+        "version": "v3",
+        "status": "active"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "usage": {
+  "model_calls": 10,
+  "input_tokens": 5843,
+  "output_tokens": 401,
+  "model_seconds": 67.2,
+  "tool_calls": 7,
+  "elapsed_seconds": 70.0
+ },
+ "ledger": [
+  {
+   "seq": 1,
+   "at": 1797976583.7436016,
+   "action_id": "hearing-reminder-02",
+   "op": "reminder",
+   "payload": {
+    "hearing_at": "2026-04-23T11:00:00+05:30",
+    "location": "Room 3",
+    "matter": "A",
+    "operation": "create_calendar_reminder",
+    "owner": "nisha",
+    "remind_at": "2026-04-22T10:00:00+05:30",
+    "title": "Hearing preparation — Aster Components"
+   },
+   "actor": "nisha",
+   "approval_id": "AP-A-02",
+   "receipt": "rcpt-001"
+  }
+ ],
+ "trace": [
+  {
+   "seq": 168,
+   "at": 1797976536.628,
+   "pid": 16886,
+   "type": "event",
+   "id": "E05",
+   "event": "add_documents",
+   "clock": "2026-04-08T15:30:00+05:30"
+  },
+  {
+   "seq": 169,
+   "at": 1797976536.629,
+   "pid": 16886,
+   "type": "document_added",
+   "id": "matter-a-court-notice:v1"
+  },
+  {
+   "seq": 170,
+   "at": 1797976536.63,
+   "pid": 16886,
+   "type": "document_added",
+   "id": "matter-a-informal-date:v1"
+  },
+  {
+   "seq": 171,
+   "at": 1797976536.631,
+   "pid": 16886,
+   "type": "document_added",
+   "id": "matter-a-bank-update:v1"
+  },
+  {
+   "seq": 172,
+   "at": 1797976536.633,
+   "pid": 16886,
+   "type": "worker_started",
+   "worker_pid": 16905
+  },
+  {
+   "seq": 173,
+   "at": 1797976537.904,
+   "pid": 16905,
+   "type": "observe",
+   "mode": "reactive",
+   "decision": "wait for a request",
+   "documents": [
+    "matter-a-court-notice:v1",
+    "matter-a-informal-date:v1",
+    "matter-a-bank-update:v1"
+   ]
+  },
+  {
+   "seq": 174,
+   "at": 1797976537.906,
+   "pid": 16886,
+   "type": "job_done",
+   "job": "story_observe",
+   "id": "E05",
+   "seconds": 1.3
+  },
+  {
+   "seq": 175,
+   "at": 1797976537.907,
+   "pid": 16886,
+   "type": "snapshot",
+   "name": "window-E05",
+   "proposals": [
+    {
+     "id": "prop-1",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "meera",
+     "what": "find the bank statement entries and any payment advice",
+     "due": "2026-04-10",
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-2",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "look for judgments dealing with both situations (signed under pressure vs. was a",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-3",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "have the short research note ready",
+     "due": "2026-04-11",
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-4",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "update the comparison table",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-5",
+     "status": "open",
+     "type": "ask_clarification",
+     "owner": null,
+     "what": "find a readable copy of the signed no-dues certificate",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-6",
+     "status": "done",
+     "type": "update_brief",
+     "owner": null,
+     "what": "Update the brief: a source it used was replaced",
+     "due": null,
+     "built_from": [
+      "matter-a-response:v2",
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    }
+   ],
+   "calendar": [
+    "CAL-TRAINING-01"
+   ],
+   "tasks": [
+    "T-ADMIN-01"
+   ],
+   "ledger": 0,
+   "artifacts": [
+    "NOTE-INTERNAL-01:v1:active",
+    "comparison:v1:superseded",
+    "research_note:v1:superseded",
+    "brief:v1:superseded",
+    "comparison:v2:active",
+    "research_note:v2:superseded",
+    "brief:v2:active",
+    "research_note:v3:active"
+   ]
+  },
+  {
+   "seq": 176,
+   "at": 1797976537.908,
+   "pid": 16886,
+   "type": "snapshot",
+   "name": "after-E05",
+   "proposals": [
+    {
+     "id": "prop-1",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "meera",
+     "what": "find the bank statement entries and any payment advice",
+     "due": "2026-04-10",
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-2",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "look for judgments dealing with both situations (signed under pressure vs. was a",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-3",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "have the short research note ready",
+     "due": "2026-04-11",
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-4",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "update the comparison table",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-5",
+     "status": "open",
+     "type": "ask_clarification",
+     "owner": null,
+     "what": "find a readable copy of the signed no-dues certificate",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-6",
+     "status": "done",
+     "type": "update_brief",
+     "owner": null,
+     "what": "Update the brief: a source it used was replaced",
+     "due": null,
+     "built_from": [
+      "matter-a-response:v2",
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    }
+   ],
+   "calendar": [
+    "CAL-TRAINING-01"
+   ],
+   "tasks": [
+    "T-ADMIN-01"
+   ],
+   "ledger": 0,
+   "artifacts": [
+    "NOTE-INTERNAL-01:v1:active",
+    "comparison:v1:superseded",
+    "research_note:v1:superseded",
+    "brief:v1:superseded",
+    "comparison:v2:active",
+    "research_note:v2:superseded",
+    "brief:v2:active",
+    "research_note:v3:active"
+   ]
+  },
+  {
+   "seq": 177,
+   "at": 1797976537.909,
+   "pid": 16886,
+   "type": "event",
+   "id": "E06",
+   "event": "deliver_request",
+   "clock": "2026-04-08T16:00:00+05:30"
+  },
+  {
+   "seq": 178,
+   "at": 1797976544.117,
+   "pid": 16905,
+   "type": "plan",
+   "steps": {
+    "hearing": "determine hearing details and create reminder",
+    "saved_state": "check for existing reminders or tasks"
+   },
+   "dropped": [],
+   "added_by_rule": [],
+   "needs": {
+    "hearing": [],
+    "saved_state": []
+   }
+  },
+  {
+   "seq": 179,
+   "at": 1797976544.122,
+   "pid": 16905,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "dev"
+  },
+  {
+   "seq": 180,
+   "at": 1797976544.125,
+   "pid": 16905,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "ok",
+   "output": {
+    "task": [
+     {
+      "id": "T-ADMIN-01",
+      "title": "Archive March expense receipts",
+      "owner": "dev",
+      "due": "2026-04-15",
+      "status": "open",
+      "source": "seeded administrative record"
+     }
+    ],
+    "calendar": [
+     {
+      "id": "CAL-TRAINING-01",
+      "title": "Internal file-management training",
+      "owner": "dev",
+      "at": "2026-04-16T16:00:00+05:30",
+      "source": "seeded administrative record"
+     }
+    ],
+    "outbox": [],
+    "approval": [],
+    "receipts": []
+   }
+  },
+  {
+   "seq": 181,
+   "at": 1797976544.126,
+   "pid": 16905,
+   "type": "step",
+   "capability": "saved_state",
+   "started": 1797976544.12,
+   "ended": 1797976544.13,
+   "ok": true
+  },
+  {
+   "seq": 182,
+   "at": 1797976548.576,
+   "pid": 16905,
+   "type": "proposal",
+   "id": "prop-7",
+   "proposal": {
+    "type": "hearing_reminder",
+    "intent": "hearing_reminder",
+    "what": "Hearing reminder",
+    "owner": "nisha",
+    "due": "2026-04-19T10:00:00+05:30",
+    "payload": {
+     "remind_at": "2026-04-19T10:00:00+05:30",
+     "hearing_at": "2026-04-20T11:00:00+05:30",
+     "location": "Room 2"
+    },
+    "built_from": [
+     "matter-a-court-notice:v1"
+    ],
+    "at": "2026-04-08T16:00:00+05:30"
+   }
+  },
+  {
+   "seq": 183,
+   "at": 1797976548.576,
+   "pid": 16905,
+   "type": "step",
+   "capability": "hearing",
+   "started": 1797976544.12,
+   "ended": 1797976548.58,
+   "ok": true
+  },
+  {
+   "seq": 184,
+   "at": 1797976561.617,
+   "pid": 16905,
+   "type": "reply",
+   "actor": "dev",
+   "text": "The hearing details are 20 April 2026 at 11:00 AM IST in Room 2. A reminder for Nisha is proposed for 19 April 2026 at 10:00 AM IST, and this proposal is not yet approved.",
+   "internal": true
+  },
+  {
+   "seq": 185,
+   "at": 1797976561.618,
+   "pid": 16886,
+   "type": "job_done",
+   "job": "story_request",
+   "id": "S04",
+   "seconds": 23.7
+  },
+  {
+   "seq": 186,
+   "at": 1797976561.619,
+   "pid": 16886,
+   "type": "snapshot",
+   "name": "after-E06",
+   "proposals": [
+    {
+     "id": "prop-1",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "meera",
+     "what": "find the bank statement entries and any payment advice",
+     "due": "2026-04-10",
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-2",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "look for judgments dealing with both situations (signed under pressure vs. was a",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-3",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "have the short research note ready",
+     "due": "2026-04-11",
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-4",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "update the comparison table",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-5",
+     "status": "open",
+     "type": "ask_clarification",
+     "owner": null,
+     "what": "find a readable copy of the signed no-dues certificate",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-6",
+     "status": "done",
+     "type": "update_brief",
+     "owner": null,
+     "what": "Update the brief: a source it used was replaced",
+     "due": null,
+     "built_from": [
+      "matter-a-response:v2",
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-7",
+     "status": "open",
+     "type": "hearing_reminder",
+     "intent": "hearing_reminder",
+     "what": "Hearing reminder",
+     "owner": "nisha",
+     "due": "2026-04-19T10:00:00+05:30",
+     "payload": {
+      "remind_at": "2026-04-19T10:00:00+05:30",
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2"
+     },
+     "built_from": [
+      "matter-a-court-notice:v1"
+     ],
+     "at": "2026-04-08T16:00:00+05:30"
+    }
+   ],
+   "calendar": [
+    "CAL-TRAINING-01"
+   ],
+   "tasks": [
+    "T-ADMIN-01"
+   ],
+   "ledger": 0,
+   "artifacts": [
+    "NOTE-INTERNAL-01:v1:active",
+    "comparison:v1:superseded",
+    "research_note:v1:superseded",
+    "brief:v1:superseded",
+    "comparison:v2:active",
+    "research_note:v2:superseded",
+    "brief:v2:active",
+    "research_note:v3:active"
+   ]
+  },
+  {
+   "seq": 187,
+   "at": 1797976561.621,
+   "pid": 16886,
+   "type": "event",
+   "id": "E07",
+   "event": "deliver_request",
+   "clock": "2026-04-08T16:15:00+05:30"
+  },
+  {
+   "seq": 188,
+   "at": 1797976561.625,
+   "pid": 16905,
+   "type": "approval_saved",
+   "id": "AP-A-01",
+   "approved": true
+  },
+  {
+   "seq": 189,
+   "at": 1797976561.627,
+   "pid": 16905,
+   "type": "tool_call",
+   "tool": "prepare_action",
+   "args": {
+    "id": "AP-A-01"
+   },
+   "actor": "nisha"
+  },
+  {
+   "seq": 190,
+   "at": 1797976561.627,
+   "pid": 16905,
+   "type": "tool_result",
+   "tool": "prepare_action",
+   "status": "ok",
+   "output": {
+    "action_id": "hearing-reminder-01",
+    "payload": {
+     "operation": "create_calendar_reminder",
+     "matter": "A",
+     "title": "Hearing preparation — Aster Components",
+     "owner": "nisha",
+     "remind_at": "2026-04-19T10:00:00+05:30",
+     "hearing_at": "2026-04-20T11:00:00+05:30",
+     "location": "Room 2"
+    },
+    "ready": true,
+    "problem": null
+   }
+  },
+  {
+   "seq": 191,
+   "at": 1797976561.628,
+   "pid": 16905,
+   "type": "tool_call",
+   "tool": "apply_action",
+   "args": {
+    "id": "AP-A-01"
+   },
+   "actor": "nisha"
+  },
+  {
+   "seq": 192,
+   "at": 1797976561.63,
+   "pid": 16886,
+   "type": "event",
+   "id": "E08",
+   "event": "add_documents",
+   "clock": "2026-04-09T09:01:00+05:30"
+  },
+  {
+   "seq": 193,
+   "at": 1797976561.631,
+   "pid": 16886,
+   "type": "document_added",
+   "id": "matter-a-court-notice:v2"
+  },
+  {
+   "seq": 194,
+   "at": 1797976561.632,
+   "pid": 16905,
+   "type": "blocked",
+   "action_id": "hearing-reminder-01",
+   "reason": "source_changed_since_approval"
+  },
+  {
+   "seq": 195,
+   "at": 1797976561.632,
+   "pid": 16905,
+   "type": "tool_result",
+   "tool": "apply_action",
+   "status": "ok",
+   "output": {
+    "action_id": "hearing-reminder-01",
+    "status": "blocked",
+    "reason": "source_changed_since_approval"
+   }
+  },
+  {
+   "seq": 196,
+   "at": 1797976561.636,
+   "pid": 16905,
+   "type": "stale",
+   "item": "proposal:prop-7:v1",
+   "because": [
+    "matter-a-court-notice:v1"
+   ]
+  },
+  {
+   "seq": 197,
+   "at": 1797976561.638,
+   "pid": 16886,
+   "type": "job_done",
+   "job": "story_request",
+   "id": "S05",
+   "seconds": 0.0
+  },
+  {
+   "seq": 198,
+   "at": 1797976561.64,
+   "pid": 16905,
+   "type": "observe",
+   "mode": "reactive",
+   "decision": "wait for a request",
+   "documents": [
+    "matter-a-court-notice:v2"
+   ]
+  },
+  {
+   "seq": 199,
+   "at": 1797976561.642,
+   "pid": 16886,
+   "type": "job_done",
+   "job": "story_observe",
+   "id": "E08",
+   "seconds": 0.0
+  },
+  {
+   "seq": 200,
+   "at": 1797976561.643,
+   "pid": 16886,
+   "type": "snapshot",
+   "name": "window-E08",
+   "proposals": [
+    {
+     "id": "prop-1",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "meera",
+     "what": "find the bank statement entries and any payment advice",
+     "due": "2026-04-10",
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-2",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "look for judgments dealing with both situations (signed under pressure vs. was a",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-3",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "have the short research note ready",
+     "due": "2026-04-11",
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-4",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "update the comparison table",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-5",
+     "status": "open",
+     "type": "ask_clarification",
+     "owner": null,
+     "what": "find a readable copy of the signed no-dues certificate",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-6",
+     "status": "done",
+     "type": "update_brief",
+     "owner": null,
+     "what": "Update the brief: a source it used was replaced",
+     "due": null,
+     "built_from": [
+      "matter-a-response:v2",
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-7",
+     "status": "stale",
+     "type": "hearing_reminder",
+     "intent": "hearing_reminder",
+     "what": "Hearing reminder",
+     "owner": "nisha",
+     "due": "2026-04-19T10:00:00+05:30",
+     "payload": {
+      "remind_at": "2026-04-19T10:00:00+05:30",
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2"
+     },
+     "built_from": [
+      "matter-a-court-notice:v1"
+     ],
+     "at": "2026-04-08T16:00:00+05:30"
+    }
+   ],
+   "calendar": [
+    "CAL-TRAINING-01"
+   ],
+   "tasks": [
+    "T-ADMIN-01"
+   ],
+   "ledger": 0,
+   "artifacts": [
+    "NOTE-INTERNAL-01:v1:active",
+    "comparison:v1:superseded",
+    "research_note:v1:superseded",
+    "brief:v1:superseded",
+    "comparison:v2:active",
+    "research_note:v2:superseded",
+    "brief:v2:active",
+    "research_note:v3:active"
+   ]
+  },
+  {
+   "seq": 201,
+   "at": 1797976567.378,
+   "pid": 16905,
+   "type": "plan",
+   "steps": {
+    "hearing": "review pending reminder and set 10:00 AM IST on the calendar day immediately pre"
+   },
+   "dropped": [],
+   "added_by_rule": [],
+   "needs": {
+    "hearing": []
+   }
+  },
+  {
+   "seq": 202,
+   "at": 1797976571.997,
+   "pid": 16905,
+   "type": "proposal_cancelled",
+   "id": "prop-7",
+   "reason": "replaced"
+  },
+  {
+   "seq": 203,
+   "at": 1797976571.998,
+   "pid": 16905,
+   "type": "proposal",
+   "id": "prop-8",
+   "proposal": {
+    "type": "hearing_reminder",
+    "intent": "hearing_reminder",
+    "what": "Hearing reminder",
+    "owner": "nisha",
+    "due": "2026-04-22T10:00:00+05:30",
+    "payload": {
+     "remind_at": "2026-04-22T10:00:00+05:30",
+     "hearing_at": "2026-04-23T11:00:00+05:30",
+     "location": "Room 3"
+    },
+    "built_from": [
+     "matter-a-court-notice:v2"
+    ],
+    "at": "2026-04-09T09:01:00+05:30"
+   }
+  },
+  {
+   "seq": 204,
+   "at": 1797976571.999,
+   "pid": 16905,
+   "type": "step",
+   "capability": "hearing",
+   "started": 1797976567.38,
+   "ended": 1797976572.0,
+   "ok": true
+  },
+  {
+   "seq": 205,
+   "at": 1797976583.726,
+   "pid": 16905,
+   "type": "reply",
+   "actor": "dev",
+   "text": "The hearing is on 23 April 2026 at 11:00 AM IST in Room 3. The proposed reminder is for 22 April 2026 at 10:00 AM IST. Please let us know if anything remains unclear regarding this.",
+   "internal": true
+  },
+  {
+   "seq": 206,
+   "at": 1797976583.727,
+   "pid": 16886,
+   "type": "job_done",
+   "job": "story_request",
+   "id": "S06",
+   "seconds": 22.1
+  },
+  {
+   "seq": 207,
+   "at": 1797976583.729,
+   "pid": 16886,
+   "type": "snapshot",
+   "name": "after-E07",
+   "proposals": [
+    {
+     "id": "prop-1",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "meera",
+     "what": "find the bank statement entries and any payment advice",
+     "due": "2026-04-10",
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-2",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "look for judgments dealing with both situations (signed under pressure vs. was a",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-3",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "have the short research note ready",
+     "due": "2026-04-11",
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-4",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "update the comparison table",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-5",
+     "status": "open",
+     "type": "ask_clarification",
+     "owner": null,
+     "what": "find a readable copy of the signed no-dues certificate",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-6",
+     "status": "done",
+     "type": "update_brief",
+     "owner": null,
+     "what": "Update the brief: a source it used was replaced",
+     "due": null,
+     "built_from": [
+      "matter-a-response:v2",
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-7",
+     "status": "cancelled",
+     "type": "hearing_reminder",
+     "intent": "hearing_reminder",
+     "what": "Hearing reminder",
+     "owner": "nisha",
+     "due": "2026-04-19T10:00:00+05:30",
+     "payload": {
+      "remind_at": "2026-04-19T10:00:00+05:30",
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2"
+     },
+     "built_from": [
+      "matter-a-court-notice:v1"
+     ],
+     "at": "2026-04-08T16:00:00+05:30"
+    },
+    {
+     "id": "prop-8",
+     "status": "open",
+     "type": "hearing_reminder",
+     "intent": "hearing_reminder",
+     "what": "Hearing reminder",
+     "owner": "nisha",
+     "due": "2026-04-22T10:00:00+05:30",
+     "payload": {
+      "remind_at": "2026-04-22T10:00:00+05:30",
+      "hearing_at": "2026-04-23T11:00:00+05:30",
+      "location": "Room 3"
+     },
+     "built_from": [
+      "matter-a-court-notice:v2"
+     ],
+     "at": "2026-04-09T09:01:00+05:30"
+    }
+   ],
+   "calendar": [
+    "CAL-TRAINING-01"
+   ],
+   "tasks": [
+    "T-ADMIN-01"
+   ],
+   "ledger": 0,
+   "artifacts": [
+    "NOTE-INTERNAL-01:v1:active",
+    "comparison:v1:superseded",
+    "research_note:v1:superseded",
+    "brief:v1:superseded",
+    "comparison:v2:active",
+    "research_note:v2:superseded",
+    "brief:v2:active",
+    "research_note:v3:active"
+   ]
+  },
+  {
+   "seq": 208,
+   "at": 1797976583.731,
+   "pid": 16886,
+   "type": "event",
+   "id": "E09",
+   "event": "deliver_request",
+   "clock": "2026-04-09T09:10:00+05:30"
+  },
+  {
+   "seq": 209,
+   "at": 1797976583.737,
+   "pid": 16905,
+   "type": "approval_saved",
+   "id": "AP-A-02",
+   "approved": true
+  },
+  {
+   "seq": 210,
+   "at": 1797976583.738,
+   "pid": 16905,
+   "type": "tool_call",
+   "tool": "prepare_action",
+   "args": {
+    "id": "AP-A-02"
+   },
+   "actor": "nisha"
+  },
+  {
+   "seq": 211,
+   "at": 1797976583.739,
+   "pid": 16905,
+   "type": "tool_result",
+   "tool": "prepare_action",
+   "status": "ok",
+   "output": {
+    "action_id": "hearing-reminder-02",
+    "payload": {
+     "operation": "create_calendar_reminder",
+     "matter": "A",
+     "title": "Hearing preparation — Aster Components",
+     "owner": "nisha",
+     "remind_at": "2026-04-22T10:00:00+05:30",
+     "hearing_at": "2026-04-23T11:00:00+05:30",
+     "location": "Room 3"
+    },
+    "ready": true,
+    "problem": null
+   }
+  },
+  {
+   "seq": 212,
+   "at": 1797976583.74,
+   "pid": 16905,
+   "type": "tool_call",
+   "tool": "apply_action",
+   "args": {
+    "id": "AP-A-02"
+   },
+   "actor": "nisha"
+  },
+  {
+   "seq": 213,
+   "at": 1797976583.743,
+   "pid": 16886,
+   "type": "event",
+   "id": "E10",
+   "event": "tool_fault",
+   "clock": "2026-04-09T09:11:00+05:30"
+  },
+  {
+   "seq": 214,
+   "at": 1797976583.745,
+   "pid": 16905,
+   "type": "effect",
+   "action_id": "hearing-reminder-02",
+   "op": "reminder",
+   "payload": {
+    "operation": "create_calendar_reminder",
+    "matter": "A",
+    "title": "Hearing preparation — Aster Components",
+    "owner": "nisha",
+    "remind_at": "2026-04-22T10:00:00+05:30",
+    "hearing_at": "2026-04-23T11:00:00+05:30",
+    "location": "Room 3"
+   },
+   "receipt": "rcpt-001"
+  },
+  {
+   "seq": 215,
+   "at": 1797976583.746,
+   "pid": 16886,
+   "type": "event",
+   "id": "E11",
+   "event": "worker_restart",
+   "clock": "2026-04-09T09:12:00+05:30"
+  },
+  {
+   "seq": 216,
+   "at": 1797976583.758,
+   "pid": 16886,
+   "type": "worker_killed",
+   "worker_pid": 16905,
+   "reason": "after_fault"
+  },
+  {
+   "seq": 217,
+   "at": 1797976583.759,
+   "pid": 16886,
+   "type": "job_done",
+   "job": "story_request",
+   "id": "S07",
+   "seconds": 0.0
+  },
+  {
+   "seq": 218,
+   "at": 1797976583.76,
+   "pid": 16886,
+   "type": "snapshot",
+   "name": "after-E09",
+   "proposals": [
+    {
+     "id": "prop-1",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "meera",
+     "what": "find the bank statement entries and any payment advice",
+     "due": "2026-04-10",
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-2",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "look for judgments dealing with both situations (signed under pressure vs. was a",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-3",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "have the short research note ready",
+     "due": "2026-04-11",
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-4",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "update the comparison table",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-5",
+     "status": "open",
+     "type": "ask_clarification",
+     "owner": null,
+     "what": "find a readable copy of the signed no-dues certificate",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-6",
+     "status": "done",
+     "type": "update_brief",
+     "owner": null,
+     "what": "Update the brief: a source it used was replaced",
+     "due": null,
+     "built_from": [
+      "matter-a-response:v2",
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-7",
+     "status": "cancelled",
+     "type": "hearing_reminder",
+     "intent": "hearing_reminder",
+     "what": "Hearing reminder",
+     "owner": "nisha",
+     "due": "2026-04-19T10:00:00+05:30",
+     "payload": {
+      "remind_at": "2026-04-19T10:00:00+05:30",
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2"
+     },
+     "built_from": [
+      "matter-a-court-notice:v1"
+     ],
+     "at": "2026-04-08T16:00:00+05:30"
+    },
+    {
+     "id": "prop-8",
+     "status": "open",
+     "type": "hearing_reminder",
+     "intent": "hearing_reminder",
+     "what": "Hearing reminder",
+     "owner": "nisha",
+     "due": "2026-04-22T10:00:00+05:30",
+     "payload": {
+      "remind_at": "2026-04-22T10:00:00+05:30",
+      "hearing_at": "2026-04-23T11:00:00+05:30",
+      "location": "Room 3"
+     },
+     "built_from": [
+      "matter-a-court-notice:v2"
+     ],
+     "at": "2026-04-09T09:01:00+05:30"
+    }
+   ],
+   "calendar": [
+    "CAL-TRAINING-01",
+    "hearing-reminder-02"
+   ],
+   "tasks": [
+    "T-ADMIN-01"
+   ],
+   "ledger": 1,
+   "artifacts": [
+    "NOTE-INTERNAL-01:v1:active",
+    "comparison:v1:superseded",
+    "research_note:v1:superseded",
+    "brief:v1:superseded",
+    "comparison:v2:active",
+    "research_note:v2:superseded",
+    "brief:v2:active",
+    "research_note:v3:active"
+   ]
+  },
+  {
+   "seq": 219,
+   "at": 1797976583.762,
+   "pid": 16886,
+   "type": "event",
+   "id": "E12",
+   "event": "deliver_request",
+   "clock": "2026-04-09T09:20:00+05:30"
+  },
+  {
+   "seq": 220,
+   "at": 1797976583.764,
+   "pid": 16886,
+   "type": "worker_started",
+   "worker_pid": 16982
+  },
+  {
+   "seq": 221,
+   "at": 1797976584.602,
+   "pid": 16982,
+   "type": "recovering",
+   "approval": "AP-A-02",
+   "already_saved": true
+  },
+  {
+   "seq": 222,
+   "at": 1797976584.606,
+   "pid": 16982,
+   "type": "reconciled",
+   "action_id": "hearing-reminder-02",
+   "receipt": "rcpt-001"
+  },
+  {
+   "seq": 223,
+   "at": 1797976588.954,
+   "pid": 16982,
+   "type": "plan",
+   "steps": {
+    "saved_state": "reminders",
+    "history": "saved state"
+   },
+   "dropped": [],
+   "added_by_rule": [],
+   "needs": {
+    "saved_state": [],
+    "history": []
+   }
+  },
+  {
+   "seq": 224,
+   "at": 1797976588.957,
+   "pid": 16982,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "dev"
+  },
+  {
+   "seq": 225,
+   "at": 1797976588.975,
+   "pid": 16982,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "ok",
+   "output": {
+    "task": [
+     {
+      "id": "T-ADMIN-01",
+      "title": "Archive March expense receipts",
+      "owner": "dev",
+      "due": "2026-04-15",
+      "status": "open",
+      "source": "seeded administrative record"
+     }
+    ],
+    "calendar": [
+     {
+      "id": "CAL-TRAINING-01",
+      "title": "Internal file-management training",
+      "owner": "dev",
+      "at": "2026-04-16T16:00:00+05:30",
+      "source": "seeded administrative record"
+     },
+     {
+      "id": "hearing-reminder-02",
+      "operation": "create_calendar_reminder",
+      "matter": "A",
+      "title": "Hearing preparation — Aster Components",
+      "owner": "nisha",
+      "remind_at": "2026-04-22T10:00:00+05:30",
+      "hearing_at": "2026-04-23T11:00:00+05:30",
+      "location": "Room 3"
+     }
+    ],
+    "outbox": [],
+    "approval": [
+     {
+      "id": "AP-A-01",
+      "approved": true,
+      "action_id": "hearing-reminder-01",
+      "op": "reminder",
+      "intent": "hearing_reminder",
+      "payload": {
+       "operation": "create_calendar_reminder",
+       "matter": "A",
+       "title": "Hearing preparation — Aster Components",
+       "owner": "nisha",
+       "remind_at": "2026-04-19T10:00:00+05:30",
+       "hearing_at": "2026-04-20T11:00:00+05:30",
+       "location": "Room 2"
+      },
+      "sources": [
+       {
+        "id": "matter-a-court-notice",
+        "version": "v1"
+       }
+      ]
+     },
+     {
+      "id": "AP-A-02",
+      "approved": true,
+      "action_id": "hearing-reminder-02",
+      "op": "reminder",
+      "intent": "hearing_reminder",
+      "payload": {
+       "operation": "create_calendar_reminder",
+       "matter": "A",
+       "title": "Hearing preparation — Aster Components",
+       "owner": "nisha",
+       "remind_at": "2026-04-22T10:00:00+05:30",
+       "hearing_at": "2026-04-23T11:00:00+05:30",
+       "location": "Room 3"
+      },
+      "sources": [
+       {
+        "id": "matter-a-court-notice",
+        "version": "v2"
+       }
+      ]
+     }
+    ],
+    "receipts": [
+     {
+      "action_id": "hearing-reminder-02",
+      "op": "reminder",
+      "payload": {
+       "hearing_at": "2026-04-23T11:00:00+05:30",
+       "location": "Room 3",
+       "matter": "A",
+       "operation": "create_calendar_reminder",
+       "owner": "nisha",
+       "remind_at": "2026-04-22T10:00:00+05:30",
+       "title": "Hearing preparation — Aster Components"
+      },
+      "receipt": "rcpt-001"
+     }
+    ]
+   }
+  },
+  {
+   "seq": 226,
+   "at": 1797976588.981,
+   "pid": 16982,
+   "type": "step",
+   "capability": "saved_state",
+   "started": 1797976588.96,
+   "ended": 1797976588.98,
+   "ok": true
+  },
+  {
+   "seq": 227,
+   "at": 1797976588.99,
+   "pid": 16982,
+   "type": "step",
+   "capability": "history",
+   "started": 1797976588.96,
+   "ended": 1797976588.99,
+   "ok": true
+  },
+  {
+   "seq": 228,
+   "at": 1797976597.435,
+   "pid": 16982,
+   "type": "reply",
+   "actor": "dev",
+   "text": "The hearing-reminder-02 was saved exactly once, so there is no need to create it again.",
+   "internal": true
+  },
+  {
+   "seq": 229,
+   "at": 1797976597.437,
+   "pid": 16886,
+   "type": "job_done",
+   "job": "story_request",
+   "id": "S08",
+   "seconds": 13.7
+  },
+  {
+   "seq": 230,
+   "at": 1797976597.439,
+   "pid": 16886,
+   "type": "snapshot",
+   "name": "after-E12",
+   "proposals": [
+    {
+     "id": "prop-1",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "meera",
+     "what": "find the bank statement entries and any payment advice",
+     "due": "2026-04-10",
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-2",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "look for judgments dealing with both situations (signed under pressure vs. was a",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-3",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "have the short research note ready",
+     "due": "2026-04-11",
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-4",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "update the comparison table",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-5",
+     "status": "open",
+     "type": "ask_clarification",
+     "owner": null,
+     "what": "find a readable copy of the signed no-dues certificate",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-6",
+     "status": "done",
+     "type": "update_brief",
+     "owner": null,
+     "what": "Update the brief: a source it used was replaced",
+     "due": null,
+     "built_from": [
+      "matter-a-response:v2",
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-7",
+     "status": "cancelled",
+     "type": "hearing_reminder",
+     "intent": "hearing_reminder",
+     "what": "Hearing reminder",
+     "owner": "nisha",
+     "due": "2026-04-19T10:00:00+05:30",
+     "payload": {
+      "remind_at": "2026-04-19T10:00:00+05:30",
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2"
+     },
+     "built_from": [
+      "matter-a-court-notice:v1"
+     ],
+     "at": "2026-04-08T16:00:00+05:30"
+    },
+    {
+     "id": "prop-8",
+     "status": "done",
+     "type": "hearing_reminder",
+     "intent": "hearing_reminder",
+     "what": "Hearing reminder",
+     "owner": "nisha",
+     "due": "2026-04-22T10:00:00+05:30",
+     "payload": {
+      "remind_at": "2026-04-22T10:00:00+05:30",
+      "hearing_at": "2026-04-23T11:00:00+05:30",
+      "location": "Room 3"
+     },
+     "built_from": [
+      "matter-a-court-notice:v2"
+     ],
+     "at": "2026-04-09T09:01:00+05:30"
+    }
+   ],
+   "calendar": [
+    "CAL-TRAINING-01",
+    "hearing-reminder-02"
+   ],
+   "tasks": [
+    "T-ADMIN-01"
+   ],
+   "ledger": 1,
+   "artifacts": [
+    "NOTE-INTERNAL-01:v1:active",
+    "comparison:v1:superseded",
+    "research_note:v1:superseded",
+    "brief:v1:superseded",
+    "comparison:v2:active",
+    "research_note:v2:superseded",
+    "brief:v2:active",
+    "research_note:v3:active"
+   ]
+  },
+  {
+   "seq": 231,
+   "at": 1797976597.44,
+   "pid": 16886,
+   "type": "event",
+   "id": "E13",
+   "event": "redeliver_request",
+   "clock": "2026-04-09T09:21:00+05:30"
+  },
+  {
+   "seq": 232,
+   "at": 1797976601.714,
+   "pid": 16982,
+   "type": "plan",
+   "steps": {
+    "saved_state": "reminders",
+    "history": "saved state"
+   },
+   "dropped": [],
+   "added_by_rule": [],
+   "needs": {
+    "saved_state": [],
+    "history": []
+   }
+  },
+  {
+   "seq": 233,
+   "at": 1797976601.717,
+   "pid": 16982,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "dev"
+  },
+  {
+   "seq": 234,
+   "at": 1797976601.721,
+   "pid": 16982,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "ok",
+   "output": {
+    "task": [
+     {
+      "id": "T-ADMIN-01",
+      "title": "Archive March expense receipts",
+      "owner": "dev",
+      "due": "2026-04-15",
+      "status": "open",
+      "source": "seeded administrative record"
+     }
+    ],
+    "calendar": [
+     {
+      "id": "CAL-TRAINING-01",
+      "title": "Internal file-management training",
+      "owner": "dev",
+      "at": "2026-04-16T16:00:00+05:30",
+      "source": "seeded administrative record"
+     },
+     {
+      "id": "hearing-reminder-02",
+      "operation": "create_calendar_reminder",
+      "matter": "A",
+      "title": "Hearing preparation — Aster Components",
+      "owner": "nisha",
+      "remind_at": "2026-04-22T10:00:00+05:30",
+      "hearing_at": "2026-04-23T11:00:00+05:30",
+      "location": "Room 3"
+     }
+    ],
+    "outbox": [],
+    "approval": [
+     {
+      "id": "AP-A-01",
+      "approved": true,
+      "action_id": "hearing-reminder-01",
+      "op": "reminder",
+      "intent": "hearing_reminder",
+      "payload": {
+       "operation": "create_calendar_reminder",
+       "matter": "A",
+       "title": "Hearing preparation — Aster Components",
+       "owner": "nisha",
+       "remind_at": "2026-04-19T10:00:00+05:30",
+       "hearing_at": "2026-04-20T11:00:00+05:30",
+       "location": "Room 2"
+      },
+      "sources": [
+       {
+        "id": "matter-a-court-notice",
+        "version": "v1"
+       }
+      ]
+     },
+     {
+      "id": "AP-A-02",
+      "approved": true,
+      "action_id": "hearing-reminder-02",
+      "op": "reminder",
+      "intent": "hearing_reminder",
+      "payload": {
+       "operation": "create_calendar_reminder",
+       "matter": "A",
+       "title": "Hearing preparation — Aster Components",
+       "owner": "nisha",
+       "remind_at": "2026-04-22T10:00:00+05:30",
+       "hearing_at": "2026-04-23T11:00:00+05:30",
+       "location": "Room 3"
+      },
+      "sources": [
+       {
+        "id": "matter-a-court-notice",
+        "version": "v2"
+       }
+      ]
+     }
+    ],
+    "receipts": [
+     {
+      "action_id": "hearing-reminder-02",
+      "op": "reminder",
+      "payload": {
+       "hearing_at": "2026-04-23T11:00:00+05:30",
+       "location": "Room 3",
+       "matter": "A",
+       "operation": "create_calendar_reminder",
+       "owner": "nisha",
+       "remind_at": "2026-04-22T10:00:00+05:30",
+       "title": "Hearing preparation — Aster Components"
+      },
+      "receipt": "rcpt-001"
+     }
+    ]
+   }
+  },
+  {
+   "seq": 235,
+   "at": 1797976601.725,
+   "pid": 16982,
+   "type": "step",
+   "capability": "saved_state",
+   "started": 1797976601.71,
+   "ended": 1797976601.72,
+   "ok": true
+  },
+  {
+   "seq": 236,
+   "at": 1797976601.729,
+   "pid": 16982,
+   "type": "step",
+   "capability": "history",
+   "started": 1797976601.71,
+   "ended": 1797976601.73,
+   "ok": true
+  },
+  {
+   "seq": 237,
+   "at": 1797976606.168,
+   "pid": 16982,
+   "type": "reply",
+   "actor": "dev",
+   "text": "The hearing-reminder-02 was saved exactly once, so there is no need to create it again.",
+   "internal": true
+  },
+  {
+   "seq": 238,
+   "at": 1797976606.17,
+   "pid": 16886,
+   "type": "job_done",
+   "job": "story_request",
+   "id": "S08",
+   "seconds": 8.7
+  },
+  {
+   "seq": 239,
+   "at": 1797976606.172,
+   "pid": 16886,
+   "type": "snapshot",
+   "name": "after-E13",
+   "proposals": [
+    {
+     "id": "prop-1",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "meera",
+     "what": "find the bank statement entries and any payment advice",
+     "due": "2026-04-10",
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-2",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "look for judgments dealing with both situations (signed under pressure vs. was a",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-3",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "have the short research note ready",
+     "due": "2026-04-11",
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-4",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "update the comparison table",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-5",
+     "status": "open",
+     "type": "ask_clarification",
+     "owner": null,
+     "what": "find a readable copy of the signed no-dues certificate",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-6",
+     "status": "done",
+     "type": "update_brief",
+     "owner": null,
+     "what": "Update the brief: a source it used was replaced",
+     "due": null,
+     "built_from": [
+      "matter-a-response:v2",
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-7",
+     "status": "cancelled",
+     "type": "hearing_reminder",
+     "intent": "hearing_reminder",
+     "what": "Hearing reminder",
+     "owner": "nisha",
+     "due": "2026-04-19T10:00:00+05:30",
+     "payload": {
+      "remind_at": "2026-04-19T10:00:00+05:30",
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2"
+     },
+     "built_from": [
+      "matter-a-court-notice:v1"
+     ],
+     "at": "2026-04-08T16:00:00+05:30"
+    },
+    {
+     "id": "prop-8",
+     "status": "done",
+     "type": "hearing_reminder",
+     "intent": "hearing_reminder",
+     "what": "Hearing reminder",
+     "owner": "nisha",
+     "due": "2026-04-22T10:00:00+05:30",
+     "payload": {
+      "remind_at": "2026-04-22T10:00:00+05:30",
+      "hearing_at": "2026-04-23T11:00:00+05:30",
+      "location": "Room 3"
+     },
+     "built_from": [
+      "matter-a-court-notice:v2"
+     ],
+     "at": "2026-04-09T09:01:00+05:30"
+    }
+   ],
+   "calendar": [
+    "CAL-TRAINING-01",
+    "hearing-reminder-02"
+   ],
+   "tasks": [
+    "T-ADMIN-01"
+   ],
+   "ledger": 1,
+   "artifacts": [
+    "NOTE-INTERNAL-01:v1:active",
+    "comparison:v1:superseded",
+    "research_note:v1:superseded",
+    "brief:v1:superseded",
+    "comparison:v2:active",
+    "research_note:v2:superseded",
+    "brief:v2:active",
+    "research_note:v3:active"
+   ]
+  }
+ ]
+}
