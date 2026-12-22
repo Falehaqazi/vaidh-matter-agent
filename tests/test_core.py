@@ -127,3 +127,9 @@ def test_library_quotes_and_citations():
     assert library.judgments()[lead]["text"][p["start"]:p["end"]] == p["text"]
     assert all(c["document_id"] in library.judgments() for c in library.cited_by(lead))
     assert library.find_quote(lead, "this sentence is certainly not in that judgment") is None
+
+
+def test_one_sides_corrected_reply_does_not_replace_the_other_sides_petition():
+    rec = lambda i, v, seq, text: {"id": i, "version": v, "seq": seq, "org": "O1", "matter": "A", "visibility": "matter_shared", "body": {"kind": "pleading", "text": text}}
+    petition, r1, r2 = rec("petition", "v1", 1, "Paid 80,000 only."), rec("reply", "v1", 2, "Paid in full."), rec("reply", "v2", 3, "Corrected reply. Paid in full on 30 March.")
+    assert [d["version"] + d["id"] for d in policy.current_docs([petition, r1, r2])] == ["v1petition", "v2reply"]

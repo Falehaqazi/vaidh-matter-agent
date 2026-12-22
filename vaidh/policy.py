@@ -45,6 +45,7 @@ def superseded_by(rec, others):
     A newer version of the same document always replaces it. A different document
     replaces it only if it arrived later, is at least as authoritative, and says
     it changes something: by naming the id, or by being the same kind of source.
+    Pleadings are the exception: one side's corrected reply never replaces the other side's petition.
     """
     for o in others:
         if o["seq"] <= rec["seq"] or o["matter"] != rec["matter"] or o["org"] != rec["org"]:
@@ -54,7 +55,8 @@ def superseded_by(rec, others):
         text = o["body"].get("text", "")
         if authority(o) >= authority(rec) and CHANGE_CUE.search(text):
             names_it = re.search(rf"\b{re.escape(rec['id'])}\b", text)
-            if names_it or o["body"].get("kind") == rec["body"].get("kind"):
+            same_kind = o["body"].get("kind") == rec["body"].get("kind") != "pleading"
+            if names_it or same_kind:
                 return o
     return None
 

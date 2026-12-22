@@ -7,7 +7,6 @@ marks exactly the affected work as stale.
 """
 import datetime as dt
 import difflib
-import hashlib
 import json
 import re
 import time
@@ -28,12 +27,11 @@ CAPABILITIES = {
     "check_citation": ("test whether an offered passage supports a claim", []),
     "hearing": ("the confirmed hearing details and a reminder proposal for approval", []),
     "saved_state": ("what is actually saved: reminders, tasks, receipts", []),
-    "history": ("what changed over time: versions, revisions, checked claims, blocked writes", []),
+    "history": ("what changed over time: versions, revisions, checked claims, blocked writes", ["compare_accounts", "research", "check_citation", "write_brief"]),
     "write_brief": ("write or revise the matter brief from the other results", ["compare_accounts", "commitments", "research", "check_citation"]),
 }
 LONG = {"type": "string", "maxLength": 380}
-PROPOSAL = obj(type=enum("update_brief", "follow_up_task", "hearing_reminder", "ask_clarification", "send_message"),
-               owner=NULLSTR, what=SHORT, due=NULLSTR, source=SHORT)
+BUILDS = {"comparison": ("compare_accounts", "comparison"), "research_note": ("research", "research"), "brief": ("write_brief", "brief")}
 
 
 def ref(d):
@@ -120,6 +118,10 @@ class Matter:
                             f"WORKSPACE: {inv}\nCAPABILITIES\n" + "\n".join(f"- {k}: {v[0]}" for k, v in CAPABILITIES.items()),
                             obj(steps=arr(obj(capability=enum(*CAPABILITIES), focus=SHORT), 5)), 220)["steps"]
         chosen = {s["capability"]: s["focus"] for s in steps_first(out)}
+        # Work that is out of date and named in the request gets rebuilt, even if the model forgot it.
+        rebuild = [c for a, (c, word) in BUILDS.items() if word in req["text"].lower() and c not in chosen
+                   and re.search(r"\b(update|revise|refresh|redo)", req["text"], re.I) and (self.artifact(a) or {}).get("status") == "stale"]
+        chosen.update({c: "out of date and named in the request" for c in rebuild})
         dropped = []
         if "check_citation" in chosen and not req.get("cited_evidence"):
             dropped.append("check_citation: nothing was offered")
@@ -127,7 +129,7 @@ class Matter:
             dropped += [f"{c}: internal only" for c in ("research", "write_brief", "history", "check_citation", "hearing") if c in chosen]
         for d in dropped:
             chosen.pop(d.split(":")[0], None)
-        self.store.log("plan", steps=chosen, dropped=dropped,
+        self.store.log("plan", steps=chosen, dropped=dropped, added_by_rule=rebuild,
                        needs={c: [n for n in CAPABILITIES[c][1] if n in chosen] for c in chosen})
         return chosen
 
@@ -195,30 +197,37 @@ class Matter:
         self.save_artifact("comparison", {"kind": "comparison", **out}, docs)
         return out
 
-    def c_commitments(self, focus, req, done):
-        docs = [d for d in self.docs() if d["body"].get("kind") in ("transcript", "client_message", "meeting")]
+    def c_commitments(self, focus, req, done, docs=None):
+        docs = [d for d in docs or self.docs() if d["body"].get("kind") in ("transcript", "client_message", "meeting")]
         if not docs:
             return {"commitments": [], "note": "no meeting or message is on file"}
-        out = self.llm.json("commitments", SYS, self.show(docs) + f"\nToday is {self.clock[:10]}. List each open commitment. owner and due are null unless somebody "
-                            "accepted the work or gave a date. authorised=false for anything the lawyer told people to hold.",
-                            obj(commitments=arr(obj(owner=NULLSTR, what=SHORT, due=NULLSTR, authorised=BOOL, source=SHORT), 6)), 420)
-        for c in out["commitments"]:
-            c["due"] = iso_day(c["due"], self.clock)
+        out = self.llm.json("commitments", SYS, self.show(docs) + f"\nToday is {self.clock[:10]}. List each piece of work that is still to be done. "
+                            "owner = the person who will do it, not the person asking for it, or null if nobody has taken it. on_hold = true only if a lawyer said to wait "
+                            "with it. due is null unless a date was given.",
+                            obj(commitments=arr(obj(what=SHORT, owner=NULLSTR, on_hold=BOOL, due=NULLSTR, source=SHORT), 6)), 460)
+        names = {p["name"].split()[0].lower(): p["actor_id"] for p in self.store.meta("people", [])}
+        for c in out["commitments"]:  # an owner has to be a person we know
+            c["due"], c["owner"] = iso_day(c["due"], self.clock), next((a for n, a in names.items() if n in (c["owner"] or "").lower()), None)
         return out
+
+    def propose_work(self, commitments, docs):
+        """Work with an owner becomes a task, work nobody has taken becomes a question, and work on hold nothing at all."""
+        docs = [d for d in docs if d["body"].get("kind") in ("transcript", "client_message", "meeting")]
+        return [self.propose({"type": "follow_up_task" if c["owner"] else "ask_clarification", **{k: c[k] for k in ("owner", "what", "due")}}, docs)
+                for c in commitments if not c["on_hold"]]
 
     def c_research(self, focus, req, done):
         docs = [d for d in self.docs() if policy.authority(d) == 2]
         question = self.llm.json("question", SYS, f"{self.show([d for d in docs if d['body'].get('kind') != 'transcript'])}\nREQUEST: {req['text']}\n"
                                  "Which single legal question about the disputed document or event should be researched in past judgments? Name the kind of document or event. "
                                  "Leave out party names, dates and amounts.", obj(question=STR), 90)["question"]
-        key = "research-" + hashlib.sha256((question + str([ref(d) for d in self.docs()])).encode()).hexdigest()[:10]
         inv = Investigator(self.store, self.llm)
         r = inv.run(question, self.settings.get("strategy", "adversarial"),
                     client=[{"id": d["id"], "version": d["version"], "text": d["body"]["text"]} for d in docs])
         body = {"kind": "research", "question": question, **{k: r[k] for k in ("position", "findings", "missing", "next_steps", "dropped", "stop_reason")},
                 "passages": {f["passage"]: {k: r["passages"][f["passage"]][k] for k in ("document_id", "title", "source_version", "start", "end")}
                              for f in r["findings"] if f["passage"] in r["passages"]}}
-        self.save_artifact("research_note", {**body, "key": key}, docs)
+        self.save_artifact("research_note", body, docs)
         return {k: body[k] for k in ("position", "findings", "missing", "next_steps")}
 
     def c_check_citation(self, focus, req, done):
@@ -290,22 +299,19 @@ class Matter:
         for k, aid in (("compare_accounts", "comparison"), ("research", "research_note")):  # reuse earlier work that is still current
             a = self.artifact(aid)
             if k not in parts and a and a["status"] == "active":
-                parts[k] = {x: a["body"][x] for x in a["body"] if x not in ("built_from", "passages", "key")}
+                parts[k] = {x: a["body"][x] for x in a["body"] if x not in ("built_from", "passages")}
         if "compare_accounts" not in parts:
             parts["compare_accounts"] = self.c_compare_accounts("", req, done)
         old = self.artifact("brief")
         # One named slot per section: asked for a free list, the small model tends to stop after the first point.
         sections = {"claimant_says": LONG, "respondent_says": LONG, "still_disputed": LONG, "useful_authorities_and_their_limits": LONG,
-                    "evidence_still_missing": LONG, "team_next_steps": LONG, "changed_since_last_brief": NULLSTR}
+                    "evidence_still_missing": LONG, "team_next_steps": LONG, **({"changed_since_last_brief": LONG} if old else {})}
         out = self.llm.json("brief", SYS, f"INPUTS: {json.dumps(parts, ensure_ascii=False)[:6000]}\n"
-                            f"{'This revises brief ' + old['version'] + '.' if old else 'This is the first brief, so nothing has changed yet.'}\nFill every section in one or two "
-                            "sentences. Treat both sides evenly. In next steps give an owner and date only where the inputs do.", obj(**sections), 700)
+                            f"{'This revises brief ' + old['version'] + '.' if old else 'This is the first brief.'}\nFill every section in one or two "
+                            "sentences. Treat both sides evenly and keep every amount each side states. In next steps name an owner or date only where the inputs do; otherwise say nothing about it.", obj(**sections), 700)
         out = {"points": [f"{i + 1}. {k.replace('_', ' ').capitalize()}: {v}" for i, (k, v) in enumerate((k, v) for k, v in out.items() if v)], "sections": out}
         self.save_artifact("brief", {"kind": "brief", **out}, docs)
-        for c in parts.get("commitments", {}).get("commitments", []):
-            if c["authorised"]:
-                self.propose({"type": "follow_up_task" if c["owner"] else "ask_clarification", "owner": c["owner"], "what": c["what"], "due": c["due"]},
-                             [d for d in docs if d["body"].get("kind") in ("transcript", "meeting")])
+        self.propose_work(parts.get("commitments", {}).get("commitments", []), docs)
         return out
 
     # -- proposals, approvals, writes --------------------------------------------------
@@ -414,24 +420,18 @@ class Matter:
         return any(overlap(p["body"]["what"], text) >= 0.5 for p in self.store.rows("proposal", "open"))
 
     def review(self, docs, stale):
-        opened = [f"{p['body']['type']} | {p['body'].get('owner')} | {p['body']['what']} | due {p['body'].get('due')}" for p in self.store.rows("proposal", "open")]
-        out = self.llm.json("review", SYS + " New documents arrived and nobody has asked for anything yet. Suggest a next step only if a document creates or "
-                            "changes work. An informal date does not move a court date. Do not repeat open proposals.",
-                            f"NEW\n{self.show(docs)}\nALREADY OPEN: {opened}\nWORK BUILT ON REPLACED SOURCES: {stale}\nToday is {self.clock[:10]}.",
-                            obj(changes=arr(SHORT, 4), affected=arr(enum("research", "memory", "documents", "tasks", "none"), 4), proposals=arr(PROPOSAL, 4)), 480)
-        made = []
-        for p in out["proposals"]:
-            src = [d for d in docs if d["id"] in p["source"]] or docs
-            if p["type"] == "hearing_reminder":
-                if any(policy.authority(d) == 3 for d in docs):
-                    made.append(self.c_hearing("", {}, {}).get("proposal"))
-                else:
-                    self.store.log("proposal_dropped", what=p["what"], reason="no court source")
-                continue
-            made.append(self.propose({**{k: p[k] for k in ("type", "owner", "what")}, "due": iso_day(p["due"], self.clock)}, src))
-        if not any(m and m.get("intent") == "hearing_reminder" for m in made) and any(x.startswith("calendar:") for x in stale) and self.outdated_actions():
-            made.append(self.c_hearing("", {}, {}).get("proposal"))  # a saved reminder is now wrong, whatever the model suggested
-        return {"changes": out["changes"], "affected": out["affected"], "proposals": [m for m in made if m]}
+        """What do these documents change? The kind of source decides which question is asked, and the model answers that one question."""
+        changes, made = [], []
+        for d in docs:
+            old = [o for o in self.store.rows("document") if o["id"] == d["id"] and o["seq"] < d["seq"]]
+            changes.append({"document": ref(d), "replaces": ref(old[-1]) if old else None, **({"diff": version_diff(old[-1], self.store)["changes"]} if old else {})})
+        work = self.c_commitments("", {}, {}, docs)["commitments"]
+        made += self.propose_work(work, docs)
+        if any(policy.authority(d) == 3 for d in docs) or (any(x.startswith("calendar:") for x in stale) and self.outdated_actions()):
+            made.append(self.c_hearing("", {}, {}).get("proposal"))
+        if "artifact:brief" in stale:  # known from the saved source versions, so no model is asked
+            made.append(self.propose({"type": "update_brief", "owner": None, "what": "Update the brief: a source it used was replaced", "due": None}, docs))
+        return {"changes": changes, "commitments": work, "affected": stale, "proposals": list({m["id"]: m for m in made if m}.values())}
 
 
 # -- helpers ---------------------------------------------------------------------------

@@ -465,7 +465,10 @@ def learned():
             texts = [f"{l['body']['when']}: {l['body']['rule']}" for l in picked] if use is None else use
             store.log("lessons_used", texts=texts)
             t0 = time.time()
-            out = Orchestrator(store, LLM(store, 12), PEOPLE["arjun"], down=c["down"], lessons=texts).run(c["request"], strat)
+            try:
+                out = Orchestrator(store, LLM(store, 12), PEOPLE["arjun"], down=c["down"], lessons=texts).run(c["request"], strat)
+            except Exception as e:
+                out = {"answer": "", "items": [], "error": str(e)}
             score_run(t, f"{strat}, {name}", "T4-tooldown", c, store, out, round(time.time() - t0, 1), store.path, changed="lessons in context")
             passed = all(has(json.dumps(out), a) for a in c["answer"])
             for l in picked:

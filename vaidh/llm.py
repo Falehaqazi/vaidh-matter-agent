@@ -4,6 +4,7 @@ The default target is a local llama.cpp server. Every request is written to the
 run database, including failed ones, and counted against the case budget.
 """
 import json
+import re
 import threading
 import time
 import unicodedata
@@ -31,6 +32,16 @@ def enum(*v):
     return {"type": "string", "enum": list(v)}
 
 
+def tidy(v):
+    """Small models sometimes try to close the JSON from inside a string. Cut that tail off and drop items with no words in them."""
+    if isinstance(v, str):
+        cut = re.split(r"```|\]?\}\s*[\]}]|\}\s*\{", v)[0]
+        return cut if cut == v else cut.rstrip(" ,;\"'{}[]")
+    if isinstance(v, list):
+        return [t for t in map(tidy, v) if not (isinstance(t, str) and not re.search(r"\w", t))]
+    return {k: tidy(x) for k, x in v.items()} if isinstance(v, dict) else v
+
+
 STR = {"type": "string", "maxLength": 300}
 SHORT = {"type": "string", "maxLength": 80}
 BOOL = {"type": "boolean"}
@@ -55,7 +66,7 @@ class LLM:
 
     def json(self, purpose, system, user, schema, max_tokens=500):
         """Return a dict that fits `schema`. One retry if the reply was cut off or malformed."""
-        user = unicodedata.normalize("NFKC", user)  # the client PDFs contain "fi" ligatures, which send this model into empty tokens
+        user = unicodedata.normalize("NFKC", user)  # the client PDFs contain "fi" ligatures
         err = None
         for attempt in range(2):
             with self.lock:
@@ -65,7 +76,7 @@ class LLM:
             text, err = self._send(row, system, user, schema, max_tokens + 150 * attempt)
             if err is None:
                 try:
-                    return json.loads(text)
+                    return tidy(json.loads(text))
                 except ValueError as e:
                     err = f"bad json: {e}"
         raise RuntimeError(f"model call failed for {purpose}: {err}")
@@ -82,8 +93,10 @@ class LLM:
                 "messages": [{"role": "system", "content": system + COMPACT}, {"role": "user", "content": user}],
                 "response_format": {"type": "json_schema", "json_schema": {"name": "out", "schema": schema}}}
         if "127.0.0.1" in self.base or "localhost" in self.base:
-            # Small models can loop inside a JSON string; a mild penalty over a short window stops that.
-            body.update(chat_template_kwargs={"enable_thinking": False}, repeat_penalty=1.05, repeat_last_n=48)
+            # Gemma sometimes opens its hidden thinking channel even when the template turns thinking off, and then
+            # spends the whole token limit there. A zero thinking budget closes the channel at once.
+            # The mild penalty over a short window stops loops inside a JSON string.
+            body.update(chat_template_kwargs={"enable_thinking": False}, thinking_budget_tokens=0, repeat_penalty=1.05, repeat_last_n=48)
         head = {"Content-Type": "application/json"}
         if config.LLM_API_KEY:
             head["Authorization"] = "Bearer " + config.LLM_API_KEY
@@ -96,8 +109,9 @@ class LLM:
             text, usage = out["choices"][0]["message"]["content"] or "", out.get("usage", {})
             if out["choices"][0].get("finish_reason") == "length":
                 err = "cut off at max_tokens"
+                text = text or "hidden thinking: " + str(out["choices"][0]["message"].get("reasoning_content"))
         except Exception as e:  # network, timeout, HTTP error: recorded, then retried once
-            err = f"{type(e).__name__}: {e}"
+            err = f"{type(e).__name__}: {e}" + (" " + e.read(300).decode("utf-8", "replace") if hasattr(e, "read") else "")
         with self.store.lock:
             self.store.db.execute(
                 "UPDATE llm_calls SET input_tokens=?,output_tokens=?,seconds=?,ok=?,response=? WHERE seq=?",

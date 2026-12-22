@@ -8,7 +8,7 @@ from pathlib import Path
 
 from vaidh import config
 
-RESULTS = config.ROOT / "results"
+RESULTS = Path(os.environ.get("VAIDH_RESULTS", config.ROOT / "results"))
 RAW = RESULTS / "raw"
 COLS = ["experiment", "task", "question", "approach", "changed", "case", "trial", "model", "budget", "metric", "value", "count", "total",
         "input_tokens", "output_tokens", "model_calls", "tool_calls", "seconds", "cost", "raw"]
