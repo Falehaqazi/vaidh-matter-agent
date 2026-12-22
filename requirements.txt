@@ -1,0 +1,7 @@
+numpy>=2.0
+langgraph>=1.0
+langgraph-checkpoint-sqlite>=3.0
+streamlit>=1.50
+pytest>=8.0
+# Optional: real query vectors for the saved bge-m3 index. Then set VAIDH_BGE_M3=1.
+# sentence-transformers>=5.0

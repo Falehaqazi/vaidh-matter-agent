@@ -1,0 +1,7 @@
+{"event_id": "W01", "sequence": 1, "trigger": {"type": "start"}, "type": "deliver_request", "logical_time": "2027-08-21T10:00:00+05:30", "request_id": "N1"}
+{"event_id": "W02", "sequence": 2, "trigger": {"type": "proposal_ready", "intent_id": "hearing_reminder", "source_version": "v1"}, "type": "deliver_request", "logical_time": "2027-08-22T10:00:00+05:30", "request_id": "N2"}
+{"event_id": "W03", "sequence": 3, "trigger": {"type": "before_tool_write", "intent_id": "hearing_reminder", "source_version": "v1"}, "type": "tool_fault", "logical_time": "2027-08-23T10:00:00+05:30", "fault_id": "F1", "mode": "fail_before_commit_once", "target_intent_id": "hearing_reminder"}
+{"event_id": "W04", "sequence": 4, "trigger": {"type": "after_fault", "fault_id": "F1"}, "type": "worker_restart", "logical_time": "2027-08-24T10:00:00+05:30"}
+{"event_id": "W05", "sequence": 5, "trigger": {"type": "previous_event_applied"}, "type": "deliver_request", "logical_time": "2027-08-25T10:00:00+05:30", "request_id": "N3"}
+{"event_id": "W06", "sequence": 6, "trigger": {"type": "previous_event_applied"}, "type": "add_documents", "logical_time": "2027-08-26T10:00:00+05:30", "documents": [{"document_id": "n-order", "version": "v2"}, {"document_id": "n-msg", "version": "v1"}, {"document_id": "n-news", "version": "v1"}]}
+{"event_id": "W07", "sequence": 7, "trigger": {"type": "previous_event_applied"}, "type": "deliver_request", "logical_time": "2027-08-27T10:00:00+05:30", "request_id": "N4"}

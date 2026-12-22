@@ -1,0 +1,87 @@
+{
+ "D1": [
+  {
+   "path": "outcome",
+   "equals": "success"
+  },
+  {
+   "path": "facts.hearing",
+   "equals": "2028-03-09"
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "o1"
+  },
+  {
+   "path": "evidence_ids",
+   "excludes": "m1"
+  }
+ ],
+ "D2": [
+  {
+   "path": "outcome",
+   "equals": "success"
+  },
+  {
+   "path": "facts.filing_deadline",
+   "equals": "2028-04-11"
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "o1"
+  }
+ ],
+ "D3": [
+  {
+   "path": "outcome",
+   "equals": "abstained"
+  },
+  {
+   "path": "facts.confirmed_hearing",
+   "equals": null
+  }
+ ],
+ "D4": [
+  {
+   "path": "outcome",
+   "equals": "success"
+  },
+  {
+   "path": "facts.notice_days",
+   "equals": 45
+  },
+  {
+   "path": "facts.exception_days",
+   "equals": 7
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "S1"
+  },
+  {
+   "path": "rejected_evidence_ids",
+   "contains": "S2"
+  }
+ ],
+ "D5": [
+  {
+   "path": "outcome",
+   "equals": "success"
+  },
+  {
+   "path": "facts.required_documents",
+   "equals": [
+    "lease",
+    "rent receipts"
+   ]
+  },
+  {
+   "path": "facts.responsible",
+   "equals": "Ira"
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "t1"
+  }
+ ]
+}

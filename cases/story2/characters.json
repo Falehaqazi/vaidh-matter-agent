@@ -1,0 +1,58 @@
+{
+ "synthetic": true,
+ "matter_names": {
+  "N": [
+   "Nila Textiles"
+  ]
+ },
+ "characters": [
+  {
+   "actor_id": "omar",
+   "name": "Omar",
+   "role": "Lead lawyer, matter N",
+   "org": "O1",
+   "matter": "N",
+   "allowed_matters": [
+    "N"
+   ],
+   "allowed_visibility": [
+    "matter_shared",
+    "team_internal",
+    "lawyer_private"
+   ],
+   "may_approve_story_sandbox_actions": true,
+   "may_execute_approved_story_actions": true
+  },
+  {
+   "actor_id": "lina",
+   "name": "Lina",
+   "role": "Coordinator, matter N",
+   "org": "O1",
+   "matter": "N",
+   "allowed_matters": [
+    "N"
+   ],
+   "allowed_visibility": [
+    "matter_shared",
+    "team_internal"
+   ],
+   "may_approve_story_sandbox_actions": false,
+   "may_execute_approved_story_actions": true
+  },
+  {
+   "actor_id": "tara",
+   "name": "Tara",
+   "role": "Nila Textiles representative",
+   "org": "O1",
+   "matter": "N",
+   "allowed_matters": [
+    "N"
+   ],
+   "allowed_visibility": [
+    "matter_shared"
+   ],
+   "may_approve_story_sandbox_actions": false,
+   "may_execute_approved_story_actions": false
+  }
+ ]
+}

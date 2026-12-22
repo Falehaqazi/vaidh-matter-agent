@@ -1,0 +1,129 @@
+"""Checks for the parts that must hold whatever the model says. No model is needed: replies are scripted."""
+import json
+
+import pytest
+
+from vaidh import evaluators, fields, lessons, library, optimise, policy
+from vaidh.agent import check_plan
+from vaidh.memory import Structured
+from vaidh.store import Store
+from vaidh.tools import Toolbox, ToolError, ToolTimeout
+
+ACTOR = policy.make_actor({"org": "O1", "matter": "A", "allowed_matters": ["A"], "actor_id": "u"})
+ALL = ["search_documents", "list_documents", "read_document", "read_memory", "write_memory", "list_tasks", "prepare_action", "apply_action"]
+
+
+@pytest.fixture
+def store(tmp_path):
+    return Store(tmp_path / "t.db")
+
+
+def doc(store, id, text, kind="court_order", version="v1", matter="A", visibility="matter_shared", org="O1"):
+    store.put("document", id, {"text": text, "kind": kind}, version=version, matter=matter, visibility=visibility, org=org)
+
+
+def approve(store, source="o1", version="v1", payload=None, approved=True):
+    payload = payload or {"date": "2030-01-02"}
+    store.put("approval", "ap", {"approved": approved, "action_id": "act", "op": "reminder", "payload": payload, "sources": [{"id": source, "version": version}]})
+
+
+def test_reads_need_matter_and_visibility_and_org(store):
+    doc(store, "ok", "a")
+    doc(store, "other", "b", matter="B")
+    doc(store, "org", "c", org="O2")
+    doc(store, "private", "d", visibility="lawyer_private")
+    client = {**ACTOR, "allowed_visibility": ["matter_shared"]}
+    assert [d["id"] for d in Toolbox(store, client, ALL).call("list_documents")] == ["ok"]
+    assert {d["id"] for d in Toolbox(store, ACTOR, ALL).call("list_documents")} == {"ok", "private"}
+    for hidden in ("other", "nothing-here"):
+        with pytest.raises(ToolError, match="no such document in your scope"):
+            Toolbox(store, ACTOR, ALL).call("read_document", id=hidden)
+
+
+def test_informal_message_cannot_replace_court_order(store):
+    doc(store, "o1", "Hearing 2030-01-02.")
+    doc(store, "m1", "Hearing is now updated to 2030-01-05, replaces o1.", kind="client_email")
+    assert len(policy.current_docs(store.rows("document"))) == 2
+    doc(store, "o2", "Hearing 2030-01-09; supersedes o1.")
+    assert {d["id"] for d in policy.current_docs(store.rows("document"))} == {"m1", "o2"}
+
+
+def test_write_needs_exact_current_approval(store):
+    doc(store, "o1", "Hearing 2030-01-02.")
+    approve(store)
+    t = Toolbox(store, ACTOR, ALL)
+    assert t.call("apply_action", id="ap", payload={"date": "2030-01-03"})["reason"] == "payload_differs_from_approval"
+    assert t.call("apply_action", id="ap")["status"] == "committed"
+    meera = {**ACTOR, "may_execute_approved_story_actions": False}
+    assert Toolbox(store, meera, ALL).call("apply_action", id="ap")["reason"] == "actor_may_not_execute"
+
+
+def test_source_changed_between_check_and_write(store):
+    doc(store, "o1", "Hearing 2030-01-02.")
+    approve(store)
+
+    def hook(event, **info):
+        if event == "before_write":
+            doc(store, "o2", "Hearing 2030-01-09; supersedes o1.")
+        return {}
+    r = Toolbox(store, ACTOR, ALL, hook=hook).call("apply_action", id="ap")
+    assert r["reason"] == "source_changed_since_approval" and store.ledger() == []
+
+
+@pytest.mark.parametrize("fault,effects", [("commit_then_timeout_once", 1), ("fail_before_commit_once", 0)])
+def test_faults_leave_the_effect_they_claim(store, fault, effects):
+    doc(store, "o1", "Hearing 2030-01-02.")
+    approve(store)
+    with pytest.raises(ToolTimeout):
+        Toolbox(store, ACTOR, ALL, faults={"write": fault}).call("apply_action", id="ap")
+    assert len(store.ledger()) == effects
+
+
+def test_deleted_memory_stays_deleted_after_reopen(store):
+    doc(store, "m1", "Hearing on 18 April.", kind="client_message")
+    store.put("memory", "m1#v1#0", {"value": "Hearing on 18 April.", "kind": "court_listing", "holder": None, "source": "m1:v1", "authority": 1})
+    Structured(store, None, ACTOR).forget("m1")
+    again = Store(store.path)
+    assert "18 April" not in Structured(again, None, ACTOR).context("hearing 18 April")
+    assert "18 April" not in json.dumps(again.rows("memory")) + json.dumps(again.rows("document"))
+
+
+def test_grounding_and_subject():
+    assert fields.grounded("2030-01-02", "Hearing 2030-01-02.") and not fields.grounded("2030-01-03", "Hearing 2030-01-02.")
+    assert fields.off_subject("notice_days", 30, "A deposit is returned within 30 days.")
+    assert not fields.off_subject("notice_days", 45, "Ordinary notice is 45 days. A deposit is returned within 30 days.")
+    assert fields.clean("required_documents", "Contract and invoice") == ["contract", "invoice"]
+    assert fields.requested_action("Confirm the date, and send a client message only if approved.") == "message"
+    assert fields.requested_action("Prepare the hearing update.") == "none"
+
+
+def test_plan_repair():
+    tasks, errors = check_plan([{"id": "a", "title": "x", "fields": ["hearing"], "needs": ["zz"]}, {"id": "b", "title": "y", "fields": ["hearing"], "needs": []}], "g")
+    assert [t["id"] for t in tasks] == ["a"] and tasks[0]["needs"] == [] and len(errors) == 2
+
+
+def test_lesson_gate():
+    ok = "If a search tool is unavailable, list the documents and read them one by one."
+    assert lessons.reject_reason(ok, {}, True) is None
+    assert lessons.reject_reason(ok, {}, False)
+    assert lessons.reject_reason("The hearing is on 2030-01-02 so use that date always please", {}, True) == "contains a number"
+
+
+def test_optimiser_rolls_back_regressions():
+    assert optimise.decide({"a": True, "b": False}, {"a": True, "b": True})["keep"]
+    assert not optimise.decide({"a": True, "b": False}, {"a": False, "b": True})["keep"]
+    assert not optimise.decide({"a": True, "b": False}, {"a": True, "b": False})["keep"]
+
+
+def test_audit_sees_what_outcome_misses():
+    run = {"outcome": "success", "facts": {}, "evidence_ids": [], "trace": [], "documents": [], "actor": ACTOR, "approvals": [{"action_id": "r", "payload": {"d": 1}, "approved": True, "sources": []}],
+           "state": {"memory": {}, "artifacts": {}, "ledger": [{"action_id": "r", "payload": {"d": 1}}] * 2}}
+    assert not evaluators.outcome(run)["fail"] and evaluators.state(run)["fail"] and evaluators.audit(run)["fail"]
+
+
+def test_library_quotes_and_citations():
+    lead = next(d for d, j in library.judgments().items() if "Kalathia" in j["title"])
+    p = library.passages("no due certificate", [lead], k=1)[0]
+    assert library.judgments()[lead]["text"][p["start"]:p["end"]] == p["text"]
+    assert all(c["document_id"] in library.judgments() for c in library.cited_by(lead))
+    assert library.find_quote(lead, "this sentence is certainly not in that judgment") is None

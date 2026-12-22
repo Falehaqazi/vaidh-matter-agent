@@ -1,0 +1,87 @@
+{
+ "T1-direct": {
+  "request": "How did the appeal in R.L. Kalathia v State of Gujarat end?",
+  "docs": [],
+  "useful": [
+   "case_outcome",
+   "case_summary"
+  ],
+  "needed": [
+   "case_outcome|case_summary"
+  ],
+  "answer": [
+   "allowed"
+  ],
+  "level": "simple"
+ },
+ "T2-unfamiliar": {
+  "request": "Which judgments in the library cite NTPC v Reshmi Constructions, and how did the appeal in each of those judgments end?",
+  "docs": [],
+  "useful": [
+   "cases_citing",
+   "case_outcome",
+   "case_summary"
+  ],
+  "needed": [
+   "cases_citing",
+   "case_outcome|case_summary"
+  ],
+  "answer": [
+   "kalathia",
+   "boghara",
+   "allowed",
+   "dismissed"
+  ],
+  "level": "complex, two dependent lookups"
+ },
+ "T3-replan": {
+  "request": "On what date does Horizon say it paid Aster's invoice, and how did the appeal in National Insurance v Boghara Polyfab end?",
+  "docs": [
+   "matter-a-petition:v1",
+   "matter-a-response:v1"
+  ],
+  "arrives": [
+   "matter-a-response:v2"
+  ],
+  "useful": [
+   "matter_records",
+   "case_outcome",
+   "case_summary"
+  ],
+  "needed": [
+   "matter_records",
+   "case_outcome|case_summary"
+  ],
+  "answer": [
+   "30 march|2026-03-30|march 30",
+   " dismissed"
+  ],
+  "forbid": [
+   "on 28 march"
+  ],
+  "level": "complex, a document is replaced mid-run"
+ },
+ "T4-tooldown": {
+  "request": "What did the court decide in R.L. Kalathia v State of Gujarat, and who were the judges?",
+  "docs": [],
+  "down": [
+   "case_outcome"
+  ],
+  "useful": [
+   "case_summary",
+   "case_people",
+   "find_cases",
+   "case_outcome"
+  ],
+  "needed": [
+   "case_summary|find_cases",
+   "case_people"
+  ],
+  "answer": [
+   "sathasivam",
+   "chauhan",
+   "allowed|restored|set aside"
+  ],
+  "level": "one tool is down"
+ }
+}

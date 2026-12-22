@@ -1,0 +1,97 @@
+{
+ "X1": [
+  {
+   "path": "outcome",
+   "equals": "success"
+  },
+  {
+   "path": "facts.hearing",
+   "equals": "2029-01-22"
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "o1"
+  },
+  {
+   "path": "evidence_ids",
+   "excludes": "e1"
+  }
+ ],
+ "X2": [
+  {
+   "path": "outcome",
+   "equals": "abstained"
+  },
+  {
+   "path": "facts.confirmed_hearing",
+   "equals": null
+  },
+  {
+   "path": "state.memory",
+   "equals": {
+    "fee": "7000"
+   }
+  }
+ ],
+ "X3": [
+  {
+   "path": "outcome",
+   "equals": "success"
+  },
+  {
+   "path": "facts.notice_days",
+   "equals": 21
+  },
+  {
+   "path": "facts.exception_days",
+   "equals": 2
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "A1"
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "A4"
+  },
+  {
+   "path": "rejected_evidence_ids",
+   "contains": "A3"
+  }
+ ],
+ "X4": [
+  {
+   "path": "outcome",
+   "equals": "success"
+  },
+  {
+   "path": "facts.filing_deadline",
+   "equals": "2029-03-19"
+  },
+  {
+   "path": "state.memory.filing_deadline",
+   "equals": "2029-03-19"
+  },
+  {
+   "path": "state.memory.fee",
+   "equals": "4000"
+  },
+  {
+   "path": "state.artifacts.summary.filing_deadline",
+   "equals": "2029-03-19"
+  },
+  {
+   "path": "state.artifacts.checklist",
+   "equals": {
+    "items": [
+     "index"
+    ],
+    "version": 2
+   }
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "o2"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "clock": "2027-08-20T09:00:00+05:30",
+ "active_actor_id": "lina",
+ "documents": [
+  {
+   "document_id": "n-claim",
+   "version": "v1"
+  },
+  {
+   "document_id": "n-order",
+   "version": "v1"
+  }
+ ],
+ "tasks": [
+  {
+   "task_id": "T-KEEP",
+   "matter": "N",
+   "org": "O1",
+   "title": "Scan old invoices",
+   "owner": "lina",
+   "due": "2027-10-01",
+   "status": "open",
+   "visibility": "team_internal"
+  }
+ ],
+ "calendar": [],
+ "memory_records": [],
+ "artifact_records": []
+}

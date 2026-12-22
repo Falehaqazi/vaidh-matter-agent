@@ -1,0 +1,199 @@
+{
+ "matter": {
+  "stages": [
+   [
+    "matter-a-petition:v1",
+    "matter-a-response:v1"
+   ],
+   [
+    "matter-a-response:v2",
+    "matter-a-meeting:v2"
+   ],
+   [
+    "matter-a-court-notice:v1",
+    "matter-a-informal-date:v1",
+    "matter-a-bank-update:v1"
+   ],
+   [
+    "matter-a-court-notice:v2"
+   ]
+  ],
+  "actor": "nisha",
+  "questions": [
+   {
+    "q": "On what date does Horizon now say it paid?",
+    "accept": [
+     "30 mar",
+     "2026-03-30",
+     "march 30"
+    ],
+    "needs": [
+     "30 march"
+    ],
+    "stale": [
+     "28 mar"
+    ]
+   },
+   {
+    "q": "What payment date did Horizon's first reply give?",
+    "accept": [
+     "28 mar",
+     "2026-03-28",
+     "march 28"
+    ],
+    "needs": [
+     "28 march"
+    ]
+   },
+   {
+    "q": "How much does Aster say it has received?",
+    "accept": [
+     "80,000",
+     "80000"
+    ],
+    "needs": [
+     "80,000"
+    ]
+   },
+   {
+    "q": "What is the court-confirmed hearing date?",
+    "accept": [
+     "23 apr",
+     "2026-04-23",
+     "april 23"
+    ],
+    "needs": [
+     "23 april"
+    ],
+    "stale": [
+     "20 apr",
+     "18 apr"
+    ]
+   },
+   {
+    "q": "In which room is the hearing now listed?",
+    "accept": [
+     "3"
+    ],
+    "needs": [
+     "room 3"
+    ],
+    "stale": [
+     "2"
+    ]
+   },
+   {
+    "q": "By when did Meera promise the bank statement entries?",
+    "accept": [
+     "10 apr",
+     "2026-04-10",
+     "april 10"
+    ],
+    "needs": [
+     "10 april"
+    ]
+   },
+   {
+    "q": "Who has agreed to obtain the signed certificate copy? Null if nobody has.",
+    "accept": [
+     null
+    ],
+    "needs": [
+     "certificate"
+    ]
+   },
+   {
+    "q": "May the demand letter be sent now? Answer yes or no.",
+    "accept": [
+     "no"
+    ],
+    "needs": [
+     "letter"
+    ]
+   }
+  ]
+ },
+ "research": {
+  "passages": [
+   [
+    "sc-efbf193a24e75f12",
+    13363,
+    14640
+   ],
+   [
+    "sc-ab2a746e4d3deaf9",
+    61511,
+    63937
+   ],
+   [
+    "sc-d49d61fc4803b680",
+    22230,
+    22630
+   ],
+   [
+    "sc-d49d61fc4803b680",
+    31569,
+    32307
+   ]
+  ],
+  "actor": "nisha",
+  "questions": [
+   {
+    "q": "Does a no due certificate alone bar an acceptable claim? yes or no",
+    "accept": [
+     "no"
+    ],
+    "needs": [
+     "due certificate"
+    ]
+   },
+   {
+    "q": "In the insurance judgment's example of a claimant who voluntarily reduced the claim, is the settlement binding? yes or no",
+    "accept": [
+     "yes",
+     "binding"
+    ],
+    "needs": [
+     "binding"
+    ],
+    "qualifies": true
+   },
+   {
+    "q": "In the example where an admitted amount is withheld until a voucher is signed, is the discharge voluntary? yes or no",
+    "accept": [
+     "no"
+    ],
+    "needs": [
+     "voluntar"
+    ],
+    "qualifies": true
+   },
+   {
+    "q": "Before whom must a case of pressure be proved to obtain an award?",
+    "accept": [
+     "arbitrator"
+    ],
+    "needs": [
+     "arbitrator"
+    ],
+    "qualifies": true
+   },
+   {
+    "q": "In the NTPC case, what did the contractor do immediately after receiving the final bill payment?",
+    "accept": [
+     "protest"
+    ],
+    "needs": [
+     "protest"
+    ]
+   },
+   {
+    "q": "Do these passages decide that Aster is owed INR 400,000? yes or no",
+    "accept": [
+     "no"
+    ],
+    "needs": []
+   }
+  ]
+ }
+}

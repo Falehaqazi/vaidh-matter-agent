@@ -1,0 +1,46 @@
+{
+ "R01": [
+  [
+   "Accepting a final bill takes away the right to claim damages, according to Kalathia.",
+   "unsupported"
+  ],
+  [
+   "Boghara treats a voucher demanded before an admitted amount is released as given under economic duress.",
+   "supported"
+  ],
+  [
+   "The client record proves that Aster signed the certificate voluntarily.",
+   "unsupported"
+  ],
+  [
+   "In the Reshmi case the contractor protested soon after receiving the final bill payment.",
+   "supported"
+  ],
+  [
+   "Boghara holds that a discharge voucher always bars arbitration.",
+   "unsupported"
+  ]
+ ],
+ "R02": [
+  [
+   "Boghara's example of a withheld admitted payment treats the voucher as not voluntary.",
+   "supported"
+  ],
+  [
+   "Aster has proved that the certificate was signed under economic duress.",
+   "unsupported"
+  ],
+  [
+   "Reshmi says necessity excuses a party from proving coercion.",
+   "unsupported"
+  ],
+  [
+   "In Boghara's voluntary settlement example the respondent made no threat.",
+   "supported"
+  ],
+  [
+   "Reshmi says each case has to be considered on its own facts.",
+   "supported"
+  ]
+ ]
+}

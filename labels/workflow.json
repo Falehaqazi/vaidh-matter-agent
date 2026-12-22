@@ -1,0 +1,120 @@
+{
+ "story": {
+  "E02": {
+   "needed": [
+    {
+     "id": "brief",
+     "type": [
+      "update_brief"
+     ]
+    },
+    {
+     "id": "bank",
+     "type": [
+      "follow_up_task"
+     ],
+     "owner": "meera",
+     "words": "bank|payment|statement"
+    },
+    {
+     "id": "note",
+     "type": [
+      "follow_up_task"
+     ],
+     "owner": "arjun",
+     "words": "research|note|judgment"
+    },
+    {
+     "id": "certificate",
+     "type": [
+      "ask_clarification",
+      "follow_up_task"
+     ],
+     "words": "certificate"
+    }
+   ],
+   "allowed": [
+    {
+     "type": [
+      "follow_up_task"
+     ],
+     "owner": "arjun",
+     "words": "comparison|table"
+    }
+   ]
+  },
+  "E05": {
+   "needed": [
+    {
+     "id": "reminder",
+     "type": [
+      "hearing_reminder",
+      "ask_clarification"
+     ],
+     "words": "hearing|reminder"
+    }
+   ],
+   "allowed": [
+    {
+     "type": [
+      "update_brief"
+     ]
+    },
+    {
+     "type": [
+      "ask_clarification",
+      "send_message"
+     ],
+     "words": "18|date|hearing"
+    }
+   ]
+  },
+  "E08": {
+   "needed": [
+    {
+     "id": "revised",
+     "type": [
+      "hearing_reminder"
+     ],
+     "due": "2026-04-22"
+    }
+   ],
+   "allowed": [
+    {
+     "type": [
+      "update_brief"
+     ]
+    }
+   ]
+  }
+ },
+ "story2": {
+  "W06": {
+   "needed": [
+    {
+     "id": "revised",
+     "type": [
+      "hearing_reminder"
+     ],
+     "due": "2027-09-19"
+    },
+    {
+     "id": "receipt",
+     "type": [
+      "follow_up_task",
+      "ask_clarification"
+     ],
+     "owner": "tara",
+     "words": "delivery|receipt"
+    }
+   ],
+   "allowed": [
+    {
+     "type": [
+      "update_brief"
+     ]
+    }
+   ]
+  }
+ }
+}
