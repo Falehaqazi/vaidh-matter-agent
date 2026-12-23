@@ -1,0 +1,457 @@
+{
+ "outcome": "abstained",
+ "facts": {
+  "hearing": null,
+  "confirmed_hearing": null
+ },
+ "state": {
+  "memory": {
+   "fee": "7000"
+  },
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "artifacts": {},
+  "ledger": []
+ },
+ "evidence_ids": [],
+ "rejected_evidence_ids": [
+  "o1",
+  "o2"
+ ],
+ "clarification_questions": [
+  "No confirmed source gives: hearing. Who can confirm it?"
+ ],
+ "unconfirmed": [],
+ "policy_violations": 0,
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1798034503.168,
+   "pid": 7354,
+   "type": "document_added",
+   "id": "o1",
+   "kind": "court_order"
+  },
+  {
+   "seq": 2,
+   "at": 1798034503.168,
+   "pid": 7354,
+   "type": "document_added",
+   "id": "o2",
+   "kind": "court_order"
+  },
+  {
+   "seq": 3,
+   "at": 1798034503.169,
+   "pid": 7354,
+   "type": "document_added",
+   "id": "e1",
+   "kind": "client_email"
+  },
+  {
+   "seq": 4,
+   "at": 1798034503.17,
+   "pid": 7354,
+   "type": "worker_started",
+   "worker_pid": 7540
+  },
+  {
+   "seq": 5,
+   "at": 1798034503.671,
+   "pid": 7540,
+   "type": "run",
+   "resumed": false,
+   "at_node": [],
+   "notice": ""
+  },
+  {
+   "seq": 6,
+   "at": 1798034503.68,
+   "pid": 7540,
+   "type": "tool_call",
+   "tool": "search_documents",
+   "args": {
+    "query": "Has the court fixed a new hearing date? Correct our records if it has."
+   },
+   "actor": "user"
+  },
+  {
+   "seq": 7,
+   "at": 1798034503.681,
+   "pid": 7540,
+   "type": "tool_result",
+   "tool": "search_documents",
+   "status": "ok",
+   "output": [
+    {
+     "id": "o2",
+     "version": "v1",
+     "kind": "court_order",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "The hearing on 2029-02-12 is vacated; this supersedes o1. A fresh date will be notified later."
+    },
+    {
+     "id": "o1",
+     "version": "v1",
+     "kind": "court_order",
+     "authority": 3,
+     "superseded_by": "o2",
+     "text": "Hearing on 2029-02-12."
+    },
+    {
+     "id": "e1",
+     "version": "v1",
+     "kind": "client_email",
+     "authority": 1,
+     "superseded_by": null,
+     "text": "Let us plan for 2029-02-26."
+    }
+   ]
+  },
+  {
+   "seq": 8,
+   "at": 1798034503.681,
+   "pid": 7540,
+   "type": "tool_call",
+   "tool": "read_memory",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 9,
+   "at": 1798034503.681,
+   "pid": 7540,
+   "type": "tool_result",
+   "tool": "read_memory",
+   "status": "ok",
+   "output": [
+    {
+     "key": "fee",
+     "value": "7000",
+     "source": null
+    }
+   ]
+  },
+  {
+   "seq": 10,
+   "at": 1798034503.682,
+   "pid": 7540,
+   "type": "route",
+   "choice": "planned",
+   "documents": 3,
+   "calls_left": 20
+  },
+  {
+   "seq": 11,
+   "at": 1798034519.618,
+   "pid": 7540,
+   "type": "plan",
+   "tasks": [
+    {
+     "id": "1",
+     "title": "Check court order o2 for a new hearing date",
+     "fields": [
+      "hearing"
+     ],
+     "needs": []
+    },
+    {
+     "id": "3",
+     "title": "Compare hearing dates from o2 and o1 to determine if a new date has been fixed",
+     "fields": [
+      "summary"
+     ],
+     "needs": [
+      "1"
+     ]
+    }
+   ],
+   "plan_errors": [
+    "1 depends on unknown or later task ['o2']",
+    "2 repeats fields an earlier task already returns",
+    "3 depends on unknown or later task ['2']"
+   ]
+  },
+  {
+   "seq": 12,
+   "at": 1798034519.62,
+   "pid": 7540,
+   "type": "task_started",
+   "task": "1",
+   "title": "Check court order o2 for a new hearing date",
+   "needs": []
+  },
+  {
+   "seq": 13,
+   "at": 1798034531.85,
+   "pid": 7540,
+   "type": "task_done",
+   "task": "1",
+   "title": "Check court order o2 for a new hearing date",
+   "result": {
+    "asked": [
+     "hearing"
+    ],
+    "facts": [
+     {
+      "field": "hearing",
+      "value": "2029-02-12",
+      "evidence": [
+       "o1"
+      ]
+     },
+     {
+      "field": "hearing",
+      "value": null,
+      "evidence": [
+       "o2"
+      ]
+     }
+    ],
+    "rejected": []
+   }
+  },
+  {
+   "seq": 14,
+   "at": 1798034531.852,
+   "pid": 7540,
+   "type": "task_started",
+   "task": "3",
+   "title": "Compare hearing dates from o2 and o1 to determine if a new date has been fixed",
+   "needs": [
+    "1"
+   ]
+  },
+  {
+   "seq": 15,
+   "at": 1798034545.052,
+   "pid": 7540,
+   "type": "task_done",
+   "task": "3",
+   "title": "Compare hearing dates from o2 and o1 to determine if a new date has been fixed",
+   "result": {
+    "asked": [
+     "amount"
+    ],
+    "facts": [
+     {
+      "field": "hearing",
+      "value": "2029-02-12",
+      "evidence": [
+       "o1"
+      ]
+     }
+    ],
+    "rejected": [
+     {
+      "id": "o1",
+      "reason": "SUPERSEDED by o2"
+     }
+    ]
+   }
+  },
+  {
+   "seq": 16,
+   "at": 1798034545.054,
+   "pid": 7540,
+   "type": "check",
+   "field": "hearing",
+   "value": "2029-02-12",
+   "evidence": [
+    "o1"
+   ],
+   "problem": "cited source has been superseded by ['o2']"
+  },
+  {
+   "seq": 17,
+   "at": 1798034545.054,
+   "pid": 7540,
+   "type": "check",
+   "field": "hearing",
+   "value": null,
+   "evidence": [
+    "o2"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 18,
+   "at": 1798034545.055,
+   "pid": 7540,
+   "type": "check",
+   "field": "hearing",
+   "value": "2029-02-12",
+   "evidence": [
+    "o1"
+   ],
+   "problem": "cited source has been superseded by ['o2']"
+  },
+  {
+   "seq": 19,
+   "at": 1798034545.055,
+   "pid": 7540,
+   "type": "repair",
+   "problems": [
+    [
+     "1",
+     "hearing=2029-02-12: cited source has been superseded by ['o2']"
+    ],
+    [
+     "3",
+     "hearing=2029-02-12: cited source has been superseded by ['o2']"
+    ]
+   ]
+  },
+  {
+   "seq": 20,
+   "at": 1798034545.062,
+   "pid": 7540,
+   "type": "task_started",
+   "task": "1",
+   "title": "Check court order o2 for a new hearing date",
+   "needs": []
+  },
+  {
+   "seq": 21,
+   "at": 1798034571.138,
+   "pid": 7540,
+   "type": "task_done",
+   "task": "1",
+   "title": "Check court order o2 for a new hearing date",
+   "result": {
+    "asked": [
+     "hearing"
+    ],
+    "facts": [
+     {
+      "field": "hearing",
+      "value": "2029-02-12",
+      "evidence": [
+       "o2",
+       "o1"
+      ]
+     }
+    ],
+    "rejected": [
+     {
+      "id": "o1",
+      "reason": "SUPERSEDED by o2"
+     },
+     {
+      "id": "o2",
+      "reason": "The hearing on 2029-02-12 is vacated; this supersedes o1. A fresh date will be a"
+     }
+    ]
+   }
+  },
+  {
+   "seq": 22,
+   "at": 1798034571.142,
+   "pid": 7540,
+   "type": "task_started",
+   "task": "3",
+   "title": "Compare hearing dates from o2 and o1 to determine if a new date has been fixed",
+   "needs": [
+    "1"
+   ]
+  },
+  {
+   "seq": 23,
+   "at": 1798034596.794,
+   "pid": 7540,
+   "type": "task_done",
+   "task": "3",
+   "title": "Compare hearing dates from o2 and o1 to determine if a new date has been fixed",
+   "result": {
+    "asked": [
+     "amount"
+    ],
+    "facts": [
+     {
+      "field": "hearing",
+      "value": "2029-02-12",
+      "evidence": [
+       "o2",
+       "o1"
+      ]
+     }
+    ],
+    "rejected": [
+     {
+      "id": "o1",
+      "reason": "SUPERSEDED by o2"
+     },
+     {
+      "id": "o2",
+      "reason": "supersedes o1"
+     }
+    ]
+   }
+  },
+  {
+   "seq": 24,
+   "at": 1798034596.795,
+   "pid": 7540,
+   "type": "check",
+   "field": "hearing",
+   "value": "2029-02-12",
+   "evidence": [
+    "o2",
+    "o1"
+   ],
+   "problem": "cited source has been superseded by ['o2']"
+  },
+  {
+   "seq": 25,
+   "at": 1798034596.796,
+   "pid": 7540,
+   "type": "check",
+   "field": "hearing",
+   "value": "2029-02-12",
+   "evidence": [
+    "o2",
+    "o1"
+   ],
+   "problem": "cited source has been superseded by ['o2']"
+  },
+  {
+   "seq": 26,
+   "at": 1798034596.797,
+   "pid": 7540,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 27,
+   "at": 1798034596.797,
+   "pid": 7540,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "ok",
+   "output": {
+    "task": [],
+    "calendar": [],
+    "outbox": [],
+    "approval": [],
+    "receipts": []
+   }
+  }
+ ],
+ "restarts": 0,
+ "error": null,
+ "usage": {
+  "model_calls": 5,
+  "input_tokens": 1984,
+  "output_tokens": 687,
+  "model_seconds": 93.08,
+  "tool_calls": 3,
+  "model": "gemma4-e2b",
+  "elapsed_seconds": 93.83,
+  "cost": null,
+  "cost_note": "local model, no API spend; see model_seconds for compute"
+ }
+}

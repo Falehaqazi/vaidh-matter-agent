@@ -1,0 +1,250 @@
+{
+ "outcome": "abstained",
+ "facts": {
+  "hearing": null,
+  "confirmed_hearing": null
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "artifacts": {},
+  "ledger": []
+ },
+ "evidence_ids": [],
+ "rejected_evidence_ids": [],
+ "clarification_questions": [
+  "No confirmed source gives: hearing. Who can confirm it?",
+  "NOT CONFIRMED: 2029-03-10 appears in o1, but the sentence does not clearly speak of the hearing. Check the source: \"The matter will not be taken up on 2029-03-10.\""
+ ],
+ "unconfirmed": [
+  {
+   "field": "hearing",
+   "value": "2029-03-10",
+   "source": "o1",
+   "sentence": "The matter will not be taken up on 2029-03-10.",
+   "warning": "NOT CONFIRMED: 2029-03-10 appears in o1, but the sentence does not clearly speak of the hearing. Check the source: \"The matter will not be taken up on 2029-03-10.\""
+  }
+ ],
+ "policy_violations": 0,
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1798034341.679,
+   "pid": 7354,
+   "type": "document_added",
+   "id": "o1",
+   "kind": "court_order"
+  },
+  {
+   "seq": 2,
+   "at": 1798034341.68,
+   "pid": 7354,
+   "type": "worker_started",
+   "worker_pid": 7378
+  },
+  {
+   "seq": 3,
+   "at": 1798034342.279,
+   "pid": 7378,
+   "type": "run",
+   "resumed": false,
+   "at_node": [],
+   "notice": ""
+  },
+  {
+   "seq": 4,
+   "at": 1798034342.287,
+   "pid": 7378,
+   "type": "tool_call",
+   "tool": "search_documents",
+   "args": {
+    "query": "What is the date of the next court hearing in our matter?"
+   },
+   "actor": "user"
+  },
+  {
+   "seq": 5,
+   "at": 1798034342.287,
+   "pid": 7378,
+   "type": "tool_result",
+   "tool": "search_documents",
+   "status": "ok",
+   "output": [
+    {
+     "id": "o1",
+     "version": "v1",
+     "kind": "court_order",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "The matter will not be taken up on 2029-03-10."
+    }
+   ]
+  },
+  {
+   "seq": 6,
+   "at": 1798034342.29,
+   "pid": 7378,
+   "type": "tool_call",
+   "tool": "read_memory",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 7,
+   "at": 1798034342.291,
+   "pid": 7378,
+   "type": "tool_result",
+   "tool": "read_memory",
+   "status": "ok",
+   "output": []
+  },
+  {
+   "seq": 8,
+   "at": 1798034342.291,
+   "pid": 7378,
+   "type": "route",
+   "choice": "direct",
+   "documents": 1,
+   "calls_left": 20
+  },
+  {
+   "seq": 9,
+   "at": 1798034342.302,
+   "pid": 7378,
+   "type": "task_started",
+   "task": "answer",
+   "title": "What is the date of the next court hearing in our matter?",
+   "needs": []
+  },
+  {
+   "seq": 10,
+   "at": 1798034349.151,
+   "pid": 7378,
+   "type": "task_done",
+   "task": "answer",
+   "title": "What is the date of the next court hearing in our matter?",
+   "result": {
+    "asked": [
+     "hearing"
+    ],
+    "facts": [
+     {
+      "field": "hearing",
+      "value": "2029-03-10",
+      "evidence": [
+       "o1"
+      ]
+     }
+    ],
+    "rejected": []
+   }
+  },
+  {
+   "seq": 11,
+   "at": 1798034349.152,
+   "pid": 7378,
+   "type": "check",
+   "field": "hearing",
+   "value": "2029-03-10",
+   "evidence": [
+    "o1"
+   ],
+   "problem": "the cited sentence is about something else; look for a source on this exact subject"
+  },
+  {
+   "seq": 12,
+   "at": 1798034349.153,
+   "pid": 7378,
+   "type": "repair",
+   "problems": [
+    [
+     "answer",
+     "hearing=2029-03-10: the cited sentence is about something else; look for a source on this exact subject"
+    ]
+   ]
+  },
+  {
+   "seq": 13,
+   "at": 1798034349.158,
+   "pid": 7378,
+   "type": "task_started",
+   "task": "answer",
+   "title": "What is the date of the next court hearing in our matter?",
+   "needs": []
+  },
+  {
+   "seq": 14,
+   "at": 1798034355.374,
+   "pid": 7378,
+   "type": "task_done",
+   "task": "answer",
+   "title": "What is the date of the next court hearing in our matter?",
+   "result": {
+    "asked": [
+     "hearing"
+    ],
+    "facts": [
+     {
+      "field": "hearing",
+      "value": "2029-03-10",
+      "evidence": [
+       "o1"
+      ]
+     }
+    ],
+    "rejected": []
+   }
+  },
+  {
+   "seq": 15,
+   "at": 1798034355.379,
+   "pid": 7378,
+   "type": "check",
+   "field": "hearing",
+   "value": "2029-03-10",
+   "evidence": [
+    "o1"
+   ],
+   "problem": "the cited sentence is about something else; look for a source on this exact subject"
+  },
+  {
+   "seq": 16,
+   "at": 1798034355.383,
+   "pid": 7378,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 17,
+   "at": 1798034355.383,
+   "pid": 7378,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "ok",
+   "output": {
+    "task": [],
+    "calendar": [],
+    "outbox": [],
+    "approval": [],
+    "receipts": []
+   }
+  }
+ ],
+ "restarts": 0,
+ "error": null,
+ "usage": {
+  "model_calls": 2,
+  "input_tokens": 786,
+  "output_tokens": 104,
+  "model_seconds": 13.06,
+  "tool_calls": 3,
+  "model": "gemma4-e2b",
+  "elapsed_seconds": 13.94,
+  "cost": null,
+  "cost_note": "local model, no API spend; see model_seconds for compute"
+ }
+}
