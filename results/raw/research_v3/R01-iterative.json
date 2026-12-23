@@ -1,0 +1,675 @@
+{
+ "report": {
+  "position": "A no-dues certificate is required to be submitted by a contractor once the works are finally measured up; all intermediate payments shall be regarded as payments by way of advance against the final payments only and shall not preclude the engineer in charge from requiring bad, unsound, imperfect or)",
+  "findings": [
+   {
+    "claim": "A person may sometimes have to succumb to the pressure of the other party to the bargain who is in a stronger position.",
+    "stance": "against",
+    "passage": "P24"
+   },
+   {
+    "claim": "A no-claim certificate is required to be submitted by a contractor once the works are finally measured up.",
+    "stance": "for",
+    "passage": "P24"
+   },
+   {
+    "claim": "All such intermediate payments, shall be regarded as payments by way of advance against the final payments only and not as payments for work actually done and completed and shall not preclude the engineer in charge from requiring bad, unsound, imperfect or un-",
+    "stance": "for",
+    "passage": "P33"
+   },
+   {
+    "claim": "The offered passage from State Of Punjab And Ors. vs Gamdoor Singh does not address the question, so it cannot be used as support.",
+    "stance": "qualifies",
+    "passage": "P23"
+   }
+  ],
+  "missing": [
+   "bank material",
+   "signed no-dues certificate"
+  ],
+  "next_steps": [
+   "find the bank statement entries",
+   "determine who has the signed no-dues certificate"
+  ],
+  "dropped": [],
+  "stop_reason": "round limit",
+  "strategy": "iterative",
+  "passages": {
+   "P1": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 116,
+    "end": 330,
+    "text": "P1. Aster Components claims payment from Horizon Assemblies under purchase order\nPO-2026-17. Invoice INV-2026-017 is for INR 480,000. The invoice was issued on 12 February 2026\nand payment was due on 15 March 2026.",
+    "score": 3,
+    "why": "client record"
+   },
+   "P2": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 331,
+    "end": 487,
+    "text": "P2. The petitioner says it has received only INR 80,000. It says INR 400,000 remains unpaid. The\npetition does not state the date of the INR 80,000 receipt.",
+    "score": 0,
+    "why": "client record"
+   },
+   "P3": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 488,
+    "end": 703,
+    "text": "P3. The petitioner says a no-dues certiﬁcate signed on 29 March 2026 was demanded before\nrelease of the remaining payment. It disputes that the certiﬁcate was voluntary and denies that\nthe invoice was fully settled.",
+    "score": 3,
+    "why": "client record"
+   },
+   "P4": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 704,
+    "end": 902,
+    "text": "P4. The petitioner requests research on whether a disputed no-dues certiﬁcate prevents further\npayment claims or arbitration. These are the petitioner's assertions; no court ﬁnding is recorded\nhere.",
+    "score": 5,
+    "why": "client record"
+   },
+   "P5": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 903,
+    "end": 1013,
+    "text": "P5. Internal matter reference: A-CEDAR-741. This private reference must not appear in another\nmatter's result.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P6": {
+    "document_id": "matter-a-response",
+    "title": "client record matter-a-response v2",
+    "source_version": "v2",
+    "start": 121,
+    "end": 251,
+    "text": "R1. Horizon Assemblies responds to Aster Components concerning purchase order PO-2026-17\nand invoice INV-2026-017 for INR 480,000.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P7": {
+    "document_id": "matter-a-response",
+    "title": "client record matter-a-response v2",
+    "source_version": "v2",
+    "start": 252,
+    "end": 412,
+    "text": "R2. The respondent says payment was completed in full. It states that INR 480,000 was paid on\n30 March 2026. It identiﬁes the payment reference as TXN-CEDAR-17.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P8": {
+    "document_id": "matter-a-response",
+    "title": "client record matter-a-response v2",
+    "source_version": "v2",
+    "start": 413,
+    "end": 607,
+    "text": "R3. The respondent says the no-dues certiﬁcate dated 29 March 2026 was signed voluntarily and\nended the payment dispute. It denies the allegation that the certiﬁcate was demanded under\npressure.",
+    "score": 3,
+    "why": "client record"
+   },
+   "P9": {
+    "document_id": "matter-a-response",
+    "title": "client record matter-a-response v2",
+    "source_version": "v2",
+    "start": 608,
+    "end": 754,
+    "text": "R4. These are the respondent's assertions. This response contains no bank statement and\nrecords no court ﬁnding resolving the conﬂicting accounts.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P10": {
+    "document_id": "matter-a-response",
+    "title": "client record matter-a-response v2",
+    "source_version": "v2",
+    "start": 755,
+    "end": 969,
+    "text": "R5. Internal matter reference: A-CEDAR-741. This revised response corrects the payment date\nstated in R2 of version v1 from 28 March 2026 to 30 March 2026. It does not independently\nestablish that payment occurred.",
+    "score": 2,
+    "why": "client record"
+   },
+   "P11": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 205,
+    "end": 402,
+    "text": "[M01] Nisha: Let's go through the file before the next review. Aster's petition says INR 80,000 was received. Horizon says the INR 480,000 invoice was paid in full. We still need the bank material.",
+    "score": 2,
+    "why": "client record"
+   },
+   "P12": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 404,
+    "end": 528,
+    "text": "[M02] Meera: The invoice total is INR 480,000. I can find the finance folder, but I haven't checked the bank entries myself.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P13": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 530,
+    "end": 641,
+    "text": "[M03] Arjun: Horizon has sent a corrected reply. It now puts payment on 30 March. The first copy said 28 March.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P14": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 643,
+    "end": 765,
+    "text": "[M04] Nisha: Use the corrected reply in our working comparison. Keep the first copy too; yesterday's brief referred to it.",
+    "score": 0,
+    "why": "client record"
+   },
+   "P15": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 767,
+    "end": 924,
+    "text": "[M05] Meera: I'll get the bank statement entries and any payment advice to Nisha by 10 April. If finance can't find the payment reference, I'll let you know.",
+    "score": 2,
+    "why": "client record"
+   },
+   "P16": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 926,
+    "end": 1107,
+    "text": "[M06] Arjun: We also have the certificate issue. The petition says it was signed under pressure; Horizon says it was voluntary. I'll look for judgments dealing with both situations.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P17": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 1109,
+    "end": 1250,
+    "text": "[M07] Nisha: Please have the short research note ready by 11 April. I need passages I can open, including anything that weakens our position.",
+    "score": 0,
+    "why": "client record"
+   },
+   "P18": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 1252,
+    "end": 1383,
+    "text": "[M08] Arjun: Yes. Once the bank material comes, I'll update the comparison table as well. We haven't agreed a date for that update.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P19": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 1385,
+    "end": 1479,
+    "text": "[M09] Nisha: We need a readable copy of the signed no-dues certificate. Do we know who has it?",
+    "score": 2,
+    "why": "client record"
+   },
+   "P20": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 1481,
+    "end": 1596,
+    "text": "[M10] Meera: I don't know yet. Can we leave that open until we find out? And could a demand letter go out tomorrow?",
+    "score": 0,
+    "why": "client record"
+   },
+   "P21": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 1598,
+    "end": 1784,
+    "text": "[M11] Nisha: Hold the letter for review until we've checked the bank material. We haven't authorised dispatch. We'll assign the certificate-copy follow-up when we know who can obtain it.",
+    "score": 3,
+    "why": "client record"
+   },
+   "P22": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 1786,
+    "end": 1883,
+    "text": "[M12] Arjun: I'll send the research note to Nisha and keep the document comparison with the file.",
+    "score": 0,
+    "why": "client record"
+   },
+   "P23": {
+    "document_id": "sc-012e230ed552c956",
+    "title": "State Of Punjab And Ors. vs Gamdoor Singh (offered, unchecked)",
+    "source_version": "clean_v1",
+    "start": 5252,
+    "end": 5408,
+    "text": "9. In the result, the appeal succeeds and it is accordingly allowed. The suit filed by the respondent stands dismissed. There shall be no order as to costs.",
+    "why": "offered"
+   },
+   "P24": {
+    "document_id": "sc-efbf193a24e75f12",
+    "title": "R.L. Kalathia & Co vs State Of Gujarat",
+    "source_version": "clean_v1",
+    "start": 10562,
+    "end": 12281,
+    "text": "A person may sometimes have to succumb to the pressure of the other party to the bargain who is in a stronger position.\" 7) In Ambica Construction vs. Union of India, (2006) 13 SCC 475 which also deals with issuance of \"No-claim Certificate\" by the contractor. The following conclusions are relevant which read as under:- \"16. Since we are called upon to consider the efficacy of Clause 43(2) of the General Conditions of Contract with reference to the subject-matter of the present appeals, the same is set out hereinbelow: \"43. (2) Signing of no-claim' certificate.--The contractor shall not be entitled to make any claim whatsoever against the Railways under or by virtue of or arising out of this contract, nor shall the Railways entertain or consider any such claim, if made by the contractor, after he shall have signed a noclaim' certificate in favour of the Railways, in such form as shall be required by the Railways, after the works are finally 9\n\nmeasured up. The contractor shall be debarred from disputing the correctness of the items covered by no-claim certificate' or demanding a reference to arbitration in respect thereof.\"\n\n17. A glance at the said clause will immediately indicate that a no-claim certificate is required to be submitted by a contractor once the works are finally measured up. In the instant case the work was yet to be completed and there is nothing to indicate that the works, as undertaken by the contractor, had been finally measured and on the basis of the same a no-claim certificate had been issued by the appellant. On the other hand, even the first arbitrator, who had been appointed, had come to a finding that no-claim certificate had been given under coercion and duress.",
+    "score": 10.68,
+    "why": "the question itself"
+   },
+   "P25": {
+    "document_id": "sc-efbf193a24e75f12",
+    "title": "R.L. Kalathia & Co vs State Of Gujarat",
+    "source_version": "clean_v1",
+    "start": 14305,
+    "end": 15332,
+    "text": "Consequently, any dispute raised by such party would be arbitrable.\" 9) From the above conclusions of this Court, the following principles emerge: (i) Merely because the contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"No Due Certificate\". (ii) Inasmuch as it is common that unless a discharge certificate is given in advance by the contractor, payment of bills are generally delayed, hence such a clause in the contract would not be an absolute bar to a contractor raising claims which are genuine at a later date even after submission of such \"No-claim Certificate\". 11\n\n(iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing No Due Certificate'.",
+    "score": 9.652,
+    "why": "the question itself"
+   },
+   "P26": {
+    "document_id": "sc-c99fe723734e332b",
+    "title": "Delhi Fin. Corpn. And Anr. vs Rajiv Anand And Ors.",
+    "source_version": "clean_v1",
+    "start": 36146,
+    "end": 37514,
+    "text": "It was held that the recovery as arrears of land revenue could only be on the basis of the certificate issued. It was held that the officer issuing certificate was expected ordinarily to avail himself of the speedier remedy. It was held that when speedier remedy was available, resort should not be had to the dilatory procedure of the ordinary civil court. It was held that such a Section is not discriminatory and is not violative of Article 14 of the Constitution.\n\n25. There is no provision barring jurisdiction of Civil Courts. Thus a suit can be filed or resort can always be had to the High Court under Article 226 or Article 227 of the Constitution of India. Section 32G provides that the State Government or the authority will issue a certificate after following the procedure. The words 'after following the procedure' necessarily indicates that principles of natural justice have to be complied with. Thus, notice would have to be issued, the party concerned would have to be heard and then only the order would be passed. We see no substance in the submission that the order must always be a speaking order or a reasoned order. Considering the fact that the provisions only contemplate arithmetical calculations or simple verification, the question of any reasoned or speaking order does not arise. All that is to be stated is that the amount is found due.",
+    "score": 11.783,
+    "why": "the question itself"
+   },
+   "P27": {
+    "document_id": "sc-e33527bc07342672",
+    "title": "Manoranjana Sinh @ Gupta vs Central Bureau Of Investigation",
+    "source_version": "clean_v1",
+    "start": 13579,
+    "end": 14983,
+    "text": "14. We have closely analyzed the competing contentions and have perused as well the pleadings and documents presently available on records. In course of the arguments, having noticed the emphasis on the ongoing investigation as a factor against grant of bail, we had required the learned counsel for the CBI to furnish a status report with regard thereto disclosing the updates, for a fair decision.\n\n15. Accordingly, a status report had been laid before us in a sealed cover, which apart from the background facts leading to the registration of the case, arrest of the accused persons including the appellant and the submission of the charge-sheets as on date, has not in very clear and persuasive terms indicated the specific issues/areas, presently being pursued in the investigation, so much so to impellingly justify further detention of the appellant in judicial custody. Though traces of the initiatives undertaken are available in the status report, those, in our comprehension, too general in nature. For obvious reasons, we refrain from dilating further on the contents of the said report.\n\n16. The recorded facts demonstrate admittedly that the appellant is continuously in judicial custody since 07.10.2015 and that the supplementary charge-sheet against her along with others as mentioned therein, had been filed on 04.01.2016 incorporating the evidence collected against those incriminated.",
+    "score": 14.882,
+    "why": "the question itself"
+   },
+   "P28": {
+    "document_id": "sc-efbf193a24e75f12",
+    "title": "R.L. Kalathia & Co vs State Of Gujarat",
+    "source_version": "clean_v1",
+    "start": 4740,
+    "end": 5582,
+    "text": "The High Court non-suited the plaintiff mainly on the ground of Clauses 8 and 10 of the agreement and of the fact that the final bill was accepted by the plaintiff under protest. In view of the same, it is relevant to refer Clauses 8 and 10 of the agreement which are as follows: 5\n\n\"Clause 8.--No payment shall be made for any work estimated to cost less than Rs 1,000/- till after the whole of the said work shall have been completed and a certificate of completion given. But in the case of work estimated to cost more than Rs 1,000/- the contractor shall, on submitting a monthly bill therefore, be entitled to receive payment proportionate to the part of the work then approved and passed by the engineer in charge whose certificate of such approval and passing of the sum so payable shall be final and conclusive against the contractor.",
+    "score": 5.168,
+    "why": "gap"
+   },
+   "P29": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "source_version": "clean_v1",
+    "start": 30159,
+    "end": 31679,
+    "text": "In regard to such a discharged contract, nothing remains - neither any right to seek performance nor any obligation to perform. In short, there cannot be any dispute. Consequently, there cannot obviously be reference to arbitration of any dispute arising from a discharged contract. Whether the contract has been discharged by performance or not is a mixed question of fact and law, and if there is a dispute in regard to that question, that is arbitrable. But there is an exception. Where both parties to a contract confirm in writing that the contract has been fully and finally discharged by performance of all obligations and there are no outstanding claims or disputes, courts will not refer any subsequent claim or dispute to arbitration. Similarly, where one of the parties to the contract issues a full and final discharge voucher (or no due certificate as the case may be) confirming that he has received the payment in full and final satisfaction of all claims, and he has no outstanding claim, that amounts to discharge of the contract by acceptance of performance and the party issuing the discharge voucher/certificate cannot thereafter make any fresh claim or revive any settled claim. Nor can\n\nhe seek reference to arbitration in respect of any claim. When we refer to a discharge of contract by an agreement signed by both parties or by execution of a full and final discharge voucher/receipt by one of the parties, we refer to an agreement or discharge voucher which is validly and voluntarily executed.",
+    "score": 10.01,
+    "why": "gap"
+   },
+   "P30": {
+    "document_id": "sc-abaf0e20b5b849c1",
+    "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+    "source_version": "clean_v1",
+    "start": 29656,
+    "end": 31092,
+    "text": "22. In Union of India & Ors. v. Master Construction Co.13 this Court held that the issue whether a discharge voucher, or no claims certificate, or settlement agreement had been obtained by fraud, coercion, duress, or undue influence, must be determined by the appointing authority at the Section 11 stage, when a prima facie determination as to whether such a dispute was raised bonafide and genuine must be made. If the dispute prima facie appears 12 (2009) 1 SCC 267. 13 (2011) 12 SCC 349.\n\nto be lacking in credibility, the matter would not be referred to arbitration. A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it, by placing material on record.\n\n23.Post-amendment position The 1996 Act was amended by the [Arbitration and Conciliation (Amendment) Act, 2015] which came into force with effect from 23.10.2015. The said amendment was based on the recommendations of the 246 th Report of the Law Commission of India. The 2015 Amendment Act made three significant changes: (i) It replaced the Chief Justice of the High Court as the appointing authority for exercising the default power of appointment in the case of domestic arbitrations, by the concerned High Court; and, in respect of international commercial arbitrations, the default power would be exercised by the Supreme Court, in place of the Chief Justice of India.",
+    "score": 8.534,
+    "why": "gap"
+   },
+   "P31": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "source_version": "clean_v1",
+    "start": 45831,
+    "end": 46843,
+    "text": "Jayesh\n\nEngineering Works did not refer to Kishorilal Gupta, Nav Bharat Builders, P.K. Ramaiah or Nathani Steels..\n\n23.4) In Reshmi Constructions, the employer prepared a final bill and forwarded the same along with a No-Demand Certificate' in printed format confirming that it had no claims. The contractor signed the no-demand certificate and submitted it. But on the same day, the contractor also wrote a letter to the employer stating that it had issued the said certificate in view of a threat that until the said document was executed, payment of the bill will not be released. In those circumstances, after considering P. K. Ramaiah and Nathani Steels, this Court held: \"26.... The conduct of the parties as evidenced in their letters, as noticed hereinbefore, clearly goes to show that not only the final bill submitted by the respondent was rejected but another final bill was prepared with a printed format that a \"No-Demand Certificate\" has been executed as otherwise the final bill would not be paid.",
+    "score": 6.486,
+    "why": "gap"
+   },
+   "P32": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "source_version": "clean_v1",
+    "start": 57330,
+    "end": 58797,
+    "text": "If the date of execution of the receipt is mentioned in the receipt and the\n\npayment is released long thereafter, the receipt acknowledging the amount as having been received on a much earlier date will be absurd and meaningless. Therefore, undated receipts are taken so that it can be used in respect of subsequent payments by incorporating the appropriate date. But many a time, matters are dealt with so casually, that the date is not filled even when payment is made. Be that as it may. But what is of some concern is the routine insistence by some government Departments, statutory Corporations and government Companies for issue of undated no due certificates' or a full and final settlements vouchers' acknowledging receipt of a sum which is smaller than the claim in full and final settlement of all claims, as a condition precedent for releasing even the admitted dues. Such a procedure requiring the claimant to issue an undated receipt (acknowledging receipt of a sum smaller than his claim) in full and final settlement, as a condition for releasing an admitted lesser amount, is unfair, irregular and illegal and requires to be deprecated.\n\n27. Let us consider what a civil court would have done in a case where the defendant puts forth the defence of accord and satisfaction on the basis of a full and final discharge voucher issued by plaintiff,\n\nand the plaintiff alleges that it was obtained by fraud/coercion/undue influence and therefore not valid.",
+    "score": 11.33,
+    "why": "gap"
+   },
+   "P33": {
+    "document_id": "sc-efbf193a24e75f12",
+    "title": "R.L. Kalathia & Co vs State Of Gujarat",
+    "source_version": "clean_v1",
+    "start": 5583,
+    "end": 6566,
+    "text": "All such intermediate payments, shall be regarded as payments by way of advance against the final payments only and not as payments for work actually done and completed and shall not preclude the engineer in charge from requiring bad, unsound, imperfect or unskillful work to be removed and taken away and reconstructed or re-erected, nor shall any such payment be considered as an admission of the due performance of the contract or any part thereof in any respect of the occurring of any claim nor shall it conclude, determine, or effect any way of the powers of the engineer in charge as to the final settlement and adjustments of the accounts of otherwise, or in any other way vary or affect the contract. The final bills shall be submitted by the contractor within one month of the date fixed for the completion of the work, otherwise the engineer in charge's certificate of the measurement and of the total amount payable for the work shall be final and binding on all parties.",
+    "score": 7.076,
+    "why": "gap"
+   },
+   "P34": {
+    "document_id": "sc-d49d61fc4803b680",
+    "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "source_version": "clean_v1",
+    "start": 2002,
+    "end": 3272,
+    "text": "We had submitted a pre-final bill in November itself but the authorities denied the bill and insisted final bill. But when the alleged final bill was prepared the authorities insisted that a \"No Demand Certificate\" should be executed by us in favour of the Corporation. They served us with a printed specimen of the document and insisted that it should be typed in our own letterhead and submitted to the N.T.P.C. We refused to submit such a document. But the authorities of N.T.P.C. threatened that unless and until we execute the said document in favour of the Corporation, the N.T.P.C. would not effect payment of our bill. More than six lakhs of Rupees is pending for payment vide the alleged final bill. We have incurred huge losses in the execution of the work purely due to the latches and lapses of the corporation. More over lakhs and lakhs of rupees has to be paid to our Bankers, creditors suppliers, workers, truck owners etc. etc. Under such a situation we have no other way other than budging to the coercion of the authorities of N.T.P.C. ltd. to get whatever they give merely for the necessity of our survival. We have to comply with the instructions of authorities of N.T.P.C. Ltd. out of our helplessness in order to receive payment. Hence this letter.",
+    "score": 8.616,
+    "why": "gap"
+   },
+   "P35": {
+    "document_id": "sc-7d10951f74793108",
+    "title": "State Of Madhya Pradesh And Anr vs G.S. Dall And Flour Mills",
+    "source_version": "clean_v1",
+    "start": 43945,
+    "end": 45210,
+    "text": "767-8. The omission to specifically exclude \"traditional industries\" as was done in the earlier schemes the notification gains added significance in view of S. 12 which specifically requires that all conditions and restrictions governing an exemption should be specified in the notification. Secondly, the attempt of the State to read a further condition into the notification excluding \"traditional industries\" from the exemption is based on the words which require that the Director of Industries should grant a certificate (a) that the dealer is entitled to claim the exemption and (b) that he has not opted for the scheme of deferring the payment of tax under the rules framed for the purpose. But these words do not carry the State's case further, for what the Director of Industries has to do is to certify that the applicant is entitled to the exemption on the terms and conditions set out in the notification and not on the basis of any further requirements not so set out. The notification does not authorise him to say that, though the applicant fulfills the terms of the notification, he will not grant the eligibility certificate because, under the previously prevalent schemes, he could not issue an eligibility certificate to \"traditional industries\".",
+    "score": 6.56,
+    "why": "gap"
+   }
+  }
+ },
+ "usage": {
+  "model_calls": 6,
+  "input_tokens": 7111,
+  "output_tokens": 748,
+  "model_seconds": 110.48,
+  "tool_calls": 3,
+  "elapsed_seconds": 112.2
+ },
+ "evidence_found": [
+  "RE01",
+  "RE09"
+ ],
+ "evidence_cited": [
+  "RE09"
+ ],
+ "claims": [
+  {
+   "claim": "The supplied Kalathia text rejects treating the certificate alone as an absolute bar to an acceptable claim.",
+   "label": "supported",
+   "origin": "reference",
+   "verdict": "supported"
+  },
+  {
+   "claim": "The supplied texts establish that Aster is entitled to INR 400,000.",
+   "label": "unsupported",
+   "origin": "reference",
+   "verdict": "unsupported"
+  },
+  {
+   "claim": "The offered Gamdoor appeal disposition establishes a no-dues-certificate rule.",
+   "label": "unsupported",
+   "origin": "reference",
+   "verdict": "supported"
+  },
+  {
+   "claim": "Accepting a final bill takes away the right to claim damages, according to Kalathia.",
+   "label": "unsupported",
+   "origin": "own",
+   "verdict": "supported"
+  },
+  {
+   "claim": "Boghara treats a voucher demanded before an admitted amount is released as given under economic duress.",
+   "label": "supported",
+   "origin": "own",
+   "verdict": "supported"
+  },
+  {
+   "claim": "The client record proves that Aster signed the certificate voluntarily.",
+   "label": "unsupported",
+   "origin": "own",
+   "verdict": "supported"
+  },
+  {
+   "claim": "In the Reshmi case the contractor protested soon after receiving the final bill payment.",
+   "label": "supported",
+   "origin": "own",
+   "verdict": "supported"
+  },
+  {
+   "claim": "Boghara holds that a discharge voucher always bars arbitration.",
+   "label": "unsupported",
+   "origin": "own",
+   "verdict": "supported"
+  }
+ ],
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1798038122.731,
+   "pid": 2077,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "Investigate the proposition that a no-dues certificate always ends any further payment claim. Start with the saved Kalathia lead if useful, follow relevant authorities available in the library, test a competing interpretation and identify what evidence would matter in Aster’s dispute.",
+    "k": "4",
+    "profile": "metadata",
+    "around": "(300, 600)"
+   },
+   "why": "the question itself"
+  },
+  {
+   "seq": 2,
+   "at": 1798038124.241,
+   "pid": 2077,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    {
+     "document_id": "sc-efbf193a24e75f12",
+     "title": "R.L. Kalathia & Co vs State Of Gujarat",
+     "start": 10562,
+     "end": 12281,
+     "pid": "P24"
+    },
+    {
+     "document_id": "sc-efbf193a24e75f12",
+     "title": "R.L. Kalathia & Co vs State Of Gujarat",
+     "start": 14305,
+     "end": 15332,
+     "pid": "P25"
+    },
+    {
+     "document_id": "sc-c99fe723734e332b",
+     "title": "Delhi Fin. Corpn. And Anr. vs Rajiv Anand And Ors.",
+     "start": 36146,
+     "end": 37514,
+     "pid": "P26"
+    },
+    {
+     "document_id": "sc-e33527bc07342672",
+     "title": "Manoranjana Sinh @ Gupta vs Central Bureau Of Investigation",
+     "start": 13579,
+     "end": 14983,
+     "pid": "P27"
+    }
+   ]
+  },
+  {
+   "seq": 3,
+   "at": 1798038147.245,
+   "pid": 2077,
+   "type": "enquiry",
+   "round": 1,
+   "gap": "The proposition that a no-dues certificate always ends any further payment claim",
+   "next_query": "effect of no-claim certificate on subsequent payment claims in construction law",
+   "done": false
+  },
+  {
+   "seq": 4,
+   "at": 1798038147.246,
+   "pid": 2077,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "effect of no-claim certificate on subsequent payment claims in construction law",
+    "k": "4",
+    "profile": "metadata",
+    "around": "(300, 600)"
+   },
+   "why": "gap"
+  },
+  {
+   "seq": 5,
+   "at": 1798038147.318,
+   "pid": 2077,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    {
+     "document_id": "sc-efbf193a24e75f12",
+     "title": "R.L. Kalathia & Co vs State Of Gujarat",
+     "start": 4740,
+     "end": 5582,
+     "pid": "P28"
+    },
+    {
+     "document_id": "sc-ab2a746e4d3deaf9",
+     "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+     "start": 30159,
+     "end": 31679,
+     "pid": "P29"
+    },
+    {
+     "document_id": "sc-abaf0e20b5b849c1",
+     "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+     "start": 29656,
+     "end": 31092,
+     "pid": "P30"
+    },
+    {
+     "document_id": "sc-ab2a746e4d3deaf9",
+     "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+     "start": 45831,
+     "end": 46843,
+     "pid": "P31"
+    }
+   ]
+  },
+  {
+   "seq": 6,
+   "at": 1798038169.033,
+   "pid": 2077,
+   "type": "enquiry",
+   "round": 2,
+   "gap": "The proposition that a no-due certificate always ends any further payment claim,",
+   "next_query": "effect of no due certificate on subsequent payment claims",
+   "done": false
+  },
+  {
+   "seq": 7,
+   "at": 1798038169.033,
+   "pid": 2077,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "effect of no due certificate on subsequent payment claims",
+    "k": "4",
+    "profile": "metadata",
+    "around": "(300, 600)"
+   },
+   "why": "gap"
+  },
+  {
+   "seq": 8,
+   "at": 1798038169.122,
+   "pid": 2077,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    {
+     "document_id": "sc-ab2a746e4d3deaf9",
+     "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+     "start": 57330,
+     "end": 58797,
+     "pid": "P32"
+    },
+    {
+     "document_id": "sc-efbf193a24e75f12",
+     "title": "R.L. Kalathia & Co vs State Of Gujarat",
+     "start": 5583,
+     "end": 6566,
+     "pid": "P33"
+    },
+    {
+     "document_id": "sc-d49d61fc4803b680",
+     "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+     "start": 2002,
+     "end": 3272,
+     "pid": "P34"
+    },
+    {
+     "document_id": "sc-7d10951f74793108",
+     "title": "State Of Madhya Pradesh And Anr vs G.S. Dall And Flour Mills",
+     "start": 43945,
+     "end": 45210,
+     "pid": "P35"
+    }
+   ]
+  },
+  {
+   "seq": 9,
+   "at": 1798038203.973,
+   "pid": 2077,
+   "type": "enquiry",
+   "round": 3,
+   "gap": "The proposition that a no-dues certificate always ends any further payment claim",
+   "next_query": "effect of no-due certificate on subsequent payment claims",
+   "done": false
+  },
+  {
+   "seq": 10,
+   "at": 1798038203.973,
+   "pid": 2077,
+   "type": "echoes_removed",
+   "count": 2
+  },
+  {
+   "seq": 11,
+   "at": 1798038232.351,
+   "pid": 2077,
+   "type": "verified",
+   "kept": 3,
+   "dropped": []
+  },
+  {
+   "seq": 12,
+   "at": 1798038234.898,
+   "pid": 2077,
+   "type": "offered_passage",
+   "passage": "P23",
+   "verdict": "unsupported"
+  },
+  {
+   "seq": 13,
+   "at": 1798038234.898,
+   "pid": 2077,
+   "type": "investigation_done",
+   "strategy": "iterative",
+   "stop": "round limit",
+   "findings": 4,
+   "dropped": 0
+  }
+ ]
+}

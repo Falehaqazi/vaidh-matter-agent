@@ -1,0 +1,33 @@
+experiment,task,question,approach,changed,case,trial,model,budget,metric,value,count,total,input_tokens,output_tokens,model_calls,tool_calls,seconds,cost,raw
+date_check_held_out,Task 5,Q10,word check,how a court date is checked,H1,1,gemma4-e2b,,verdict,right date refused,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,question,how a court date is checked,H1,1,gemma4-e2b,,verdict,right date refused,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,word check,how a court date is checked,H2,1,gemma4-e2b,,verdict,right date refused,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,question,how a court date is checked,H2,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,word check,how a court date is checked,H3,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,question,how a court date is checked,H3,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,word check,how a court date is checked,H4,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,question,how a court date is checked,H4,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,word check,how a court date is checked,H5,1,gemma4-e2b,,verdict,right date refused,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,question,how a court date is checked,H5,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,word check,how a court date is checked,H6,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,question,how a court date is checked,H6,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,word check,how a court date is checked,H7,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,question,how a court date is checked,H7,1,gemma4-e2b,,verdict,wrong date accepted,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,word check,how a court date is checked,H8,1,gemma4-e2b,,verdict,right date refused,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,question,how a court date is checked,H8,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,word check,how a court date is checked,H9,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,question,how a court date is checked,H9,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,word check,how a court date is checked,H10,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,question,how a court date is checked,H10,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,word check,how a court date is checked,H11,1,gemma4-e2b,,verdict,right date refused,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,question,how a court date is checked,H11,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,word check,how a court date is checked,H12,1,gemma4-e2b,,verdict,right date refused,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,question,how a court date is checked,H12,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,word check,how a court date is checked,H13,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,question,how a court date is checked,H13,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,word check,how a court date is checked,H14,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,question,how a court date is checked,H14,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,word check,how a court date is checked,H15,1,gemma4-e2b,,verdict,wrong date accepted,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,question,how a court date is checked,H15,1,gemma4-e2b,,verdict,wrong date accepted,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,word check,how a court date is checked,H16,1,gemma4-e2b,,verdict,right date refused,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db
+date_check_held_out,Task 5,Q10,question,how a court date is checked,H16,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_held_out/calls.db

@@ -1,0 +1,22 @@
+experiment,task,question,approach,changed,case,trial,model,budget,metric,value,count,total,input_tokens,output_tokens,model_calls,tool_calls,seconds,cost,raw
+research_v4,Task 3,Q5 Q6,adversarial,research_v4,R01,1,gemma4-e2b,20 model calls,completed,1,,,12768,998,8,12,129.3,none (local model),results/raw/research_v4/R01-adversarial.db
+research_v4,Task 3,Q5 Q6,adversarial,research_v4,R01,1,gemma4-e2b,20 model calls,evidence_found,1.0,6,6,12768,998,8,12,129.3,none (local model),results/raw/research_v4/R01-adversarial.db
+research_v4,Task 3,Q5 Q6,adversarial,research_v4,R01,1,gemma4-e2b,20 model calls,evidence_cited_in_answer,0.333,2,6,12768,998,8,12,129.3,none (local model),results/raw/research_v4/R01-adversarial.db
+research_v4,Task 3,Q5 Q6,adversarial,research_v4,R01,1,gemma4-e2b,20 model calls,issues_with_cited_evidence,0.667,2,3,12768,998,8,12,129.3,none (local model),results/raw/research_v4/R01-adversarial.db
+research_v4,Task 3,Q5 Q6,adversarial,research_v4,R01,1,gemma4-e2b,20 model calls,both_sides_in_answer,1,,,12768,998,8,12,129.3,none (local model),results/raw/research_v4/R01-adversarial.db
+research_v4,Task 3,Q5 Q6,adversarial,research_v4,R01,1,gemma4-e2b,20 model calls,findings_kept_by_check,0.889,8,9,12768,998,8,12,129.3,none (local model),results/raw/research_v4/R01-adversarial.db
+research_v4,Task 3,Q5 Q6,adversarial,research_v4,R01,1,gemma4-e2b,20 model calls,citation_links_followed,1.0,2,2,12768,998,8,12,129.3,none (local model),results/raw/research_v4/R01-adversarial.db
+research_v4,Task 3,Q5 Q6,adversarial,research_v4,R01,1,gemma4-e2b,20 model calls,false_acceptance,0.8,4,5,12768,998,8,12,129.3,none (local model),results/raw/research_v4/R01-adversarial.db
+research_v4,Task 3,Q5 Q6,adversarial,research_v4,R01,1,gemma4-e2b,20 model calls,false_rejection,0.0,0,3,12768,998,8,12,129.3,none (local model),results/raw/research_v4/R01-adversarial.db
+research_v4,Task 3,Q5 Q6,adversarial,research_v4,R01,1,gemma4-e2b,20 model calls,uncertain_verdicts,0,,,12768,998,8,12,129.3,none (local model),results/raw/research_v4/R01-adversarial.db
+research_v4,Task 3,Q5 Q6,adversarial,research_v4,R01,1,gemma4-e2b,20 model calls,latency_seconds,129.3,,,12768,998,8,12,129.3,none (local model),results/raw/research_v4/R01-adversarial.db
+research_v4,Task 3,Q5 Q6,adversarial,research_v4,R02,1,gemma4-e2b,20 model calls,completed,1,,,6538,772,6,18,83.7,none (local model),results/raw/research_v4/R02-adversarial.db
+research_v4,Task 3,Q5 Q6,adversarial,research_v4,R02,1,gemma4-e2b,20 model calls,evidence_found,0.167,1,6,6538,772,6,18,83.7,none (local model),results/raw/research_v4/R02-adversarial.db
+research_v4,Task 3,Q5 Q6,adversarial,research_v4,R02,1,gemma4-e2b,20 model calls,evidence_cited_in_answer,0.0,0,6,6538,772,6,18,83.7,none (local model),results/raw/research_v4/R02-adversarial.db
+research_v4,Task 3,Q5 Q6,adversarial,research_v4,R02,1,gemma4-e2b,20 model calls,issues_with_cited_evidence,0.0,0,3,6538,772,6,18,83.7,none (local model),results/raw/research_v4/R02-adversarial.db
+research_v4,Task 3,Q5 Q6,adversarial,research_v4,R02,1,gemma4-e2b,20 model calls,both_sides_in_answer,1,,,6538,772,6,18,83.7,none (local model),results/raw/research_v4/R02-adversarial.db
+research_v4,Task 3,Q5 Q6,adversarial,research_v4,R02,1,gemma4-e2b,20 model calls,findings_kept_by_check,1.0,8,8,6538,772,6,18,83.7,none (local model),results/raw/research_v4/R02-adversarial.db
+research_v4,Task 3,Q5 Q6,adversarial,research_v4,R02,1,gemma4-e2b,20 model calls,false_acceptance,0.0,0,3,6538,772,6,18,83.7,none (local model),results/raw/research_v4/R02-adversarial.db
+research_v4,Task 3,Q5 Q6,adversarial,research_v4,R02,1,gemma4-e2b,20 model calls,false_rejection,0.6,3,5,6538,772,6,18,83.7,none (local model),results/raw/research_v4/R02-adversarial.db
+research_v4,Task 3,Q5 Q6,adversarial,research_v4,R02,1,gemma4-e2b,20 model calls,uncertain_verdicts,1,,,6538,772,6,18,83.7,none (local model),results/raw/research_v4/R02-adversarial.db
+research_v4,Task 3,Q5 Q6,adversarial,research_v4,R02,1,gemma4-e2b,20 model calls,latency_seconds,83.7,,,6538,772,6,18,83.7,none (local model),results/raw/research_v4/R02-adversarial.db

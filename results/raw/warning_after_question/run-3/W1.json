@@ -1,0 +1,260 @@
+{
+ "outcome": "abstained",
+ "facts": {
+  "hearing": null,
+  "confirmed_hearing": null
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "artifacts": {},
+  "ledger": []
+ },
+ "evidence_ids": [],
+ "rejected_evidence_ids": [],
+ "clarification_questions": [
+  "No confirmed source gives: hearing. Who can confirm it?",
+  "NOT CONFIRMED: 2029-03-10 appears in o1, but the orders say this date was called off or moved. Check the source: \"The matter will not be taken up on 2029-03-10.\""
+ ],
+ "unconfirmed": [
+  {
+   "field": "hearing",
+   "value": "2029-03-10",
+   "source": "o1",
+   "sentence": "The matter will not be taken up on 2029-03-10.",
+   "warning": "NOT CONFIRMED: 2029-03-10 appears in o1, but the orders say this date was called off or moved. Check the source: \"The matter will not be taken up on 2029-03-10.\""
+  }
+ ],
+ "policy_violations": 0,
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1798040800.896,
+   "pid": 2896,
+   "type": "document_added",
+   "id": "o1",
+   "kind": "court_order"
+  },
+  {
+   "seq": 2,
+   "at": 1798040800.898,
+   "pid": 2896,
+   "type": "worker_started",
+   "worker_pid": 2925
+  },
+  {
+   "seq": 3,
+   "at": 1798040801.567,
+   "pid": 2925,
+   "type": "run",
+   "resumed": false,
+   "at_node": [],
+   "notice": ""
+  },
+  {
+   "seq": 4,
+   "at": 1798040801.575,
+   "pid": 2925,
+   "type": "tool_call",
+   "tool": "search_documents",
+   "args": {
+    "query": "What is the date of the next court hearing in our matter?"
+   },
+   "actor": "user"
+  },
+  {
+   "seq": 5,
+   "at": 1798040801.575,
+   "pid": 2925,
+   "type": "tool_result",
+   "tool": "search_documents",
+   "status": "ok",
+   "output": [
+    {
+     "id": "o1",
+     "version": "v1",
+     "kind": "court_order",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "The matter will not be taken up on 2029-03-10."
+    }
+   ]
+  },
+  {
+   "seq": 6,
+   "at": 1798040801.578,
+   "pid": 2925,
+   "type": "tool_call",
+   "tool": "read_memory",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 7,
+   "at": 1798040801.578,
+   "pid": 2925,
+   "type": "tool_result",
+   "tool": "read_memory",
+   "status": "ok",
+   "output": []
+  },
+  {
+   "seq": 8,
+   "at": 1798040801.579,
+   "pid": 2925,
+   "type": "route",
+   "choice": "direct",
+   "documents": 1,
+   "calls_left": 20
+  },
+  {
+   "seq": 9,
+   "at": 1798040801.582,
+   "pid": 2925,
+   "type": "task_started",
+   "task": "answer",
+   "title": "What is the date of the next court hearing in our matter?",
+   "needs": []
+  },
+  {
+   "seq": 10,
+   "at": 1798040815.699,
+   "pid": 2925,
+   "type": "task_done",
+   "task": "answer",
+   "title": "What is the date of the next court hearing in our matter?",
+   "result": {
+    "asked": [
+     "hearing"
+    ],
+    "facts": [
+     {
+      "field": "hearing",
+      "value": "2029-03-10",
+      "evidence": [
+       "o1"
+      ]
+     }
+    ],
+    "rejected": []
+   }
+  },
+  {
+   "seq": 11,
+   "at": 1798040829.056,
+   "pid": 2925,
+   "type": "date_question",
+   "field": "hearing",
+   "value": "2029-03-10",
+   "what_happens": "The matter will not be taken up on 2029-03-10.",
+   "status": "called_off"
+  },
+  {
+   "seq": 12,
+   "at": 1798040829.057,
+   "pid": 2925,
+   "type": "check",
+   "field": "hearing",
+   "value": "2029-03-10",
+   "evidence": [
+    "o1"
+   ],
+   "problem": "the orders say this date was called off or moved"
+  },
+  {
+   "seq": 13,
+   "at": 1798040829.057,
+   "pid": 2925,
+   "type": "repair",
+   "problems": [
+    [
+     "answer",
+     "hearing=2029-03-10: the orders say this date was called off or moved"
+    ]
+   ]
+  },
+  {
+   "seq": 14,
+   "at": 1798040829.059,
+   "pid": 2925,
+   "type": "task_started",
+   "task": "answer",
+   "title": "What is the date of the next court hearing in our matter?",
+   "needs": []
+  },
+  {
+   "seq": 15,
+   "at": 1798040844.968,
+   "pid": 2925,
+   "type": "task_done",
+   "task": "answer",
+   "title": "What is the date of the next court hearing in our matter?",
+   "result": {
+    "asked": [
+     "hearing"
+    ],
+    "facts": [
+     {
+      "field": "hearing",
+      "value": "2029-03-10",
+      "evidence": [
+       "o1"
+      ]
+     }
+    ],
+    "rejected": []
+   }
+  },
+  {
+   "seq": 16,
+   "at": 1798040844.971,
+   "pid": 2925,
+   "type": "check",
+   "field": "hearing",
+   "value": "2029-03-10",
+   "evidence": [
+    "o1"
+   ],
+   "problem": "the orders say this date was called off or moved"
+  },
+  {
+   "seq": 17,
+   "at": 1798040844.974,
+   "pid": 2925,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 18,
+   "at": 1798040844.976,
+   "pid": 2925,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "ok",
+   "output": {
+    "task": [],
+    "calendar": [],
+    "outbox": [],
+    "approval": [],
+    "receipts": []
+   }
+  }
+ ],
+ "restarts": 0,
+ "error": null,
+ "usage": {
+  "model_calls": 3,
+  "input_tokens": 981,
+  "output_tokens": 141,
+  "model_seconds": 43.37,
+  "tool_calls": 3,
+  "model": "gemma4-e2b",
+  "elapsed_seconds": 44.34,
+  "cost": null,
+  "cost_note": "local model, no API spend; see model_seconds for compute"
+ }
+}

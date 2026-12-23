@@ -2,7 +2,7 @@
 
 One application that helps a legal team read a client matter, research supplied court judgments, propose next steps and carry out only what a lawyer has approved. It was built for the VAIDH Agentic AI Developer Assignment.
 
-The main idea: **the model reads and writes text, and ordinary code decides everything that must not go wrong.** Access, which source is current, whether an approval still applies and whether a write already happened are all checked in Python against a database. The model is small (2B class, no GPU), so I assumed it would make mistakes and built around that.
+The main idea: **the model reads and writes text, and ordinary code decides everything that must not go wrong.** Access, which source is current, whether an approval still applies and whether a write already happened are all checked in Python against a database. One check needs meaning and not only rules: whether a court date still stands. There the model gets a single narrow question and the code acts on the answer. The model is small (2B class, no GPU), so I assumed it would make mistakes and built around that.
 
 ## Run it
 
@@ -92,7 +92,7 @@ The other files: `store.py` (database), `policy.py` (trust rules), `tools.py` (t
 ### Design decisions, and why
 
 1. **Trust rules are code.** `policy.py` never mentions the model. Permission needs organisation, matter and visibility to match. A client email cannot replace a court notice, however new it is. An approval covers one exact payload and one exact source version.
-2. **Every value is checked against its source.** The value must appear in the cited text, and the sentence holding it must be about the right subject. I first asked the model to cross-check itself. It contradicted its own answers, so I replaced that with code.
+2. **Every value is checked against its source.** The value must appear in the cited text, and the sentence holding it must be about the right subject. I first asked the model to cross-check itself. It contradicted its own answers, so I replaced that with code. Court dates later got one narrow question to the model as well, because words alone cannot tell a cancelled hearing from a listed one (see "Fixing the weak spots"). Each side's account is copied from its own paper, never rewritten.
 3. **Ids are restricted by the output schema.** The model can only cite documents and passages it was shown. It cannot invent a source.
 4. **Look before writing.** After a timeout or a crash, the agent first reads the write ledger. It writes again only if the action is not there.
 5. **Restarts are real.** The supervisor kills the worker with SIGKILL, so no clean-up code runs. The next process has only the database.
@@ -204,6 +204,8 @@ My first version of this test was worthless. Recall never matched the lesson to 
 
 ### Task 3: investigation
 
+These are the first results. The research was changed later, see "Fixing the weak spots".
+
 Two research questions, scored against the supplied reference evidence after each run had finished.
 
 | | Single pass | Iterative | Adversarial |
@@ -290,7 +292,7 @@ The check does not make the model right. In D2 it only turned a wrong date into 
 - The gap in the check is still real. Given the cancelled date directly, the check accepts it. Here the model never offered it one, so on this point the system depends on the model.
 - **A harder follow-up was handled too.** The date was put in one order and the cancellation in a second one, which never says that it replaces the first. The prediction, again committed first, was a wrong date in one of three cases. All 18 runs were right, with and without the check (`meaning_followup`). So these ten cases did not find a cancelled date that fools the model. The next test did.
 - On the first seven cases the check did only harm: it refused one correct date, because "taken up" is not among its words for a hearing. The three cases above, where it stopped wrong values, are the reason it stays on. A refused date sends a person to look at the order, and a wrong one can mean a missed hearing.
-- "Taken up" was not added to the word list. That would fix this sentence and not the next one. A better check would ask the model a second, narrow question about whether the date still stands. That has not been built or tested.
+- "Taken up" was not added to the word list. That would fix this sentence and not the next one. A better check would ask the model a second, narrow question about whether the date still stands. That was built later, see "Fixing the weak spots".
 
 **Refused dates are now shown with a warning.** "Taken up on 2 April" was a correct date that the reader never saw. A refused date now appears next to the answer, marked NOT CONFIRMED, together with the sentence it came from. It never enters the facts. This is in the output of `agent.py`, the agent for single cases. The client matter workspace works differently and does not have it. Ten cases, three runs each, predictions committed first (`warning`):
 
@@ -300,7 +302,7 @@ The check does not make the model right. In D2 it only turned a wrong date into 
 - Two dates that should have been shown were not. After the first refusal the model gave a different answer, and only the last refusal is shown.
 - In D2 it showed a wrong filing deadline from an email, nine days after the real one. After that, only dates from formal sources such as court orders are shown. In the rerun of four cases (`warning_postfix`) the email date stayed hidden and the other results did not change.
 
-What remains: a cancelled date in a sentence with the word "hearing" still passes the check if the model ever offers it.
+What remained at this point: a cancelled date in a sentence with the word "hearing" still passed the check if the model ever offered it. The next section deals with that.
 
 Two more things were switched off in the R01 and R02 research. Following citations found the linked authorities, but the count of reference passages stayed at 3 of 6 without it. With the `metadata` profile in place of `plain`, R01 dropped from 3 of 6 to 2 of 6.
 
@@ -313,6 +315,71 @@ Two more things were switched off in the R01 and R02 research. Following citatio
 | Seconds | 169 | 77 | 60 |
 
 These runs came after the X4 fix. With 3 calls allowed the agent skips the planner and does just as well on these short cases, in under half the time. With 1 call it cannot recover when a document changes.
+
+## Fixing the weak spots
+
+The results above showed four weaknesses. Each fix goes for the cause, and the earlier results stay where they are. The old tables were made with the older code.
+
+### 1. Court dates: a question instead of a word list
+
+The old check looked for words such as "hearing" near the date. It accepted "the hearing on 10 March is cancelled" and refused "the matter shall be taken up on 2 April".
+
+Now the code still checks that the date is written in a current court source. Then the model gets one question, with all current orders in view: what happens on this date, and does it stand, was it called off, or is it something else? If the date is refused, the same question goes to the other dates in the orders. One is used only if it is the only one that stands.
+
+I wrote 32 short orders, 16 to write the question with and 16 to test it on. The question was committed before the second set was run, once (`cases/date_sentences.json`).
+
+| | Word check | Question |
+| --- | --- | --- |
+| 16 development sentences | 8 right, 5 wrong dates accepted | 16 right |
+| **16 unseen sentences** | 8 right, 1 wrong date accepted | **13 right, 2 wrong dates accepted** |
+
+- **It is better, and not safe on its own.** On the unseen set it accepted two dates that should be refused: a hearing recalled by a later order that did not name the date, and a filing date that had already been missed. The word check accepted only one of them, mainly because it refuses almost everything it does not recognise.
+- I did not change the question after seeing these results. That would have turned the test into practice material.
+- In the full agent, three runs each: all ten refused-date cases, 30 runs on the final code (`warning_after_question`). Every run gave the right date, or gave none when the orders give none. The two real dates that the word check used to refuse ("will be taken up on") were accepted in all 6 runs. In 5 runs a called-off date was shown with its warning, and each warning was correct. These cases were written before the fix, and I had seen the agent fail on them, so they show that the fault is gone and not how it does on new wording.
+- The deadline in D2, which failed in every earlier version, is now found. D2 is a development case. On three new cases, with predictions committed first, the agent was right in 8 of 9 runs (`warning_other_date`). In the ninth it gave no answer, because the question got the same sentence wrong that it got right in the other two runs.
+- The price is about one more model call per date: 34 calls for the lab's 12 cases, against 24 before. All 12 still pass (`results/raw/final_check/after_fixes.json`).
+
+### 2. The brief: quote each side, do not restate it
+
+The model once wrote that the claimant "demands" the certificate that had been demanded *from* them. It restated the accounts twice, once for the comparison and once for the brief, and lost the direction on the way.
+
+Now the model only picks which paragraphs matter. The program copies them word for word, with their numbers, and the brief is sent as it is instead of being written a third time. If the model picks nothing from one side, that side's whole paper is quoted. What is disputed is written as a question. The accounts are longer to read and cannot be reversed.
+
+The program also writes the "what changed" part, by comparing the versions. In the replay it gives the paragraph that moved the payment from 28 to 30 March, before and after.
+
+I replayed the whole client matter on the final code (`story_fixed`). All 16 events finished, with one reminder saved, for the correct date and time. Reading the replies still turned up two mistakes. One finding in the second brief came out garbled: it says a receipt is no bar to arbitration "even if its validity is challenged", where the judgment means *when* it is challenged. The final summary still lists an old question about whether the hearing is on the 18th, although the court notice had settled it.
+
+### 3. Research: read more, and keep what was read
+
+The agent already found the right judgments. It then read about 500 characters at a time and stopped a sentence or two before the passage that mattered. Three faults, found one after the other:
+
+- **Too little was read.** Each search now brings three passages with the sentences around them. On 60 other judgments, none of them in the reference evidence, this hits 300 of 560 key sentences, against 204 before (`reading`). It reads more than twice as much text to do that. Reading the sentences around a hit was no better than reading more hits.
+- **Similar searches kept returning the same passages.** A passage already read no longer uses up a place, and one of the searches now uses the legal terms a court would use.
+- **Good findings were thrown away.** A filter kept the last three points for each side, which dropped everything from the leading case. Points are now taken from each judgment in turn.
+
+The same two questions, adversarial strategy, three runs of the old version (`research_before_1` to `_3`) and three of the new one (`research_repeats_1` to `_3`):
+
+| | Before | Now |
+| --- | --- | --- |
+| R01: reference passages found, of 6 | 3, 3, 3 | **6, 4, 6** |
+| R02: reference passages found, of 6 | 0, 0, 0 | **4, 4, 1** |
+| R01: reference passages used in the answer, of 6 | 1, 3, 1 | 3, 2, 2 |
+| R02: reference passages used in the answer, of 6 | 0, 0, 0 | 1, 1, 0 |
+| True claims wrongly rejected, both questions | 15 of 24 | **7 of 24** |
+| False claims wrongly accepted, both questions | **5 of 24** | 11 of 24 |
+| Input tokens, R01 and R02 | about 3,800 and 2,500 | about 12,300 and 7,200 |
+
+- **It finds much more and uses only part of it.** The model still picks which passages matter, and it often picks others.
+- **The checker got worse at saying no.** With more text in front of it, it accepts more false claims about R01. This is the price of the change, and a lawyer has to check each finding against its passage.
+- **One run is not enough.** The same search scored 4 and 3 in one run, then 6 and 1 in the next (`research_v3`, `research_v4`). That is why both versions were run three times. The single-run results in Task 3 above should be read with that in mind.
+- **The conclusion is no longer free text.** While testing I read the answers as well as the scores. One conclusion on R02 said that a settlement made in financial difficulty is not voluntary, which is close to the rule the judgments reject. The model now picks one of four fixed answers, and the program lists the checked findings under it with their case names. In all six runs it picked "depends on the facts", which fits the reference findings.
+- Not blind: I found these faults by looking at R01 and R02. Only the test on 60 other judgments is independent.
+
+### 4. What could not be fixed here
+
+- The lab's query encoder (bge-m3) is still missing. Hugging Face is blocked on my machine, and the copies I found elsewhere were uploaded by unknown people, so I did not use them.
+- The model is small. It still misreads some legal points, and the check on its findings uses the same model.
+
 
 ## Two questions I looked at more closely
 
@@ -370,19 +437,21 @@ Model use in the saved runs, all on the same 4 CPU cores. Nothing was paid for.
 | Story replays | 199 | 108,731 | 19,483 | 62 |
 | Comparisons for Tasks 1 to 4 | 301 | 200,060 | 28,101 | 76 |
 | Task 5: prompts (final cases), evaluators, ablation, budget | 315 | 117,608 | 22,309 | 61 |
+| Weak spots: before and after | 487 | 446,389 | 46,848 | 174 |
 | Prompt tuning (development) | 71 | 23,380 | 7,313 | 19 |
 | Reruns after a fix (development) | 116 | 95,428 | 7,478 | 25 |
-| **Total** | **1430** | **869,317** | **102,102** | **295** |
+| **Total** | **1917** | **1,315,706** | **148,950** | **469** |
 
 The prompt optimiser is counted under development, not under the runs it was meant to improve. Runs that I threw away while writing the code, before results were kept, are not in this table, so the true development cost is higher.
 
 ## Limitations
 
-- **Legal reasoning is weak.** The best strategy found half the reference passages on R01 and almost none on R02. A lawyer has to check everything.
-- **Written summaries can twist a fact.** In the final replay the brief says the claimant "demands a no-dues certificate". The petition says the certificate was demanded *from* the claimant. The code checks dates, amounts and sources, not who did what to whom. A person has to read the brief against the file.
-- **The value check matches words.** It looks for expected words near a value ("hearing", "file"). A document that uses other words will be refused, as X4 and the "taken up" case showed. It also accepts a cancelled date, and only the model's reading stops that. The model can miss a "not", as the "will not be taken up" case showed. It is tuned to English text of this kind.
+- **Legal reasoning is weak.** Even after the fixes, the answers use only up to 3 of 6 reference passages on R01 and up to 1 of 6 on R02, and the check on the findings lets false claims through. A lawyer has to check everything.
+- **Written summaries can still be wrong.** Both sides' accounts are now quoted, so they cannot be reversed. The findings under each authority, the open questions and the next steps are still written by the model. In the last replay one finding was garbled and one settled question was still listed as open. A person has to read them against the file.
+- **The date question can be wrong.** It accepted 2 of 8 dates that it should have refused on unseen sentences. An approval by a lawyer is still needed before anything is saved.
+- **Other value checks match words.** Notice periods are still checked by looking for expected words near the number. A document that uses other words will be refused. It is tuned to English text of this kind.
 - **No real query encoder.** The saved bge-m3 vectors need the bge-m3 model to encode a new query, and I could not download it. I search with BM25 first and then use the vectors of the best hits. `VAIDH_BGE_M3=1` switches the real encoder on, but **that path has never been run**.
-- **Small samples.** Most cells are one run. C10 and C12 were repeated three times and the crash runs five.
+- **Small samples.** Most cells are one run. C10 and C12, the refused dates and the final research comparison were repeated three times, and the crash runs five. Research results move a lot between runs.
 - **Not perfectly repeatable.** Temperature 0 and a fixed seed do not give identical replies every time on this server. The same request (adaptive, one tool down) took 3 calls in one experiment and 2 in another.
 - **My own labels.** I wrote the answer keys for Tasks 1, 2 and 4, the planted faults and the audit rules, and corrected two keys or scorers after seeing results. Both corrections are described above.
 - **Not blind.** I read the expected results and the reference evidence while building. The running agent never opens them; only the scoring code does.

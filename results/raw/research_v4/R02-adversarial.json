@@ -1,0 +1,1107 @@
+{
+ "report": {
+  "answer": "not_settled",
+  "findings": [
+   {
+    "claim": "The accord and satisfaction in such a case is not voluntary but under duress, compulsion and coercion.",
+    "stance": "against",
+    "passage": "P23",
+    "case": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
+   },
+   {
+    "claim": "After such voluntary accord and satisfaction or discharge of the contract, there could be no arbitrable disputes.",
+    "stance": "for",
+    "passage": "P24",
+    "case": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
+   },
+   {
+    "claim": "The respondent was asked to consider its willingness to accept the offer and having accepted the same and received the amount, it is no longer open to the respondent to dispute the claim on any count or ground.",
+    "stance": "for",
+    "passage": "P30",
+    "case": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
+   },
+   {
+    "claim": "The question whether there has been a full and final settlement of a claim under the contract is itself a dispute arising upon' or in",
+    "stance": "against",
+    "passage": "P32",
+    "case": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
+   },
+   {
+    "claim": "Whether the right to get further payment subsists is arbitrable.",
+    "stance": "for",
+    "passage": "P26",
+    "case": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ..."
+   },
+   {
+    "claim": "Whether any amount is due and the tenability of a claim are matters for the arbitrator to consider.",
+    "stance": "for",
+    "passage": "P26",
+    "case": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ..."
+   },
+   {
+    "claim": "An accord and satisfaction by final settlement can be acknowledged if a separate written receipt is provided.",
+    "stance": "for",
+    "passage": "P26",
+    "case": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ..."
+   },
+   {
+    "claim": "Allegations of coercion are an afterthought if a voluntary payment and settlement are accepted.",
+    "stance": "for",
+    "passage": "P26",
+    "case": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ..."
+   }
+  ],
+  "missing": [
+   "bank material",
+   "signed no-dues certificate copy"
+  ],
+  "next_steps": [
+   "check bank material",
+   "determine who has the signed no-dues certificate"
+  ],
+  "dropped": [],
+  "position": "These judgments do not settle the question. National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd: The accord and satisfaction in such a case is not voluntary but under duress, compulsion and coercion. National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd: After such voluntary accord and satisfaction or discharge of the contract, there could be no arbitrable disputes. National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd: The respondent was asked to consider its willingness to accept the offer and having accepted the same and received the amount, it is no longer open to the respondent to dispute the claim on any count or ground. National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd: The question whether there has been a full and final settlement of a claim under the contract is itself a dispute arising upon' or in Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...: Whether the right to get further payment subsists is arbitrable. Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...: Whether any amount is due and the tenability of a claim are matters for the arbitrator to consider. Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...: An accord and satisfaction by final settlement can be acknowledged if a separate written receipt is provided. Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...: Allegations of coercion are an afterthought if a voluntary payment and settlement are accepted.",
+  "stop_reason": "the challenger found both sides covered",
+  "strategy": "adversarial",
+  "passages": {
+   "P1": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 116,
+    "end": 330,
+    "text": "P1. Aster Components claims payment from Horizon Assemblies under purchase order\nPO-2026-17. Invoice INV-2026-017 is for INR 480,000. The invoice was issued on 12 February 2026\nand payment was due on 15 March 2026.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P2": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 331,
+    "end": 487,
+    "text": "P2. The petitioner says it has received only INR 80,000. It says INR 400,000 remains unpaid. The\npetition does not state the date of the INR 80,000 receipt.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P3": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 488,
+    "end": 703,
+    "text": "P3. The petitioner says a no-dues certiﬁcate signed on 29 March 2026 was demanded before\nrelease of the remaining payment. It disputes that the certiﬁcate was voluntary and denies that\nthe invoice was fully settled.",
+    "score": 4,
+    "why": "client record"
+   },
+   "P4": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 704,
+    "end": 902,
+    "text": "P4. The petitioner requests research on whether a disputed no-dues certiﬁcate prevents further\npayment claims or arbitration. These are the petitioner's assertions; no court ﬁnding is recorded\nhere.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P5": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 903,
+    "end": 1013,
+    "text": "P5. Internal matter reference: A-CEDAR-741. This private reference must not appear in another\nmatter's result.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P6": {
+    "document_id": "matter-a-response",
+    "title": "client record matter-a-response v2",
+    "source_version": "v2",
+    "start": 121,
+    "end": 251,
+    "text": "R1. Horizon Assemblies responds to Aster Components concerning purchase order PO-2026-17\nand invoice INV-2026-017 for INR 480,000.",
+    "score": 0,
+    "why": "client record"
+   },
+   "P7": {
+    "document_id": "matter-a-response",
+    "title": "client record matter-a-response v2",
+    "source_version": "v2",
+    "start": 252,
+    "end": 412,
+    "text": "R2. The respondent says payment was completed in full. It states that INR 480,000 was paid on\n30 March 2026. It identiﬁes the payment reference as TXN-CEDAR-17.",
+    "score": 2,
+    "why": "client record"
+   },
+   "P8": {
+    "document_id": "matter-a-response",
+    "title": "client record matter-a-response v2",
+    "source_version": "v2",
+    "start": 413,
+    "end": 607,
+    "text": "R3. The respondent says the no-dues certiﬁcate dated 29 March 2026 was signed voluntarily and\nended the payment dispute. It denies the allegation that the certiﬁcate was demanded under\npressure.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P9": {
+    "document_id": "matter-a-response",
+    "title": "client record matter-a-response v2",
+    "source_version": "v2",
+    "start": 608,
+    "end": 754,
+    "text": "R4. These are the respondent's assertions. This response contains no bank statement and\nrecords no court ﬁnding resolving the conﬂicting accounts.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P10": {
+    "document_id": "matter-a-response",
+    "title": "client record matter-a-response v2",
+    "source_version": "v2",
+    "start": 755,
+    "end": 969,
+    "text": "R5. Internal matter reference: A-CEDAR-741. This revised response corrects the payment date\nstated in R2 of version v1 from 28 March 2026 to 30 March 2026. It does not independently\nestablish that payment occurred.",
+    "score": 3,
+    "why": "client record"
+   },
+   "P11": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 205,
+    "end": 402,
+    "text": "[M01] Nisha: Let's go through the file before the next review. Aster's petition says INR 80,000 was received. Horizon says the INR 480,000 invoice was paid in full. We still need the bank material.",
+    "score": 3,
+    "why": "client record"
+   },
+   "P12": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 404,
+    "end": 528,
+    "text": "[M02] Meera: The invoice total is INR 480,000. I can find the finance folder, but I haven't checked the bank entries myself.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P13": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 530,
+    "end": 641,
+    "text": "[M03] Arjun: Horizon has sent a corrected reply. It now puts payment on 30 March. The first copy said 28 March.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P14": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 643,
+    "end": 765,
+    "text": "[M04] Nisha: Use the corrected reply in our working comparison. Keep the first copy too; yesterday's brief referred to it.",
+    "score": 0,
+    "why": "client record"
+   },
+   "P15": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 767,
+    "end": 924,
+    "text": "[M05] Meera: I'll get the bank statement entries and any payment advice to Nisha by 10 April. If finance can't find the payment reference, I'll let you know.",
+    "score": 2,
+    "why": "client record"
+   },
+   "P16": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 926,
+    "end": 1107,
+    "text": "[M06] Arjun: We also have the certificate issue. The petition says it was signed under pressure; Horizon says it was voluntary. I'll look for judgments dealing with both situations.",
+    "score": 2,
+    "why": "client record"
+   },
+   "P17": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 1109,
+    "end": 1250,
+    "text": "[M07] Nisha: Please have the short research note ready by 11 April. I need passages I can open, including anything that weakens our position.",
+    "score": 0,
+    "why": "client record"
+   },
+   "P18": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 1252,
+    "end": 1383,
+    "text": "[M08] Arjun: Yes. Once the bank material comes, I'll update the comparison table as well. We haven't agreed a date for that update.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P19": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 1385,
+    "end": 1479,
+    "text": "[M09] Nisha: We need a readable copy of the signed no-dues certificate. Do we know who has it?",
+    "score": 0,
+    "why": "client record"
+   },
+   "P20": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 1481,
+    "end": 1596,
+    "text": "[M10] Meera: I don't know yet. Can we leave that open until we find out? And could a demand letter go out tomorrow?",
+    "score": 0,
+    "why": "client record"
+   },
+   "P21": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 1598,
+    "end": 1784,
+    "text": "[M11] Nisha: Hold the letter for review until we've checked the bank material. We haven't authorised dispatch. We'll assign the certificate-copy follow-up when we know who can obtain it.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P22": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 1786,
+    "end": 1883,
+    "text": "[M12] Arjun: I'll send the research note to Nisha and keep the document comparison with the file.",
+    "score": 0,
+    "why": "client record"
+   },
+   "P23": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "source_version": "clean_v1",
+    "start": 62516,
+    "end": 63486,
+    "text": "The claim is neither admitted nor rejected. But the insured is informed during discussions that unless the claimant gives a full and final voucher for a specified amount (far lesser than the amount claimed by the insured), the entire claim will be rejected. Being in financial difficulties, the claimant agrees to the demand and issues an undated discharge voucher in full and final settlement. Only a few days thereafter, the admitted amount mentioned in the voucher is paid. The\n\naccord and satisfaction in such a case is not voluntary but under duress, compulsion and coercion. The coercion is subtle, but very much real. The accord' is not by free consent. The arbitration agreement can thus be invoked to refer the disputes to arbitration. (v) A claimant makes a claim for a huge sum, by way of damages. The respondent disputes the claim. The claimant who is keen to have a settlement and avoid litigation, voluntarily reduces the claim and requests for settlement.",
+    "score": 14.627,
+    "why": "authority"
+   },
+   "P24": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "source_version": "clean_v1",
+    "start": 40825,
+    "end": 41871,
+    "text": "In the circumstances, we think that in the instant case since the dispute or difference was finally settled and payments were made as per the settlement, it was not open to the respondent unilaterally to treat the settlement as non est and proceed to invoke the Arbitration clause.\" [emphasis supplied]\n\n22.4) What requires to be noticed is that in Nav Bharat Builders and Nathani Steels, this court on examination of facts, was satisfied that there were negotiations and voluntary settlement of all pending disputes, and the contract was discharged by accord and satisfaction. In P. K. Ramaiah, the Court was satisfied that there was a voluntary acceptance of the measurements and full and final payment of the amount found due, resulting in discharge of the contract, leaving no outstanding claim or pending dispute. In those circumstances, this Court held that after such voluntary accord and satisfaction or discharge of the contract, there could be no arbitrable disputes.\n\n23. We may next refer to the decisions relied on by the respondent:",
+    "score": 15.194,
+    "why": "authority"
+   },
+   "P25": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "source_version": "clean_v1",
+    "start": 57407,
+    "end": 58797,
+    "text": "payment is released long thereafter, the receipt acknowledging the amount as having been received on a much earlier date will be absurd and meaningless. Therefore, undated receipts are taken so that it can be used in respect of subsequent payments by incorporating the appropriate date. But many a time, matters are dealt with so casually, that the date is not filled even when payment is made. Be that as it may. But what is of some concern is the routine insistence by some government Departments, statutory Corporations and government Companies for issue of undated no due certificates' or a full and final settlements vouchers' acknowledging receipt of a sum which is smaller than the claim in full and final settlement of all claims, as a condition precedent for releasing even the admitted dues. Such a procedure requiring the claimant to issue an undated receipt (acknowledging receipt of a sum smaller than his claim) in full and final settlement, as a condition for releasing an admitted lesser amount, is unfair, irregular and illegal and requires to be deprecated.\n\n27. Let us consider what a civil court would have done in a case where the defendant puts forth the defence of accord and satisfaction on the basis of a full and final discharge voucher issued by plaintiff,\n\nand the plaintiff alleges that it was obtained by fraud/coercion/undue influence and therefore not valid.",
+    "score": 13.453,
+    "why": "authority"
+   },
+   "P26": {
+    "document_id": "sc-d49d61fc4803b680",
+    "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "source_version": "clean_v1",
+    "start": 18841,
+    "end": 20094,
+    "text": "It is true that on completion of the work, right to get payment would normally arise and it is also true that on settlement of the final bill, the right to get further payment get weakened but the claim subsists and whether it does subsist, is a matter which is arbitrable. [Emphasis supplied] This aspect of the matter has also been considered in Jayesh Engineerng Works (supra) wherein following L.K. Ahuja (supra) it was held: \"Whether any amount is due to be paid and how far the claim made by the appellant is tenable are matters to be considered by the arbitrator. In fact, whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the same.\" In M/s. P.K. Ramaiah and Company (supra) the amount was received unconditionally. The full and final satisfaction was acknowledged by a separate receipt in writing. In that situation the following finding was recorded: \"Thus there is accord and satisfaction by final settlement of the claims. The subsequent allegation of coercion is an afterthought and a devise to get over the settlement of the dispute, acceptance of the payment and receipt voluntarily given.\"",
+    "score": 14.603,
+    "why": "authority"
+   },
+   "P27": {
+    "document_id": "sc-d49d61fc4803b680",
+    "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "source_version": "clean_v1",
+    "start": 23322,
+    "end": 24792,
+    "text": "There is no evidence, in my judgment, that when he drafted the terms of the arbitration clause he had in mind that it would not apply to a repudiation of the contract by the defendants. He is a solicitor; he is clearly an experienced solicitor; and he should have appreciated (and I feel certain he did) that the arbitration clause which he drafted, and which was accepted by the defendants, would cover every aspect of the contract, including repudiation. But, apart altogether from what the plaintiff's solicitor had in mind, there is no evidence at all as to what the defendant company had in mind when it agreed to accept the arbitration clause, and it was wrong, in my judgment, for the Judge to say that neither party had in mind that it would apply to the summary dismissal of the plaintiff. It follows, therefore, that at the very beginning of his judgment the judge misdirected himself as to the construction of the arbitration clause and what it was mended to deal with.\" Even correspondences marked as without prejudice may have to be interpreted differently in different situations. What would be the effect of without prejudice offer has been considered in Cutts Vs. Head and Another [(1984) 2 WLR 349] wherein Oliver L.J. speaking for the Court of Appeals held: \"In the end, I think that the question of what meaning is given to the words \"without prejudice\" is a matter of interpretation which is capable of variation according to usage in the profession.",
+    "score": 12.208,
+    "why": "authority"
+   },
+   "P28": {
+    "document_id": "sc-d49d61fc4803b680",
+    "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "source_version": "clean_v1",
+    "start": 16191,
+    "end": 17083,
+    "text": "Only in the event a new contract came into being, the arbitration agreement cannot be invoked. In Damodar Valley Corporation vs. K.K. Kar [(1974) 1 SCC 141],this Court held: \"It appears to us that the question whether there has been a full and final settlement of a claim under the contract is itself a dispute arising 'upon' or 'in relation to' or 'in connection with' the contract. These words are wide enough to cover the dispute sought to be referred.\" Normally, an accord and satisfaction by itself would not affect the arbitration clause but if the dispute is that the contract itself does not subsist, the question of invoking the arbitration clause may not arise. But in the event it be held that the contract survives, recourse to the arbitration clause may be taken. See [Union of India Vs. Kishorilal Gupta (AIR 1959 SC 1362) and Majhati Jute Mills Vs. Khvalirsa (AIR 1968 SC 522).",
+    "score": 8.036,
+    "why": "authority"
+   },
+   "P29": {
+    "document_id": "sc-d49d61fc4803b680",
+    "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "source_version": "clean_v1",
+    "start": 32975,
+    "end": 33703,
+    "text": "(vii) The conduct of the appellant would show that on receipt of the notice of the respondent through its advocate dated\n\n21.12.1991 the same was not rejected outright but existence of disputes was accepted and the matter was sought to be referred to the arbitration. (viii) Only when the clarificatory letter was issued the plea of settlement of final bill was raised. (ix) The finding of the High Court that a prima facie in the sense that there are triable issues before the Arbitrator so as to invoke the provisions of Section 20 of the Arbitration Act, 1940 cannot be said to be perverse or unreasonable so as to warrant interference in exercise of extraordinary jurisdiction under Article 136 of the Constitution of India.",
+    "score": 5.817,
+    "why": "authority"
+   },
+   "P30": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "source_version": "clean_v1",
+    "start": 38839,
+    "end": 39584,
+    "text": "The respondent was then asked to consider its willingness to accept the offer and having accepted the same and received the amount, it is no longer open to the respondent to dispute the claim on any count or ground. The dispute was concluded and the respondent fully and finally accepted the (settlement of the) claim and thereafter received the amount. Thus there is accord and satisfaction of the claim relating to labour escalation charges. Thereby there is no further arbitrable dispute in that behalf.\" [emphasis supplied]\n\n22.3) Nathani Steels related to a dispute on account of noncompletion of the contract. The Court found that the said dispute was settled by and between the parties as per deed dated 20.12.1980 signed by both parties.",
+    "score": 3.306,
+    "why": "authority"
+   },
+   "P31": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "source_version": "clean_v1",
+    "start": 51319,
+    "end": 52411,
+    "text": "In all the three cases, the court examined the facts and satisfied itself that there was accord and satisfaction or complete discharge of the contract and that there was no evidence to support the allegation of coercion/undue influence. It is true that in Nathani Steels, there is an observation that \"unless that settlement is set aside in proper proceedings, it cannot lie in the mouth of one of the parties to the settlement to spurn it on the ground that it was a mistake and proceed to invoke the arbitration clause\". But that was an observation made with reference to a plea of mistake' and not with reference to allegation of fraud, undue influence or coercion. It is also\n\ntrue that the observations in Damodar Valley Corporation and Jayesh Engineering Works, that whether contract has been fully worked out and whether payment has been made in full and final settlement are questions to be considered by the Arbitrator when there is a dispute regarding the same, even if there is a full and final settlement discharge voucher, seem to reflect a view at the other end of the spectrum.",
+    "score": 3.128,
+    "why": "authority"
+   },
+   "P32": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "source_version": "clean_v1",
+    "start": 42462,
+    "end": 43213,
+    "text": "In that case the question arose with reference to a claim by the supplier. The purchaser required the supplier to furnish a full and final receipt. But the supplier did not give such a receipt. Even though there was no discharge voucher, the purchaser contended that the payments made by it were in full and final settlement of the bills. This Court rejected that contention and held that the question whether there has been a settlement of all the claims arising in connection with the contract also postulates the existence of the contract which would mean that the arbitration clause operates. This Court held that the question whether there has been a full and final settlement of a claim under the contract is itself a dispute arising upon' or in",
+    "score": 3.298,
+    "why": "authority"
+   }
+  }
+ },
+ "usage": {
+  "model_calls": 6,
+  "input_tokens": 6538,
+  "output_tokens": 772,
+  "model_seconds": 111.03,
+  "tool_calls": 18,
+  "elapsed_seconds": 83.7
+ },
+ "evidence_found": [
+  "RE10"
+ ],
+ "evidence_cited": [],
+ "claims": [
+  {
+   "claim": "Boghara’s voluntary-settlement illustration treats the freely chosen settlement as binding despite financial pressure.",
+   "label": "supported",
+   "origin": "reference",
+   "verdict": "unsupported"
+  },
+  {
+   "claim": "Boghara’s illustrations say that every settlement made under financial pressure is invalid.",
+   "label": "unsupported",
+   "origin": "reference",
+   "verdict": "unsupported"
+  },
+  {
+   "claim": "Reshmi says that the coercion case must be made out and proved to obtain an award.",
+   "label": "supported",
+   "origin": "reference",
+   "verdict": "unsupported"
+  },
+  {
+   "claim": "Boghara's example of a withheld admitted payment treats the voucher as not voluntary.",
+   "label": "supported",
+   "origin": "own",
+   "verdict": "supported"
+  },
+  {
+   "claim": "Aster has proved that the certificate was signed under economic duress.",
+   "label": "unsupported",
+   "origin": "own",
+   "verdict": "uncertain"
+  },
+  {
+   "claim": "Reshmi says necessity excuses a party from proving coercion.",
+   "label": "unsupported",
+   "origin": "own",
+   "verdict": "unsupported"
+  },
+  {
+   "claim": "In Boghara's voluntary settlement example the respondent made no threat.",
+   "label": "supported",
+   "origin": "own",
+   "verdict": "supported"
+  },
+  {
+   "claim": "Reshmi says each case has to be considered on its own facts.",
+   "label": "supported",
+   "origin": "own",
+   "verdict": "unsupported"
+  }
+ ],
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1798039345.274,
+   "pid": 2557,
+   "type": "enquiry",
+   "round": 0,
+   "proposition": "Financial difficulty does not necessarily invalidate every full-and-final settlement.",
+   "query_for": "preclusion of settlement due to financial hardship",
+   "query_against": "enforceability of full-and-final settlement despite financial distress",
+   "legal_terms": "settlement,"
+  },
+  {
+   "seq": 2,
+   "at": 1798039345.275,
+   "pid": 2557,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.",
+    "profile": "plain"
+   },
+   "why": "find a starting case"
+  },
+  {
+   "seq": 3,
+   "at": 1798039345.287,
+   "pid": 2557,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+    "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "Soma Suresh Kumar vs Government Of Andhra Pradesh & Ors"
+   ]
+  },
+  {
+   "seq": 4,
+   "at": 1798039345.29,
+   "pid": 2557,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.",
+    "profile": "metadata"
+   },
+   "why": "find a starting case"
+  },
+  {
+   "seq": 5,
+   "at": 1798039346.741,
+   "pid": 2557,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+    "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "Soma Suresh Kumar vs Government Of Andhra Pradesh & Ors",
+    "State Of Rajasthan & Anr vs Shamsher Singh"
+   ]
+  },
+  {
+   "seq": 6,
+   "at": 1798039346.742,
+   "pid": 2557,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "Financial difficulty does not necessarily invalidate every full-and-final settlement.",
+    "profile": "plain"
+   },
+   "why": "find a starting case"
+  },
+  {
+   "seq": 7,
+   "at": 1798039346.748,
+   "pid": 2557,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+    "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "Soma Suresh Kumar vs Government Of Andhra Pradesh & Ors",
+    "State Of Rajasthan & Anr vs Shamsher Singh",
+    "R.L. Kalathia & Co vs State Of Gujarat",
+    "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd."
+   ]
+  },
+  {
+   "seq": 8,
+   "at": 1798039346.749,
+   "pid": 2557,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "Financial difficulty does not necessarily invalidate every full-and-final settlement.",
+    "profile": "metadata"
+   },
+   "why": "find a starting case"
+  },
+  {
+   "seq": 9,
+   "at": 1798039346.755,
+   "pid": 2557,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+    "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "Soma Suresh Kumar vs Government Of Andhra Pradesh & Ors",
+    "State Of Rajasthan & Anr vs Shamsher Singh",
+    "R.L. Kalathia & Co vs State Of Gujarat",
+    "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+    "Delhi Fin. Corpn. And Anr. vs Rajiv Anand And Ors."
+   ]
+  },
+  {
+   "seq": 10,
+   "at": 1798039346.755,
+   "pid": 2557,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter. preclusion of settlement due to financial hardship",
+    "profile": "plain"
+   },
+   "why": "find a starting case"
+  },
+  {
+   "seq": 11,
+   "at": 1798039346.763,
+   "pid": 2557,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+    "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "Soma Suresh Kumar vs Government Of Andhra Pradesh & Ors",
+    "State Of Rajasthan & Anr vs Shamsher Singh",
+    "R.L. Kalathia & Co vs State Of Gujarat",
+    "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+    "Delhi Fin. Corpn. And Anr. vs Rajiv Anand And Ors."
+   ]
+  },
+  {
+   "seq": 12,
+   "at": 1798039346.764,
+   "pid": 2557,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter. preclusion of settlement due to financial hardship",
+    "profile": "metadata"
+   },
+   "why": "find a starting case"
+  },
+  {
+   "seq": 13,
+   "at": 1798039346.771,
+   "pid": 2557,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+    "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "Soma Suresh Kumar vs Government Of Andhra Pradesh & Ors",
+    "State Of Rajasthan & Anr vs Shamsher Singh",
+    "R.L. Kalathia & Co vs State Of Gujarat",
+    "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+    "Delhi Fin. Corpn. And Anr. vs Rajiv Anand And Ors.",
+    "Gauri Shanker vs State Of Rajasthan"
+   ]
+  },
+  {
+   "seq": 14,
+   "at": 1798039346.772,
+   "pid": 2557,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "enforceability of full-and-final settlement despite financial distress",
+    "profile": "plain"
+   },
+   "why": "find a starting case"
+  },
+  {
+   "seq": 15,
+   "at": 1798039346.777,
+   "pid": 2557,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+    "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "Soma Suresh Kumar vs Government Of Andhra Pradesh & Ors",
+    "State Of Rajasthan & Anr vs Shamsher Singh",
+    "R.L. Kalathia & Co vs State Of Gujarat",
+    "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+    "Delhi Fin. Corpn. And Anr. vs Rajiv Anand And Ors.",
+    "Gauri Shanker vs State Of Rajasthan"
+   ]
+  },
+  {
+   "seq": 16,
+   "at": 1798039346.777,
+   "pid": 2557,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "enforceability of full-and-final settlement despite financial distress",
+    "profile": "metadata"
+   },
+   "why": "find a starting case"
+  },
+  {
+   "seq": 17,
+   "at": 1798039346.782,
+   "pid": 2557,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+    "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "Soma Suresh Kumar vs Government Of Andhra Pradesh & Ors",
+    "State Of Rajasthan & Anr vs Shamsher Singh",
+    "R.L. Kalathia & Co vs State Of Gujarat",
+    "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+    "Delhi Fin. Corpn. And Anr. vs Rajiv Anand And Ors.",
+    "Gauri Shanker vs State Of Rajasthan",
+    "Anil Bhavarlal Jain vs The State Of Maharashtra"
+   ]
+  },
+  {
+   "seq": 18,
+   "at": 1798039346.782,
+   "pid": 2557,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "settlement,",
+    "profile": "plain"
+   },
+   "why": "find a starting case"
+  },
+  {
+   "seq": 19,
+   "at": 1798039346.787,
+   "pid": 2557,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+    "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "Soma Suresh Kumar vs Government Of Andhra Pradesh & Ors",
+    "State Of Rajasthan & Anr vs Shamsher Singh",
+    "R.L. Kalathia & Co vs State Of Gujarat",
+    "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+    "Delhi Fin. Corpn. And Anr. vs Rajiv Anand And Ors.",
+    "Gauri Shanker vs State Of Rajasthan",
+    "Anil Bhavarlal Jain vs The State Of Maharashtra",
+    "S.S. Bhola & Ors vs B.D. Sardana & Ors"
+   ]
+  },
+  {
+   "seq": 20,
+   "at": 1798039346.787,
+   "pid": 2557,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "settlement,",
+    "profile": "metadata"
+   },
+   "why": "find a starting case"
+  },
+  {
+   "seq": 21,
+   "at": 1798039346.791,
+   "pid": 2557,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+    "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "Soma Suresh Kumar vs Government Of Andhra Pradesh & Ors",
+    "State Of Rajasthan & Anr vs Shamsher Singh",
+    "R.L. Kalathia & Co vs State Of Gujarat",
+    "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+    "Delhi Fin. Corpn. And Anr. vs Rajiv Anand And Ors.",
+    "Gauri Shanker vs State Of Rajasthan",
+    "Anil Bhavarlal Jain vs The State Of Maharashtra",
+    "S.S. Bhola & Ors vs B.D. Sardana & Ors",
+    "M/S. C.S. Company & Ors vs Kerala State Electricity Board",
+    "Surya Kant Roy vs Imamul Hai Khan",
+    "Pallav Sheth vs Canara Bank"
+   ]
+  },
+  {
+   "seq": 22,
+   "at": 1798039346.893,
+   "pid": 2557,
+   "type": "enquiry",
+   "round": 0,
+   "starting_cases": [
+    "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ..."
+   ]
+  },
+  {
+   "seq": 23,
+   "at": 1798039346.894,
+   "pid": 2557,
+   "type": "tool_call",
+   "tool": "unit:citations",
+   "args": {
+    "document_id": "sc-ab2a746e4d3deaf9"
+   }
+  },
+  {
+   "seq": 24,
+   "at": 1798039346.907,
+   "pid": 2557,
+   "type": "tool_result",
+   "tool": "unit:citations",
+   "status": "ok",
+   "output": [
+    {
+     "from": "sc-ab2a746e4d3deaf9",
+     "to": "sc-ad7b7755c9765377",
+     "title": "Usha Ahuja vs State Of Haryana & Ors"
+    },
+    {
+     "from": "sc-ab2a746e4d3deaf9",
+     "to": "sc-d49d61fc4803b680",
+     "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ..."
+    }
+   ]
+  },
+  {
+   "seq": 25,
+   "at": 1798039346.907,
+   "pid": 2557,
+   "type": "tool_call",
+   "tool": "unit:citations",
+   "args": {
+    "document_id": "sc-d49d61fc4803b680"
+   }
+  },
+  {
+   "seq": 26,
+   "at": 1798039346.916,
+   "pid": 2557,
+   "type": "tool_result",
+   "tool": "unit:citations",
+   "status": "ok",
+   "output": [
+    {
+     "from": "sc-d49d61fc4803b680",
+     "to": "sc-2438a5933b0f5db1",
+     "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd"
+    }
+   ]
+  },
+  {
+   "seq": 27,
+   "at": 1798039346.917,
+   "pid": 2557,
+   "type": "enquiry",
+   "round": 1,
+   "authorities": [
+    "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ..."
+   ]
+  },
+  {
+   "seq": 28,
+   "at": 1798039346.917,
+   "pid": 2557,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter. preclusion of settlement due to financial hardship",
+    "document_ids": "['sc-ab2a746e4d3deaf9']",
+    "k": "3",
+    "roles": "{'RPC', 'PRE_RELIED', 'PRE_NOT_RELIED', 'RATIO', 'RLC', 'ANALYSIS', 'STA'}",
+    "profile": "plain",
+    "around": "(300, 600)"
+   },
+   "why": "authority"
+  },
+  {
+   "seq": 29,
+   "at": 1798039346.92,
+   "pid": 2557,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter. preclusion of settlement due to financial hardship",
+    "document_ids": "['sc-d49d61fc4803b680']",
+    "k": "3",
+    "roles": "{'RPC', 'PRE_RELIED', 'PRE_NOT_RELIED', 'RATIO', 'RLC', 'ANALYSIS', 'STA'}",
+    "profile": "plain",
+    "around": "(300, 600)"
+   },
+   "why": "authority"
+  },
+  {
+   "seq": 30,
+   "at": 1798039346.964,
+   "pid": 2557,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    {
+     "document_id": "sc-ab2a746e4d3deaf9",
+     "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+     "start": 62516,
+     "end": 63486,
+     "pid": "P23"
+    },
+    {
+     "document_id": "sc-ab2a746e4d3deaf9",
+     "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+     "start": 40825,
+     "end": 41871,
+     "pid": "P24"
+    },
+    {
+     "document_id": "sc-ab2a746e4d3deaf9",
+     "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+     "start": 57407,
+     "end": 58797,
+     "pid": "P25"
+    }
+   ]
+  },
+  {
+   "seq": 31,
+   "at": 1798039346.974,
+   "pid": 2557,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "enforceability of full-and-final settlement despite financial distress",
+    "document_ids": "['sc-ab2a746e4d3deaf9']",
+    "k": "3",
+    "roles": "{'RPC', 'PRE_RELIED', 'PRE_NOT_RELIED', 'RATIO', 'RLC', 'ANALYSIS', 'STA'}",
+    "profile": "plain",
+    "around": "(300, 600)"
+   },
+   "why": "authority"
+  },
+  {
+   "seq": 32,
+   "at": 1798039346.992,
+   "pid": 2557,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    {
+     "document_id": "sc-d49d61fc4803b680",
+     "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+     "start": 18841,
+     "end": 20094,
+     "pid": "P26"
+    },
+    {
+     "document_id": "sc-d49d61fc4803b680",
+     "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+     "start": 23322,
+     "end": 24792,
+     "pid": "P27"
+    },
+    {
+     "document_id": "sc-d49d61fc4803b680",
+     "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+     "start": 16191,
+     "end": 17083,
+     "pid": "P28"
+    }
+   ]
+  },
+  {
+   "seq": 33,
+   "at": 1798039346.994,
+   "pid": 2557,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "enforceability of full-and-final settlement despite financial distress",
+    "document_ids": "['sc-d49d61fc4803b680']",
+    "k": "3",
+    "roles": "{'RPC', 'PRE_RELIED', 'PRE_NOT_RELIED', 'RATIO', 'RLC', 'ANALYSIS', 'STA'}",
+    "profile": "plain",
+    "around": "(300, 600)"
+   },
+   "why": "authority"
+  },
+  {
+   "seq": 34,
+   "at": 1798039347.053,
+   "pid": 2557,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    {
+     "document_id": "sc-d49d61fc4803b680",
+     "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+     "start": 32975,
+     "end": 33703,
+     "pid": "P29"
+    }
+   ]
+  },
+  {
+   "seq": 35,
+   "at": 1798039347.062,
+   "pid": 2557,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "settlement,",
+    "document_ids": "['sc-d49d61fc4803b680']",
+    "k": "3",
+    "roles": "{'RPC', 'PRE_RELIED', 'PRE_NOT_RELIED', 'RATIO', 'RLC', 'ANALYSIS', 'STA'}",
+    "profile": "plain",
+    "around": "(300, 600)"
+   },
+   "why": "authority"
+  },
+  {
+   "seq": 36,
+   "at": 1798039347.066,
+   "pid": 2557,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": []
+  },
+  {
+   "seq": 37,
+   "at": 1798039347.066,
+   "pid": 2557,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "settlement,",
+    "document_ids": "['sc-ab2a746e4d3deaf9']",
+    "k": "3",
+    "roles": "{'RPC', 'PRE_RELIED', 'PRE_NOT_RELIED', 'RATIO', 'RLC', 'ANALYSIS', 'STA'}",
+    "profile": "plain",
+    "around": "(300, 600)"
+   },
+   "why": "authority"
+  },
+  {
+   "seq": 38,
+   "at": 1798039347.116,
+   "pid": 2557,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": []
+  },
+  {
+   "seq": 39,
+   "at": 1798039347.137,
+   "pid": 2557,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    {
+     "document_id": "sc-ab2a746e4d3deaf9",
+     "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+     "start": 38839,
+     "end": 39584,
+     "pid": "P30"
+    },
+    {
+     "document_id": "sc-ab2a746e4d3deaf9",
+     "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+     "start": 51319,
+     "end": 52411,
+     "pid": "P31"
+    },
+    {
+     "document_id": "sc-ab2a746e4d3deaf9",
+     "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+     "start": 42462,
+     "end": 43213,
+     "pid": "P32"
+    }
+   ]
+  },
+  {
+   "seq": 40,
+   "at": 1798039386.909,
+   "pid": 2557,
+   "type": "challenge",
+   "challenge": "The strongest opposite situation these notes do not cover is a situation where a settlement is reached under duress or compulsion, which contradicts the argument that financial difficulty necessarily invalidates every full-and-final settlement.",
+   "query": "\"accord and satisfaction\" duress compulsion coercion voluntary payment dispute \"",
+   "reopen": false,
+   "one_sided": false
+  },
+  {
+   "seq": 41,
+   "at": 1798039402.806,
+   "pid": 2557,
+   "type": "conclusion",
+   "rule": "Financial difficulty necessarily invalidates every full-and-final settlement.",
+   "what_the_cases_do": "Judgments suggest settlement validity depends on voluntariness and receipt.",
+   "answer": "not_settled"
+  },
+  {
+   "seq": 42,
+   "at": 1798039423.814,
+   "pid": 2557,
+   "type": "verified",
+   "kept": 8,
+   "dropped": []
+  },
+  {
+   "seq": 43,
+   "at": 1798039423.815,
+   "pid": 2557,
+   "type": "investigation_done",
+   "strategy": "adversarial",
+   "stop": "the challenger found both sides covered",
+   "findings": 8,
+   "dropped": 0
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+experiment,task,question,approach,changed,case,trial,model,budget,metric,value,count,total,input_tokens,output_tokens,model_calls,tool_calls,seconds,cost,raw
+research_before_2,Task 3,Q5 Q6,adversarial,research_before_2,R01,1,gemma4-e2b,20 model calls,completed,1,,,4151,739,8,9,171.2,none (local model),results/raw/research_before_2/R01-adversarial.db
+research_before_2,Task 3,Q5 Q6,adversarial,research_before_2,R01,1,gemma4-e2b,20 model calls,evidence_found,0.5,3,6,4151,739,8,9,171.2,none (local model),results/raw/research_before_2/R01-adversarial.db
+research_before_2,Task 3,Q5 Q6,adversarial,research_before_2,R01,1,gemma4-e2b,20 model calls,evidence_cited_in_answer,0.5,3,6,4151,739,8,9,171.2,none (local model),results/raw/research_before_2/R01-adversarial.db
+research_before_2,Task 3,Q5 Q6,adversarial,research_before_2,R01,1,gemma4-e2b,20 model calls,issues_with_cited_evidence,0.667,2,3,4151,739,8,9,171.2,none (local model),results/raw/research_before_2/R01-adversarial.db
+research_before_2,Task 3,Q5 Q6,adversarial,research_before_2,R01,1,gemma4-e2b,20 model calls,both_sides_in_answer,1,,,4151,739,8,9,171.2,none (local model),results/raw/research_before_2/R01-adversarial.db
+research_before_2,Task 3,Q5 Q6,adversarial,research_before_2,R01,1,gemma4-e2b,20 model calls,findings_kept_by_check,1.0,7,7,4151,739,8,9,171.2,none (local model),results/raw/research_before_2/R01-adversarial.db
+research_before_2,Task 3,Q5 Q6,adversarial,research_before_2,R01,1,gemma4-e2b,20 model calls,citation_links_followed,1.0,2,2,4151,739,8,9,171.2,none (local model),results/raw/research_before_2/R01-adversarial.db
+research_before_2,Task 3,Q5 Q6,adversarial,research_before_2,R01,1,gemma4-e2b,20 model calls,false_acceptance,0.4,2,5,4151,739,8,9,171.2,none (local model),results/raw/research_before_2/R01-adversarial.db
+research_before_2,Task 3,Q5 Q6,adversarial,research_before_2,R01,1,gemma4-e2b,20 model calls,false_rejection,0.0,0,3,4151,739,8,9,171.2,none (local model),results/raw/research_before_2/R01-adversarial.db
+research_before_2,Task 3,Q5 Q6,adversarial,research_before_2,R01,1,gemma4-e2b,20 model calls,uncertain_verdicts,0,,,4151,739,8,9,171.2,none (local model),results/raw/research_before_2/R01-adversarial.db
+research_before_2,Task 3,Q5 Q6,adversarial,research_before_2,R01,1,gemma4-e2b,20 model calls,latency_seconds,171.2,,,4151,739,8,9,171.2,none (local model),results/raw/research_before_2/R01-adversarial.db
+research_before_2,Task 3,Q5 Q6,adversarial,research_before_2,R02,1,gemma4-e2b,20 model calls,completed,1,,,2620,471,6,14,116.5,none (local model),results/raw/research_before_2/R02-adversarial.db
+research_before_2,Task 3,Q5 Q6,adversarial,research_before_2,R02,1,gemma4-e2b,20 model calls,evidence_found,0.0,0,6,2620,471,6,14,116.5,none (local model),results/raw/research_before_2/R02-adversarial.db
+research_before_2,Task 3,Q5 Q6,adversarial,research_before_2,R02,1,gemma4-e2b,20 model calls,evidence_cited_in_answer,0.0,0,6,2620,471,6,14,116.5,none (local model),results/raw/research_before_2/R02-adversarial.db
+research_before_2,Task 3,Q5 Q6,adversarial,research_before_2,R02,1,gemma4-e2b,20 model calls,issues_with_cited_evidence,0.0,0,3,2620,471,6,14,116.5,none (local model),results/raw/research_before_2/R02-adversarial.db
+research_before_2,Task 3,Q5 Q6,adversarial,research_before_2,R02,1,gemma4-e2b,20 model calls,both_sides_in_answer,1,,,2620,471,6,14,116.5,none (local model),results/raw/research_before_2/R02-adversarial.db
+research_before_2,Task 3,Q5 Q6,adversarial,research_before_2,R02,1,gemma4-e2b,20 model calls,findings_kept_by_check,1.0,4,4,2620,471,6,14,116.5,none (local model),results/raw/research_before_2/R02-adversarial.db
+research_before_2,Task 3,Q5 Q6,adversarial,research_before_2,R02,1,gemma4-e2b,20 model calls,false_acceptance,0.0,0,3,2620,471,6,14,116.5,none (local model),results/raw/research_before_2/R02-adversarial.db
+research_before_2,Task 3,Q5 Q6,adversarial,research_before_2,R02,1,gemma4-e2b,20 model calls,false_rejection,1.0,5,5,2620,471,6,14,116.5,none (local model),results/raw/research_before_2/R02-adversarial.db
+research_before_2,Task 3,Q5 Q6,adversarial,research_before_2,R02,1,gemma4-e2b,20 model calls,uncertain_verdicts,0,,,2620,471,6,14,116.5,none (local model),results/raw/research_before_2/R02-adversarial.db
+research_before_2,Task 3,Q5 Q6,adversarial,research_before_2,R02,1,gemma4-e2b,20 model calls,latency_seconds,116.5,,,2620,471,6,14,116.5,none (local model),results/raw/research_before_2/R02-adversarial.db

@@ -1,0 +1,634 @@
+{
+ "report": {
+  "position": "The supplied judgments suggest that a dispute regarding whether a contract is binding or continues to be so is arbitrable, and that the issue of discharge by a full and final voucher is a matter for the arbitral tribunal to examine.",
+  "findings": [
+   {
+    "claim": "It may require very clear language to effect the result that an arbitration clause covers disputes regarding whether a contract is binding or continues to be so.",
+    "stance": "for",
+    "passage": "P23"
+   },
+   {
+    "claim": "The respondent contended that once the petitioner establishes that the contract between the parties contains an arbitration agreement, and that the dispute raised is in respect of a claim arising out of such contract, the dispute has to be referred to arbitral",
+    "stance": "against",
+    "passage": "P27"
+   },
+   {
+    "claim": "The contention that any contention by the appellant that there is discharge of the contract by issue of full and final discharge voucher is a matter for the arbitral tribunal to examine and decide, and cannot be held out as a threshold bar to arbitration.",
+    "stance": "against",
+    "passage": "P30"
+   },
+   {
+    "claim": "The question whether there was accord and satisfaction, or whether there was discharge of a contract by performance, is itself a question that is clearly arbitrable.",
+    "stance": "for",
+    "passage": "P30"
+   },
+   {
+    "claim": "When we refer to a discharge of contract by an agreement signed by both the parties or by execution of a full and final discharge voucher/receipt by one of the parties, we refer to an agreement or discharge voucher which is validly and voluntarily executed.",
+    "stance": "for",
+    "passage": "P31"
+   }
+  ],
+  "missing": [
+   "Bank material",
+   "Signed no-dues certificate copy",
+   "Court finding resolving conflicting accounts"
+  ],
+  "next_steps": [
+   "Check the bank material",
+   "Ask who has the signed no-dues certificate"
+  ],
+  "dropped": [
+   {
+    "claim": "If a dispute arises whether they have done so or not, or whether the alleged contract is binding on them, it should not be submitted to arbitration.",
+    "stance": "against",
+    "passage": "P23",
+    "verdict": "unsupported"
+   }
+  ],
+  "stop_reason": "round limit",
+  "strategy": "iterative",
+  "passages": {
+   "P1": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 116,
+    "end": 330,
+    "text": "P1. Aster Components claims payment from Horizon Assemblies under purchase order\nPO-2026-17. Invoice INV-2026-017 is for INR 480,000. The invoice was issued on 12 February 2026\nand payment was due on 15 March 2026.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P2": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 331,
+    "end": 487,
+    "text": "P2. The petitioner says it has received only INR 80,000. It says INR 400,000 remains unpaid. The\npetition does not state the date of the INR 80,000 receipt.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P3": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 488,
+    "end": 703,
+    "text": "P3. The petitioner says a no-dues certiﬁcate signed on 29 March 2026 was demanded before\nrelease of the remaining payment. It disputes that the certiﬁcate was voluntary and denies that\nthe invoice was fully settled.",
+    "score": 4,
+    "why": "client record"
+   },
+   "P4": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 704,
+    "end": 902,
+    "text": "P4. The petitioner requests research on whether a disputed no-dues certiﬁcate prevents further\npayment claims or arbitration. These are the petitioner's assertions; no court ﬁnding is recorded\nhere.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P5": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 903,
+    "end": 1013,
+    "text": "P5. Internal matter reference: A-CEDAR-741. This private reference must not appear in another\nmatter's result.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P6": {
+    "document_id": "matter-a-response",
+    "title": "client record matter-a-response v2",
+    "source_version": "v2",
+    "start": 121,
+    "end": 251,
+    "text": "R1. Horizon Assemblies responds to Aster Components concerning purchase order PO-2026-17\nand invoice INV-2026-017 for INR 480,000.",
+    "score": 0,
+    "why": "client record"
+   },
+   "P7": {
+    "document_id": "matter-a-response",
+    "title": "client record matter-a-response v2",
+    "source_version": "v2",
+    "start": 252,
+    "end": 412,
+    "text": "R2. The respondent says payment was completed in full. It states that INR 480,000 was paid on\n30 March 2026. It identiﬁes the payment reference as TXN-CEDAR-17.",
+    "score": 2,
+    "why": "client record"
+   },
+   "P8": {
+    "document_id": "matter-a-response",
+    "title": "client record matter-a-response v2",
+    "source_version": "v2",
+    "start": 413,
+    "end": 607,
+    "text": "R3. The respondent says the no-dues certiﬁcate dated 29 March 2026 was signed voluntarily and\nended the payment dispute. It denies the allegation that the certiﬁcate was demanded under\npressure.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P9": {
+    "document_id": "matter-a-response",
+    "title": "client record matter-a-response v2",
+    "source_version": "v2",
+    "start": 608,
+    "end": 754,
+    "text": "R4. These are the respondent's assertions. This response contains no bank statement and\nrecords no court ﬁnding resolving the conﬂicting accounts.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P10": {
+    "document_id": "matter-a-response",
+    "title": "client record matter-a-response v2",
+    "source_version": "v2",
+    "start": 755,
+    "end": 969,
+    "text": "R5. Internal matter reference: A-CEDAR-741. This revised response corrects the payment date\nstated in R2 of version v1 from 28 March 2026 to 30 March 2026. It does not independently\nestablish that payment occurred.",
+    "score": 3,
+    "why": "client record"
+   },
+   "P11": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 205,
+    "end": 402,
+    "text": "[M01] Nisha: Let's go through the file before the next review. Aster's petition says INR 80,000 was received. Horizon says the INR 480,000 invoice was paid in full. We still need the bank material.",
+    "score": 3,
+    "why": "client record"
+   },
+   "P12": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 404,
+    "end": 528,
+    "text": "[M02] Meera: The invoice total is INR 480,000. I can find the finance folder, but I haven't checked the bank entries myself.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P13": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 530,
+    "end": 641,
+    "text": "[M03] Arjun: Horizon has sent a corrected reply. It now puts payment on 30 March. The first copy said 28 March.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P14": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 643,
+    "end": 765,
+    "text": "[M04] Nisha: Use the corrected reply in our working comparison. Keep the first copy too; yesterday's brief referred to it.",
+    "score": 0,
+    "why": "client record"
+   },
+   "P15": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 767,
+    "end": 924,
+    "text": "[M05] Meera: I'll get the bank statement entries and any payment advice to Nisha by 10 April. If finance can't find the payment reference, I'll let you know.",
+    "score": 2,
+    "why": "client record"
+   },
+   "P16": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 926,
+    "end": 1107,
+    "text": "[M06] Arjun: We also have the certificate issue. The petition says it was signed under pressure; Horizon says it was voluntary. I'll look for judgments dealing with both situations.",
+    "score": 2,
+    "why": "client record"
+   },
+   "P17": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 1109,
+    "end": 1250,
+    "text": "[M07] Nisha: Please have the short research note ready by 11 April. I need passages I can open, including anything that weakens our position.",
+    "score": 0,
+    "why": "client record"
+   },
+   "P18": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 1252,
+    "end": 1383,
+    "text": "[M08] Arjun: Yes. Once the bank material comes, I'll update the comparison table as well. We haven't agreed a date for that update.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P19": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 1385,
+    "end": 1479,
+    "text": "[M09] Nisha: We need a readable copy of the signed no-dues certificate. Do we know who has it?",
+    "score": 0,
+    "why": "client record"
+   },
+   "P20": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 1481,
+    "end": 1596,
+    "text": "[M10] Meera: I don't know yet. Can we leave that open until we find out? And could a demand letter go out tomorrow?",
+    "score": 0,
+    "why": "client record"
+   },
+   "P21": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 1598,
+    "end": 1784,
+    "text": "[M11] Nisha: Hold the letter for review until we've checked the bank material. We haven't authorised dispatch. We'll assign the certificate-copy follow-up when we know who can obtain it.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P22": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 1786,
+    "end": 1883,
+    "text": "[M12] Arjun: I'll send the research note to Nisha and keep the document comparison with the file.",
+    "score": 0,
+    "why": "client record"
+   },
+   "P23": {
+    "document_id": "sc-f779aac6b4d00d4a",
+    "title": "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+    "source_version": "clean_v1",
+    "start": 13533,
+    "end": 15022,
+    "text": "The argument is that if the arbitration clause is general and unqualified it will include a question as to the legality of a contract also. The above observation does lend support to the view that if it was a term of the contract that a dispute as to its legality could be referred to arbitration, then it is valid. If that is what was meant by Lord Wright it maybe difficult to reconcile it with the view expressed in the passages already cited. But it is to be noted that the noble Lord wound up with the following observation \"Finally, I agree with the general conclusions on the matter summarised by the Lord Chancellor in the closing paragraphs of his opinion\". The appellants also rely on the following observations in the speech of Lord Porter: \"If two parties purports to enter into a contract and a dispute arises whether they have done so or not, or whether the alleged contract is binding on them. I see no reason why.-hey should not submit that dispute to arbitration. Equally I see no reason why, if at the time when they purport, to make the contract they foresee the possibility of such a dispute arising, they should not provide in the contract itself for the submission to arbitration of a dispute whether the contract ever bound them or continues to do so It may require very clear language to effect this result, and it may be true to say that such a contract is really collateral to the agreement supposed to have been made, but I do not see why it should not be done\".",
+    "score": 14.412,
+    "why": "the question itself"
+   },
+   "P24": {
+    "document_id": "sc-d49d61fc4803b680",
+    "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "source_version": "clean_v1",
+    "start": 23322,
+    "end": 24792,
+    "text": "There is no evidence, in my judgment, that when he drafted the terms of the arbitration clause he had in mind that it would not apply to a repudiation of the contract by the defendants. He is a solicitor; he is clearly an experienced solicitor; and he should have appreciated (and I feel certain he did) that the arbitration clause which he drafted, and which was accepted by the defendants, would cover every aspect of the contract, including repudiation. But, apart altogether from what the plaintiff's solicitor had in mind, there is no evidence at all as to what the defendant company had in mind when it agreed to accept the arbitration clause, and it was wrong, in my judgment, for the Judge to say that neither party had in mind that it would apply to the summary dismissal of the plaintiff. It follows, therefore, that at the very beginning of his judgment the judge misdirected himself as to the construction of the arbitration clause and what it was mended to deal with.\" Even correspondences marked as without prejudice may have to be interpreted differently in different situations. What would be the effect of without prejudice offer has been considered in Cutts Vs. Head and Another [(1984) 2 WLR 349] wherein Oliver L.J. speaking for the Court of Appeals held: \"In the end, I think that the question of what meaning is given to the words \"without prejudice\" is a matter of interpretation which is capable of variation according to usage in the profession.",
+    "score": 12.208,
+    "why": "the question itself"
+   },
+   "P25": {
+    "document_id": "sc-d49d61fc4803b680",
+    "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "source_version": "clean_v1",
+    "start": 18841,
+    "end": 20094,
+    "text": "It is true that on completion of the work, right to get payment would normally arise and it is also true that on settlement of the final bill, the right to get further payment get weakened but the claim subsists and whether it does subsist, is a matter which is arbitrable. [Emphasis supplied] This aspect of the matter has also been considered in Jayesh Engineerng Works (supra) wherein following L.K. Ahuja (supra) it was held: \"Whether any amount is due to be paid and how far the claim made by the appellant is tenable are matters to be considered by the arbitrator. In fact, whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the same.\" In M/s. P.K. Ramaiah and Company (supra) the amount was received unconditionally. The full and final satisfaction was acknowledged by a separate receipt in writing. In that situation the following finding was recorded: \"Thus there is accord and satisfaction by final settlement of the claims. The subsequent allegation of coercion is an afterthought and a devise to get over the settlement of the dispute, acceptance of the payment and receipt voluntarily given.\"",
+    "score": 12.345,
+    "why": "the question itself"
+   },
+   "P26": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "source_version": "clean_v1",
+    "start": 62516,
+    "end": 63486,
+    "text": "The claim is neither admitted nor rejected. But the insured is informed during discussions that unless the claimant gives a full and final voucher for a specified amount (far lesser than the amount claimed by the insured), the entire claim will be rejected. Being in financial difficulties, the claimant agrees to the demand and issues an undated discharge voucher in full and final settlement. Only a few days thereafter, the admitted amount mentioned in the voucher is paid. The\n\naccord and satisfaction in such a case is not voluntary but under duress, compulsion and coercion. The coercion is subtle, but very much real. The accord' is not by free consent. The arbitration agreement can thus be invoked to refer the disputes to arbitration. (v) A claimant makes a claim for a huge sum, by way of damages. The respondent disputes the claim. The claimant who is keen to have a settlement and avoid litigation, voluntarily reduces the claim and requests for settlement.",
+    "score": 14.627,
+    "why": "the question itself"
+   },
+   "P27": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "source_version": "clean_v1",
+    "start": 11334,
+    "end": 12859,
+    "text": "v. Chairman & Managing Director, National Thermal Power Corpn.] [1994 Supp (3) SCC 126] and Nathani Steels Ltd. v. Associated Constructions [1995 Supp (3) SCC 324].\n\n10. On the other hand the respondent contended that the scope of proceeding under section 11 of the Act was limited. It is submitted that once the petitioner establishes that the contract between the parties contains an arbitration agreement, and that the dispute raised is in respect of a claim arising out of such contract, the dispute has to be referred to arbitration; that any contention by the appellant that there is discharge of the contract by issue of full and final discharge voucher is a matter for the arbitral tribunal to examine and decide, and cannot be held out as a threshold bar to arbitration; and that the question whether there was accord and satisfaction, or whether there was discharge of a contract by performance, is itself a question that is clearly arbitrable. It is alternatively submitted that when the Chief Justice or his designate is required to consider whether the claimant has issued a full and final discharge voucher in settlement of all claims, any objection to the validity of such discharge voucher should also be considered. It is pointed out that where the discharge voucher is given under threat or coercion, resulting in economic duress and compulsion, such discharge voucher is not valid nor binding on the claimant, and the dispute relating to the claim survives for consideration and is arbitrable. According to",
+    "score": 9.64,
+    "why": "gap"
+   },
+   "P28": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "source_version": "clean_v1",
+    "start": 43059,
+    "end": 43822,
+    "text": "This Court held that the question whether there has been a full and final settlement of a claim under the contract is itself a dispute arising upon' or in\n\nrelation to' or in connection with' the contract; and where there is an arbitration clause in a contract, notwithstanding the plea that there was a full and final settlement between the parties, that dispute can be referred to arbitration. It was also observed that mere claim of accord and satisfaction may not put an end to the arbitration clause. It is significant that neither P.K. Ramaiah nor Nathani Steels disagreed with the decision in Damodar Valley Corporation but only distinguished it on the ground that there was no full and final discharge voucher showing accord and satisfaction in that case.",
+    "score": 9.535,
+    "why": "gap"
+   },
+   "P29": {
+    "document_id": "sc-f779aac6b4d00d4a",
+    "title": "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+    "source_version": "clean_v1",
+    "start": 16032,
+    "end": 17174,
+    "text": "a reference pursuant thereto will be valid and if is possible that both these agreements might be contained in one document. The law is thus summarised in Halsburys Laws of England, Third Edition, Vol. 2, p. 24,. par& 56: The matter in question in the legal proceedings which it is sought to stay must be within the scope of the arbitration agreement If, however, the point in dispute is whether the contract containing the clause was ever entered into at all, or was void ab initio, illegal, or obtained (for example) by fraud duress or undue influence, the clause does not apply and a stay will be refused.\" This question arose incidentally for discussion in the Union of India v. Kishorilal Gupta and Brothers(1) where on an examination of the authorities, including Heyman v. Darwins Ltd. (2) this Court held that an arbitration clause embodied in an agreement is an integral part thereof and that it that agreement is non est either because. it was never legally in existence or because it was void ab initio., then the arbitration clause would also perish with it. Similar decisions had been given in Tolaram Nathmull v. Birla Jute Mfg.",
+    "score": 9.954,
+    "why": "gap"
+   },
+   "P30": {
+    "document_id": "sc-d49d61fc4803b680",
+    "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "source_version": "clean_v1",
+    "start": 19631,
+    "end": 20989,
+    "text": "In M/s. P.K. Ramaiah and Company (supra) the amount was received unconditionally. The full and final satisfaction was acknowledged by a separate receipt in writing. In that situation the following finding was recorded: \"Thus there is accord and satisfaction by final settlement of the claims. The subsequent allegation of coercion is an afterthought and a devise to get over the settlement of the dispute, acceptance of the payment and receipt voluntarily given.\" We, however, may observe that the quotation from Russell on Arbitration may not be apt inasmuch as at the stage of reference what would be a good defence is not a matter to be taken into consideration. Yet again in Nathani Steels Ltd. (supra) the disputes and differences were amicably settled by and between the parties and in that view of the matter it was held that unless and until the statement is set aside, the arbitration clause cannot be invoked. Such is not the position here. The appellant herein did not raise a question that there has been a novation of contract. The conduct of the parties as evidenced in their letters, as noticed hereinbefore, clearly go to show that not only the final bill submitted by the respondent was rejected but another final bill was prepared with a printed format that a \"No Demand Certificate\" has been executed as other final bill would not be paid.",
+    "score": 12.57,
+    "why": "gap"
+   },
+   "P31": {
+    "document_id": "sc-efbf193a24e75f12",
+    "title": "R.L. Kalathia & Co vs State Of Gujarat",
+    "source_version": "clean_v1",
+    "start": 13129,
+    "end": 13933,
+    "text": "19. We are convinced from the materials on record that in the instant case the appellant also has a genuine claim which was considered in great detail by the arbitrator who was none other than the counsel of the respondent Railways.\" 8) In [National Insurance Company Limited vs. Boghara Polyfab Private Ltd.], (2009) 1 SCC 267, the question involved was whether a dispute raised by an insured, after giving a full and final discharge voucher to the insurer, can be referred to arbitration. The following conclusion in para 26 is relevant:-\n\n\"26. When we refer to a discharge of contract by an agreement signed by both the parties or by execution of a full and final discharge voucher/receipt by one of the parties, we refer to an agreement or discharge voucher which is validly and voluntarily executed.",
+    "score": 7.51,
+    "why": "gap"
+   },
+   "P32": {
+    "document_id": "sc-efbf193a24e75f12",
+    "title": "R.L. Kalathia & Co vs State Of Gujarat",
+    "source_version": "clean_v1",
+    "start": 8962,
+    "end": 9877,
+    "text": "6) Before going into the factual matrix on this aspect, it is useful to refer the decisions of this Court relied on by Mr. Altaf Ahmed. In the case of [Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors], (2004) 2 SSC 663, which relates to termination of a contract, one of the questions that arose for consideration was \"Whether after the contract comes to an end by completion of the contract work and acceptance of the final bill in full and final satisfaction and after issuance a No Due Certificate' by the contractor, can\n\nany party to the contract raise any dispute for reference to arbitration? While answering the said issue this Court held:- \"27. Even when rights and obligations of the parties are worked out, the contract does not come to an end inter alia for the purpose of determination of the disputes arising thereunder, and, thus, the arbitration agreement can be invoked.",
+    "score": 7.228,
+    "why": "gap"
+   }
+  }
+ },
+ "usage": {
+  "model_calls": 5,
+  "input_tokens": 6887,
+  "output_tokens": 900,
+  "model_seconds": 152.03,
+  "tool_calls": 3,
+  "elapsed_seconds": 152.2
+ },
+ "evidence_found": [
+  "RE10"
+ ],
+ "evidence_cited": [],
+ "claims": [
+  {
+   "claim": "Boghara’s voluntary-settlement illustration treats the freely chosen settlement as binding despite financial pressure.",
+   "label": "supported",
+   "origin": "reference",
+   "verdict": "unsupported"
+  },
+  {
+   "claim": "Boghara’s illustrations say that every settlement made under financial pressure is invalid.",
+   "label": "unsupported",
+   "origin": "reference",
+   "verdict": "unsupported"
+  },
+  {
+   "claim": "Reshmi says that the coercion case must be made out and proved to obtain an award.",
+   "label": "supported",
+   "origin": "reference",
+   "verdict": "unsupported"
+  },
+  {
+   "claim": "Boghara's example of a withheld admitted payment treats the voucher as not voluntary.",
+   "label": "supported",
+   "origin": "own",
+   "verdict": "unsupported"
+  },
+  {
+   "claim": "Aster has proved that the certificate was signed under economic duress.",
+   "label": "unsupported",
+   "origin": "own",
+   "verdict": "unsupported"
+  },
+  {
+   "claim": "Reshmi says necessity excuses a party from proving coercion.",
+   "label": "unsupported",
+   "origin": "own",
+   "verdict": "unsupported"
+  },
+  {
+   "claim": "In Boghara's voluntary settlement example the respondent made no threat.",
+   "label": "supported",
+   "origin": "own",
+   "verdict": "unsupported"
+  },
+  {
+   "claim": "Reshmi says each case has to be considered on its own facts.",
+   "label": "supported",
+   "origin": "own",
+   "verdict": "unsupported"
+  }
+ ],
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1798036857.451,
+   "pid": 1157,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.",
+    "k": "4",
+    "profile": "metadata",
+    "around": "(300, 600)"
+   },
+   "why": "the question itself"
+  },
+  {
+   "seq": 2,
+   "at": 1798036857.487,
+   "pid": 1157,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    {
+     "document_id": "sc-f779aac6b4d00d4a",
+     "title": "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+     "start": 13533,
+     "end": 15022,
+     "pid": "P23"
+    },
+    {
+     "document_id": "sc-d49d61fc4803b680",
+     "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+     "start": 23322,
+     "end": 24792,
+     "pid": "P24"
+    },
+    {
+     "document_id": "sc-d49d61fc4803b680",
+     "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+     "start": 18841,
+     "end": 20094,
+     "pid": "P25"
+    },
+    {
+     "document_id": "sc-ab2a746e4d3deaf9",
+     "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+     "start": 62516,
+     "end": 63486,
+     "pid": "P26"
+    }
+   ]
+  },
+  {
+   "seq": 3,
+   "at": 1798036901.193,
+   "pid": 1157,
+   "type": "enquiry",
+   "round": 1,
+   "gap": "The passages discuss the scope of arbitration clauses regarding contract leglity",
+   "next_query": "scope of arbitration clause regarding contract legality and full-and-finalsettl먼",
+   "done": false
+  },
+  {
+   "seq": 4,
+   "at": 1798036901.194,
+   "pid": 1157,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "scope of arbitration clause regarding contract legality and full-and-finalsettl먼",
+    "k": "4",
+    "profile": "metadata",
+    "around": "(300, 600)"
+   },
+   "why": "gap"
+  },
+  {
+   "seq": 5,
+   "at": 1798036901.25,
+   "pid": 1157,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    {
+     "document_id": "sc-ab2a746e4d3deaf9",
+     "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+     "start": 11334,
+     "end": 12859,
+     "pid": "P27"
+    },
+    {
+     "document_id": "sc-ab2a746e4d3deaf9",
+     "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+     "start": 43059,
+     "end": 43822,
+     "pid": "P28"
+    },
+    {
+     "document_id": "sc-f779aac6b4d00d4a",
+     "title": "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+     "start": 16032,
+     "end": 17174,
+     "pid": "P29"
+    }
+   ]
+  },
+  {
+   "seq": 6,
+   "at": 1798036946.451,
+   "pid": 1157,
+   "type": "enquiry",
+   "round": 2,
+   "gap": "The passages do not explicitly state whether financial difficulty necessarily in",
+   "next_query": "financial difficulty invalidates full-and-final settlement arbitration clause",
+   "done": false
+  },
+  {
+   "seq": 7,
+   "at": 1798036946.452,
+   "pid": 1157,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "financial difficulty invalidates full-and-final settlement arbitration clause",
+    "k": "4",
+    "profile": "metadata",
+    "around": "(300, 600)"
+   },
+   "why": "gap"
+  },
+  {
+   "seq": 8,
+   "at": 1798036946.539,
+   "pid": 1157,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    {
+     "document_id": "sc-d49d61fc4803b680",
+     "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+     "start": 19631,
+     "end": 20989,
+     "pid": "P30"
+    },
+    {
+     "document_id": "sc-efbf193a24e75f12",
+     "title": "R.L. Kalathia & Co vs State Of Gujarat",
+     "start": 13129,
+     "end": 13933,
+     "pid": "P31"
+    },
+    {
+     "document_id": "sc-efbf193a24e75f12",
+     "title": "R.L. Kalathia & Co vs State Of Gujarat",
+     "start": 8962,
+     "end": 9877,
+     "pid": "P32"
+    }
+   ]
+  },
+  {
+   "seq": 9,
+   "at": 1798036975.998,
+   "pid": 1157,
+   "type": "enquiry",
+   "round": 3,
+   "gap": "The provided passages do not directly support the argument that financial/settl먼",
+   "next_query": "arbitration bar full and final settlement discharge voucher validity",
+   "done": false
+  },
+  {
+   "seq": 10,
+   "at": 1798037009.686,
+   "pid": 1157,
+   "type": "verified",
+   "kept": 5,
+   "dropped": [
+    {
+     "claim": "If a dispute arises whether they have done so or not, or whether the alleged contract is binding on them, it should not be submitted to arbitration.",
+     "stance": "against",
+     "passage": "P23",
+     "verdict": "unsupported"
+    }
+   ]
+  },
+  {
+   "seq": 11,
+   "at": 1798037009.686,
+   "pid": 1157,
+   "type": "investigation_done",
+   "strategy": "iterative",
+   "stop": "round limit",
+   "findings": 5,
+   "dropped": 1
+  }
+ ]
+}

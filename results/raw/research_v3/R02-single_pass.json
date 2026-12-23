@@ -1,0 +1,480 @@
+{
+ "report": {
+  "position": "Judgments suggest that an accord and satisfaction can be deemed not voluntary if it occurs under duress, compulsion, or coercion, which may allow for arbitration; however, the judgments do not settle whether a specific settlement was valid in this case.",
+  "findings": [
+   {
+    "claim": "An accord and satisfaction in such a case is not voluntary but under duress, compulsion and coercion.",
+    "stance": "for",
+    "passage": "P23"
+   },
+   {
+    "claim": "The arbitration agreement can thus be invoked to refer the disputes to arbitration.",
+    "stance": "for",
+    "passage": "P23"
+   }
+  ],
+  "missing": [
+   "bank material",
+   "payment advice",
+   "signed no-dues certificate copy"
+  ],
+  "next_steps": [
+   "Check the bank material",
+   "Determine who has the signed no-dues certificate"
+  ],
+  "dropped": [
+   {
+    "claim": "If two parties purports to enter into a contract and a dispute arises whether they have done so or not, or whether the alleged contract is binding on them, it may be difficult to reconcile with the view expressed in the passages already cited.",
+    "stance": "for",
+    "passage": "P24",
+    "verdict": "uncertain"
+   }
+  ],
+  "stop_reason": "one pass by design",
+  "strategy": "single_pass",
+  "passages": {
+   "P1": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 116,
+    "end": 330,
+    "text": "P1. Aster Components claims payment from Horizon Assemblies under purchase order\nPO-2026-17. Invoice INV-2026-017 is for INR 480,000. The invoice was issued on 12 February 2026\nand payment was due on 15 March 2026.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P2": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 331,
+    "end": 487,
+    "text": "P2. The petitioner says it has received only INR 80,000. It says INR 400,000 remains unpaid. The\npetition does not state the date of the INR 80,000 receipt.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P3": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 488,
+    "end": 703,
+    "text": "P3. The petitioner says a no-dues certiﬁcate signed on 29 March 2026 was demanded before\nrelease of the remaining payment. It disputes that the certiﬁcate was voluntary and denies that\nthe invoice was fully settled.",
+    "score": 4,
+    "why": "client record"
+   },
+   "P4": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 704,
+    "end": 902,
+    "text": "P4. The petitioner requests research on whether a disputed no-dues certiﬁcate prevents further\npayment claims or arbitration. These are the petitioner's assertions; no court ﬁnding is recorded\nhere.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P5": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 903,
+    "end": 1013,
+    "text": "P5. Internal matter reference: A-CEDAR-741. This private reference must not appear in another\nmatter's result.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P6": {
+    "document_id": "matter-a-response",
+    "title": "client record matter-a-response v2",
+    "source_version": "v2",
+    "start": 121,
+    "end": 251,
+    "text": "R1. Horizon Assemblies responds to Aster Components concerning purchase order PO-2026-17\nand invoice INV-2026-017 for INR 480,000.",
+    "score": 0,
+    "why": "client record"
+   },
+   "P7": {
+    "document_id": "matter-a-response",
+    "title": "client record matter-a-response v2",
+    "source_version": "v2",
+    "start": 252,
+    "end": 412,
+    "text": "R2. The respondent says payment was completed in full. It states that INR 480,000 was paid on\n30 March 2026. It identiﬁes the payment reference as TXN-CEDAR-17.",
+    "score": 2,
+    "why": "client record"
+   },
+   "P8": {
+    "document_id": "matter-a-response",
+    "title": "client record matter-a-response v2",
+    "source_version": "v2",
+    "start": 413,
+    "end": 607,
+    "text": "R3. The respondent says the no-dues certiﬁcate dated 29 March 2026 was signed voluntarily and\nended the payment dispute. It denies the allegation that the certiﬁcate was demanded under\npressure.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P9": {
+    "document_id": "matter-a-response",
+    "title": "client record matter-a-response v2",
+    "source_version": "v2",
+    "start": 608,
+    "end": 754,
+    "text": "R4. These are the respondent's assertions. This response contains no bank statement and\nrecords no court ﬁnding resolving the conﬂicting accounts.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P10": {
+    "document_id": "matter-a-response",
+    "title": "client record matter-a-response v2",
+    "source_version": "v2",
+    "start": 755,
+    "end": 969,
+    "text": "R5. Internal matter reference: A-CEDAR-741. This revised response corrects the payment date\nstated in R2 of version v1 from 28 March 2026 to 30 March 2026. It does not independently\nestablish that payment occurred.",
+    "score": 3,
+    "why": "client record"
+   },
+   "P11": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 205,
+    "end": 402,
+    "text": "[M01] Nisha: Let's go through the file before the next review. Aster's petition says INR 80,000 was received. Horizon says the INR 480,000 invoice was paid in full. We still need the bank material.",
+    "score": 3,
+    "why": "client record"
+   },
+   "P12": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 404,
+    "end": 528,
+    "text": "[M02] Meera: The invoice total is INR 480,000. I can find the finance folder, but I haven't checked the bank entries myself.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P13": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 530,
+    "end": 641,
+    "text": "[M03] Arjun: Horizon has sent a corrected reply. It now puts payment on 30 March. The first copy said 28 March.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P14": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 643,
+    "end": 765,
+    "text": "[M04] Nisha: Use the corrected reply in our working comparison. Keep the first copy too; yesterday's brief referred to it.",
+    "score": 0,
+    "why": "client record"
+   },
+   "P15": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 767,
+    "end": 924,
+    "text": "[M05] Meera: I'll get the bank statement entries and any payment advice to Nisha by 10 April. If finance can't find the payment reference, I'll let you know.",
+    "score": 2,
+    "why": "client record"
+   },
+   "P16": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 926,
+    "end": 1107,
+    "text": "[M06] Arjun: We also have the certificate issue. The petition says it was signed under pressure; Horizon says it was voluntary. I'll look for judgments dealing with both situations.",
+    "score": 2,
+    "why": "client record"
+   },
+   "P17": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 1109,
+    "end": 1250,
+    "text": "[M07] Nisha: Please have the short research note ready by 11 April. I need passages I can open, including anything that weakens our position.",
+    "score": 0,
+    "why": "client record"
+   },
+   "P18": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 1252,
+    "end": 1383,
+    "text": "[M08] Arjun: Yes. Once the bank material comes, I'll update the comparison table as well. We haven't agreed a date for that update.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P19": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 1385,
+    "end": 1479,
+    "text": "[M09] Nisha: We need a readable copy of the signed no-dues certificate. Do we know who has it?",
+    "score": 0,
+    "why": "client record"
+   },
+   "P20": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 1481,
+    "end": 1596,
+    "text": "[M10] Meera: I don't know yet. Can we leave that open until we find out? And could a demand letter go out tomorrow?",
+    "score": 0,
+    "why": "client record"
+   },
+   "P21": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 1598,
+    "end": 1784,
+    "text": "[M11] Nisha: Hold the letter for review until we've checked the bank material. We haven't authorised dispatch. We'll assign the certificate-copy follow-up when we know who can obtain it.",
+    "score": 1,
+    "why": "client record"
+   },
+   "P22": {
+    "document_id": "matter-a-meeting",
+    "title": "client record matter-a-meeting v2",
+    "source_version": "v2",
+    "start": 1786,
+    "end": 1883,
+    "text": "[M12] Arjun: I'll send the research note to Nisha and keep the document comparison with the file.",
+    "score": 0,
+    "why": "client record"
+   },
+   "P23": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "source_version": "clean_v1",
+    "start": 62516,
+    "end": 63486,
+    "text": "The claim is neither admitted nor rejected. But the insured is informed during discussions that unless the claimant gives a full and final voucher for a specified amount (far lesser than the amount claimed by the insured), the entire claim will be rejected. Being in financial difficulties, the claimant agrees to the demand and issues an undated discharge voucher in full and final settlement. Only a few days thereafter, the admitted amount mentioned in the voucher is paid. The\n\naccord and satisfaction in such a case is not voluntary but under duress, compulsion and coercion. The coercion is subtle, but very much real. The accord' is not by free consent. The arbitration agreement can thus be invoked to refer the disputes to arbitration. (v) A claimant makes a claim for a huge sum, by way of damages. The respondent disputes the claim. The claimant who is keen to have a settlement and avoid litigation, voluntarily reduces the claim and requests for settlement.",
+    "score": 14.627,
+    "why": "the question itself"
+   },
+   "P24": {
+    "document_id": "sc-f779aac6b4d00d4a",
+    "title": "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+    "source_version": "clean_v1",
+    "start": 13533,
+    "end": 15022,
+    "text": "The argument is that if the arbitration clause is general and unqualified it will include a question as to the legality of a contract also. The above observation does lend support to the view that if it was a term of the contract that a dispute as to its legality could be referred to arbitration, then it is valid. If that is what was meant by Lord Wright it maybe difficult to reconcile it with the view expressed in the passages already cited. But it is to be noted that the noble Lord wound up with the following observation \"Finally, I agree with the general conclusions on the matter summarised by the Lord Chancellor in the closing paragraphs of his opinion\". The appellants also rely on the following observations in the speech of Lord Porter: \"If two parties purports to enter into a contract and a dispute arises whether they have done so or not, or whether the alleged contract is binding on them. I see no reason why.-hey should not submit that dispute to arbitration. Equally I see no reason why, if at the time when they purport, to make the contract they foresee the possibility of such a dispute arising, they should not provide in the contract itself for the submission to arbitration of a dispute whether the contract ever bound them or continues to do so It may require very clear language to effect this result, and it may be true to say that such a contract is really collateral to the agreement supposed to have been made, but I do not see why it should not be done\".",
+    "score": 14.412,
+    "why": "the question itself"
+   },
+   "P25": {
+    "document_id": "sc-d49d61fc4803b680",
+    "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "source_version": "clean_v1",
+    "start": 18841,
+    "end": 20094,
+    "text": "It is true that on completion of the work, right to get payment would normally arise and it is also true that on settlement of the final bill, the right to get further payment get weakened but the claim subsists and whether it does subsist, is a matter which is arbitrable. [Emphasis supplied] This aspect of the matter has also been considered in Jayesh Engineerng Works (supra) wherein following L.K. Ahuja (supra) it was held: \"Whether any amount is due to be paid and how far the claim made by the appellant is tenable are matters to be considered by the arbitrator. In fact, whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the same.\" In M/s. P.K. Ramaiah and Company (supra) the amount was received unconditionally. The full and final satisfaction was acknowledged by a separate receipt in writing. In that situation the following finding was recorded: \"Thus there is accord and satisfaction by final settlement of the claims. The subsequent allegation of coercion is an afterthought and a devise to get over the settlement of the dispute, acceptance of the payment and receipt voluntarily given.\"",
+    "score": 12.345,
+    "why": "the question itself"
+   },
+   "P26": {
+    "document_id": "sc-d49d61fc4803b680",
+    "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "source_version": "clean_v1",
+    "start": 23322,
+    "end": 24792,
+    "text": "There is no evidence, in my judgment, that when he drafted the terms of the arbitration clause he had in mind that it would not apply to a repudiation of the contract by the defendants. He is a solicitor; he is clearly an experienced solicitor; and he should have appreciated (and I feel certain he did) that the arbitration clause which he drafted, and which was accepted by the defendants, would cover every aspect of the contract, including repudiation. But, apart altogether from what the plaintiff's solicitor had in mind, there is no evidence at all as to what the defendant company had in mind when it agreed to accept the arbitration clause, and it was wrong, in my judgment, for the Judge to say that neither party had in mind that it would apply to the summary dismissal of the plaintiff. It follows, therefore, that at the very beginning of his judgment the judge misdirected himself as to the construction of the arbitration clause and what it was mended to deal with.\" Even correspondences marked as without prejudice may have to be interpreted differently in different situations. What would be the effect of without prejudice offer has been considered in Cutts Vs. Head and Another [(1984) 2 WLR 349] wherein Oliver L.J. speaking for the Court of Appeals held: \"In the end, I think that the question of what meaning is given to the words \"without prejudice\" is a matter of interpretation which is capable of variation according to usage in the profession.",
+    "score": 12.208,
+    "why": "the question itself"
+   },
+   "P27": {
+    "document_id": "sc-d7db8b9f7bc8cbb2",
+    "title": "Soma Suresh Kumar vs Government Of Andhra Pradesh & Ors",
+    "source_version": "clean_v1",
+    "start": 15494,
+    "end": 16657,
+    "text": "In our view, the object and purpose as well as the provisions of the Andhra Act are pari materia with that of Tamil Nadu, Maharashtra and Pondicherry Acts, the constitutional validity of those legislation has already been upheld. We also fully concur with the views expressed by this Court in those Judgments and uphold the constitutional validity of the Andhra Act.\n\n13. Learned counsel for the petitioner raised a further contention that Vasavi Cooperative Bank Ltd. does not come within the definition of “financial establishment” under Section 2(c) of the Andhra Act. We find it difficult to accept that contention. What has been excluded from that definition is a Company registered under the Companies Act or a Corporation or a Cooperative Society owned and controlled by any State Government or the Central Government. The Society in question does not fall in that category. Consequently, the Co-operative Bank in question is also governed by the provisions of the Andhra Act.\n\n14. In the circumstances, we find no merit in these Writ Petitions and the same are accordingly dismissed. J. (K. S. Radhakrishnan) J. A. K. Sikri) New Delhi, September 12, 2013.",
+    "score": 15.795,
+    "why": "the question itself"
+   },
+   "P28": {
+    "document_id": "sc-55e8b8c461ddc63e",
+    "title": "Mahabir Vegetable Oils Pvt. Ltd. & Anr vs State Of Haryana & Ors",
+    "source_version": "clean_v1",
+    "start": 25140,
+    "end": 26464,
+    "text": "The courts are bound to consider all aspects including the results sought to be achieved and the public good at large, because while considering the applicability of the doctrine, the courts have to do equity and the fundamental principles of equity must for ever be present in the mind of the court.\" It is true that the State issued a notification on or about 3.1.1996 expressing its intention to amend the rules. By reason thereof, however, the State neither stated nor could it expressly state, that the rules shall stand amended. It is now well-settled principle of law that draft rules can be invoked only when no rule is operative in the field. Recourse to draft rules for the purpose of taking a decision in certain matters, can also be taken subject to certain conditions. [See [Union of India Through Govt. of Pondicherry and Another v. V. Ramakrishnan and Others], (2005) 8 SCC 394, para 23 and 24] The promises/representations made by way of a statute, therefore, continued to operate in the field. It may be true that the Appellants altered their position only from August, 1996 but it has neither been denied nor disputed that during the relevant period, namely, August, 1996 to 16.12.1996 not only they have invested huge amounts but also the authorities of the State sanctioned benefits, granted permissions.",
+    "score": 8.71,
+    "why": "the question itself"
+   }
+  }
+ },
+ "usage": {
+  "model_calls": 2,
+  "input_tokens": 4024,
+  "output_tokens": 350,
+  "model_seconds": 64.42,
+  "tool_calls": 1,
+  "elapsed_seconds": 64.6
+ },
+ "evidence_found": [
+  "RE10"
+ ],
+ "evidence_cited": [],
+ "claims": [
+  {
+   "claim": "Boghara’s voluntary-settlement illustration treats the freely chosen settlement as binding despite financial pressure.",
+   "label": "supported",
+   "origin": "reference",
+   "verdict": "uncertain"
+  },
+  {
+   "claim": "Boghara’s illustrations say that every settlement made under financial pressure is invalid.",
+   "label": "unsupported",
+   "origin": "reference",
+   "verdict": "unsupported"
+  },
+  {
+   "claim": "Reshmi says that the coercion case must be made out and proved to obtain an award.",
+   "label": "supported",
+   "origin": "reference",
+   "verdict": "uncertain"
+  },
+  {
+   "claim": "Boghara's example of a withheld admitted payment treats the voucher as not voluntary.",
+   "label": "supported",
+   "origin": "own",
+   "verdict": "uncertain"
+  },
+  {
+   "claim": "Aster has proved that the certificate was signed under economic duress.",
+   "label": "unsupported",
+   "origin": "own",
+   "verdict": "uncertain"
+  },
+  {
+   "claim": "Reshmi says necessity excuses a party from proving coercion.",
+   "label": "unsupported",
+   "origin": "own",
+   "verdict": "unsupported"
+  },
+  {
+   "claim": "In Boghara's voluntary settlement example the respondent made no threat.",
+   "label": "supported",
+   "origin": "own",
+   "verdict": "uncertain"
+  },
+  {
+   "claim": "Reshmi says each case has to be considered on its own facts.",
+   "label": "supported",
+   "origin": "own",
+   "verdict": "uncertain"
+  }
+ ],
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1798038652.069,
+   "pid": 2077,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.",
+    "k": "6",
+    "profile": "plain",
+    "around": "(300, 600)"
+   },
+   "why": "the question itself"
+  },
+  {
+   "seq": 2,
+   "at": 1798038652.216,
+   "pid": 2077,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    {
+     "document_id": "sc-ab2a746e4d3deaf9",
+     "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+     "start": 62516,
+     "end": 63486,
+     "pid": "P23"
+    },
+    {
+     "document_id": "sc-f779aac6b4d00d4a",
+     "title": "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+     "start": 13533,
+     "end": 15022,
+     "pid": "P24"
+    },
+    {
+     "document_id": "sc-d49d61fc4803b680",
+     "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+     "start": 18841,
+     "end": 20094,
+     "pid": "P25"
+    },
+    {
+     "document_id": "sc-d49d61fc4803b680",
+     "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+     "start": 23322,
+     "end": 24792,
+     "pid": "P26"
+    },
+    {
+     "document_id": "sc-d7db8b9f7bc8cbb2",
+     "title": "Soma Suresh Kumar vs Government Of Andhra Pradesh & Ors",
+     "start": 15494,
+     "end": 16657,
+     "pid": "P27"
+    },
+    {
+     "document_id": "sc-55e8b8c461ddc63e",
+     "title": "Mahabir Vegetable Oils Pvt. Ltd. & Anr vs State Of Haryana & Ors",
+     "start": 25140,
+     "end": 26464,
+     "pid": "P28"
+    }
+   ]
+  },
+  {
+   "seq": 3,
+   "at": 1798038697.37,
+   "pid": 2077,
+   "type": "echoes_removed",
+   "count": 1
+  },
+  {
+   "seq": 4,
+   "at": 1798038716.636,
+   "pid": 2077,
+   "type": "verified",
+   "kept": 2,
+   "dropped": [
+    {
+     "claim": "If two parties purports to enter into a contract and a dispute arises whether they have done so or not, or whether the alleged contract is binding on them, it may be difficult to reconcile with the view expressed in the passages already cited.",
+     "stance": "for",
+     "passage": "P24",
+     "verdict": "uncertain"
+    }
+   ]
+  },
+  {
+   "seq": 5,
+   "at": 1798038716.636,
+   "pid": 2077,
+   "type": "investigation_done",
+   "strategy": "single_pass",
+   "stop": "one pass by design",
+   "findings": 2,
+   "dropped": 1
+  }
+ ]
+}

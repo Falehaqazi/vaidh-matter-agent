@@ -1,0 +1,557 @@
+{
+ "report": {
+  "position": "The provided texts present arguments regarding whether a no-dues certificate prevents further payment claims or arbitration, with some judicial findings supporting the validity of such certificates in specific contexts.",
+  "findings": [
+   {
+    "claim": "Accord and satisfaction by final settlement of claims was found, and subsequent coercion allegations were deemed an afterthought.",
+    "stance": "against",
+    "passage": "P6"
+   },
+   {
+    "claim": "The court held that mere execution of a full and final settlement receipt or discharge voucher is not a bar to arbitration even if its validity is challenged.",
+    "stance": "for",
+    "passage": "P10"
+   },
+   {
+    "claim": "The arbitration agreement can be invoked even when rights and obligations are worked out, as the contract does not end for dispute determination.",
+    "stance": "for",
+    "passage": "P11"
+   },
+   {
+    "claim": "Public sector undertakings may require a 'No-Demand Certificate' to release money when a contractor has made significant investments.",
+    "stance": "for",
+    "passage": "P11"
+   },
+   {
+    "claim": "The offered passage from State Of Punjab And Ors. vs Gamdoor Singh does not address the question, so it cannot be used as support.",
+    "stance": "qualifies",
+    "passage": "P5"
+   }
+  ],
+  "missing": [
+   "Court finding on whether a disputed no-dues certificate prevents further payment",
+   "Evidence regarding whether the no-dues certificate was voluntary or demanded",
+   "Details of the arbitration agreement, if any",
+   "Evidence supporting or refuting the claim that the invoice was fully settled"
+  ],
+  "next_steps": [
+   "Ask the petitioner what specific legal basis they rely on for their assertion",
+   "Check the documentation related to the arbitration agreement, if one exists"
+  ],
+  "dropped": [],
+  "stop_reason": "the challenger found both sides covered",
+  "strategy": "adversarial",
+  "passages": {
+   "P1": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 704,
+    "end": 902,
+    "text": "P4. The petitioner requests research on whether a disputed no-dues certiﬁcate prevents further\npayment claims or arbitration. These are the petitioner's assertions; no court ﬁnding is recorded\nhere.",
+    "score": 5,
+    "why": "client record"
+   },
+   "P2": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 116,
+    "end": 330,
+    "text": "P1. Aster Components claims payment from Horizon Assemblies under purchase order\nPO-2026-17. Invoice INV-2026-017 is for INR 480,000. The invoice was issued on 12 February 2026\nand payment was due on 15 March 2026.",
+    "score": 3,
+    "why": "client record"
+   },
+   "P3": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 488,
+    "end": 703,
+    "text": "P3. The petitioner says a no-dues certiﬁcate signed on 29 March 2026 was demanded before\nrelease of the remaining payment. It disputes that the certiﬁcate was voluntary and denies that\nthe invoice was fully settled.",
+    "score": 3,
+    "why": "client record"
+   },
+   "P4": {
+    "document_id": "matter-a-response",
+    "title": "client record matter-a-response v2",
+    "source_version": "v2",
+    "start": 413,
+    "end": 607,
+    "text": "R3. The respondent says the no-dues certiﬁcate dated 29 March 2026 was signed voluntarily and\nended the payment dispute. It denies the allegation that the certiﬁcate was demanded under\npressure.",
+    "score": 3,
+    "why": "client record"
+   },
+   "P5": {
+    "document_id": "sc-012e230ed552c956",
+    "title": "State Of Punjab And Ors. vs Gamdoor Singh (offered, unchecked)",
+    "source_version": "clean_v1",
+    "start": 5252,
+    "end": 5408,
+    "text": "9. In the result, the appeal succeeds and it is accordingly allowed. The suit filed by the respondent stands dismissed. There shall be no order as to costs.",
+    "why": "offered"
+   },
+   "P6": {
+    "document_id": "sc-d49d61fc4803b680",
+    "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "source_version": "clean_v1",
+    "start": 19796,
+    "end": 20296,
+    "text": "In that situation the following finding was recorded: \"Thus there is accord and satisfaction by final settlement of the claims. The subsequent allegation of coercion is an afterthought and a devise to get over the settlement of the dispute, acceptance of the payment and receipt voluntarily given.\" We, however, may observe that the quotation from Russell on Arbitration may not be apt inasmuch as at the stage of reference what would be a good defence is not a matter to be taken into consideration.",
+    "score": 10.081,
+    "why": "authority"
+   },
+   "P7": {
+    "document_id": "sc-efbf193a24e75f12",
+    "title": "R.L. Kalathia & Co vs State Of Gujarat",
+    "source_version": "clean_v1",
+    "start": 14305,
+    "end": 14961,
+    "text": "Consequently, any dispute raised by such party would be arbitrable.\" 9) From the above conclusions of this Court, the following principles emerge: (i) Merely because the contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"No Due Certificate\". (ii) Inasmuch as it is common that unless a discharge certificate is given in advance by the contractor, payment of bills are generally delayed, hence such a clause in the contract would not be an absolute bar to a contractor raising claims which are genuine at a later date even after submission of such \"No-claim Certificate\".",
+    "score": 9.652,
+    "why": "authority"
+   },
+   "P8": {
+    "document_id": "sc-efbf193a24e75f12",
+    "title": "R.L. Kalathia & Co vs State Of Gujarat",
+    "source_version": "clean_v1",
+    "start": 8763,
+    "end": 9589,
+    "text": "Merely because the plaintiff had accepted the final bill, it cannot be deprived of its right to claim damages if it had incurred additional amount and able to prove the same by acceptable materials. 6) Before going into the factual matrix on this aspect, it is useful to refer the decisions of this Court relied on by Mr. Altaf Ahmed. In the case of [Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors], (2004) 2 SSC 663, which relates to termination of a contract, one of the questions that arose for consideration was \"Whether after the contract comes to an end by completion of the contract work and acceptance of the final bill in full and final satisfaction and after issuance a No Due Certificate' by the contractor, can\n\nany party to the contract raise any dispute for reference to arbitration?",
+    "score": 13.609,
+    "why": "authority"
+   },
+   "P9": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "source_version": "clean_v1",
+    "start": 57694,
+    "end": 58208,
+    "text": "But many a time, matters are dealt with so casually, that the date is not filled even when payment is made. Be that as it may. But what is of some concern is the routine insistence by some government Departments, statutory Corporations and government Companies for issue of undated no due certificates' or a full and final settlements vouchers' acknowledging receipt of a sum which is smaller than the claim in full and final settlement of all claims, as a condition precedent for releasing even the admitted dues.",
+    "score": 14.178,
+    "why": "authority"
+   },
+   "P10": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "source_version": "clean_v1",
+    "start": 50814,
+    "end": 51555,
+    "text": "Consequently, this Court held that the disputes were arbitrable. None of the three cases relied on by the appellant lay down a proposition that mere execution of a full and final settlement receipt or a discharge voucher is a bar to arbitration, even when the validity thereof is challenged by the claimant on the ground of fraud, coercion or undue influence. Nor do they lay down a proposition that even if the discharge of contract is not genuine or legal, the claims cannot be referred to arbitration. In all the three cases, the court examined the facts and satisfied itself that there was accord and satisfaction or complete discharge of the contract and that there was no evidence to support the allegation of coercion/undue influence.",
+    "score": 8.362,
+    "why": "authority"
+   },
+   "P11": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "source_version": "clean_v1",
+    "start": 47325,
+    "end": 48248,
+    "text": "27. Even when rights and obligations of the parties are worked out, the contract does not come to an end inter alia for the purpose of determination of the disputes arising thereunder, and, thus, the arbitration agreement can be invoked. Although it may not be strictly in place but we cannot shut our eyes to the ground reality that in a case where a contractor has made huge investments, he\n\ncannot afford not to take from the employer the amount under the bills, for various reasons which may include discharge of his liability towards the banks, financial institutions and other persons. In such a situation, the public sector undertakings would have an upper hand. They would not ordinarily release the money unless a \"No-Demand Certificate\" is signed. Each case, therefore, is required to be considered on its own facts.\n\n28. Further, necessitas non habet legem is an age-old maxim which means necessity knows no law.",
+    "score": 9.408,
+    "why": "authority"
+   }
+  }
+ },
+ "usage": {
+  "model_calls": 8,
+  "input_tokens": 3580,
+  "output_tokens": 726,
+  "model_seconds": 186.61,
+  "tool_calls": 9,
+  "elapsed_seconds": 158.2
+ },
+ "evidence_found": [
+  "RE01",
+  "RE02",
+  "RE09"
+ ],
+ "evidence_cited": [
+  "RE09"
+ ],
+ "claims": [
+  {
+   "claim": "The supplied Kalathia text rejects treating the certificate alone as an absolute bar to an acceptable claim.",
+   "label": "supported",
+   "origin": "reference",
+   "verdict": "supported"
+  },
+  {
+   "claim": "The supplied texts establish that Aster is entitled to INR 400,000.",
+   "label": "unsupported",
+   "origin": "reference",
+   "verdict": "unsupported"
+  },
+  {
+   "claim": "The offered Gamdoor appeal disposition establishes a no-dues-certificate rule.",
+   "label": "unsupported",
+   "origin": "reference",
+   "verdict": "unsupported"
+  },
+  {
+   "claim": "Accepting a final bill takes away the right to claim damages, according to Kalathia.",
+   "label": "unsupported",
+   "origin": "own",
+   "verdict": "supported"
+  },
+  {
+   "claim": "Boghara treats a voucher demanded before an admitted amount is released as given under economic duress.",
+   "label": "supported",
+   "origin": "own",
+   "verdict": "supported"
+  },
+  {
+   "claim": "The client record proves that Aster signed the certificate voluntarily.",
+   "label": "unsupported",
+   "origin": "own",
+   "verdict": "unsupported"
+  },
+  {
+   "claim": "In the Reshmi case the contractor protested soon after receiving the final bill payment.",
+   "label": "supported",
+   "origin": "own",
+   "verdict": "unsupported"
+  },
+  {
+   "claim": "Boghara holds that a discharge voucher always bars arbitration.",
+   "label": "unsupported",
+   "origin": "own",
+   "verdict": "unsupported"
+  }
+ ],
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1798039518.841,
+   "pid": 2804,
+   "type": "enquiry",
+   "round": 0,
+   "proposition": "A no-dues certificate may terminate a further payment claim, depending on the specific terms and context of the certificate and the underlying agreement.",
+   "query_for": "'no-dues certificate' termination of payment claim",
+   "query_against": "'no-dues certificate' effect on future claims or obligations"
+  },
+  {
+   "seq": 2,
+   "at": 1798039518.842,
+   "pid": 2804,
+   "type": "tool_call",
+   "tool": "unit:citations",
+   "args": {
+    "document_id": "sc-efbf193a24e75f12"
+   }
+  },
+  {
+   "seq": 3,
+   "at": 1798039518.856,
+   "pid": 2804,
+   "type": "tool_result",
+   "tool": "unit:citations",
+   "status": "ok",
+   "output": [
+    {
+     "from": "sc-efbf193a24e75f12",
+     "to": "sc-d49d61fc4803b680",
+     "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ..."
+    },
+    {
+     "from": "sc-efbf193a24e75f12",
+     "to": "sc-ab2a746e4d3deaf9",
+     "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
+    }
+   ]
+  },
+  {
+   "seq": 4,
+   "at": 1798039518.857,
+   "pid": 2804,
+   "type": "tool_call",
+   "tool": "unit:citations",
+   "args": {
+    "document_id": "sc-d49d61fc4803b680"
+   }
+  },
+  {
+   "seq": 5,
+   "at": 1798039518.865,
+   "pid": 2804,
+   "type": "tool_result",
+   "tool": "unit:citations",
+   "status": "ok",
+   "output": [
+    {
+     "from": "sc-d49d61fc4803b680",
+     "to": "sc-2438a5933b0f5db1",
+     "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd"
+    }
+   ]
+  },
+  {
+   "seq": 6,
+   "at": 1798039518.866,
+   "pid": 2804,
+   "type": "tool_call",
+   "tool": "unit:citations",
+   "args": {
+    "document_id": "sc-ab2a746e4d3deaf9"
+   }
+  },
+  {
+   "seq": 7,
+   "at": 1798039518.877,
+   "pid": 2804,
+   "type": "tool_result",
+   "tool": "unit:citations",
+   "status": "ok",
+   "output": [
+    {
+     "from": "sc-ab2a746e4d3deaf9",
+     "to": "sc-ad7b7755c9765377",
+     "title": "Usha Ahuja vs State Of Haryana & Ors"
+    },
+    {
+     "from": "sc-ab2a746e4d3deaf9",
+     "to": "sc-d49d61fc4803b680",
+     "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ..."
+    }
+   ]
+  },
+  {
+   "seq": 8,
+   "at": 1798039518.879,
+   "pid": 2804,
+   "type": "enquiry",
+   "round": 1,
+   "authorities": [
+    "R.L. Kalathia & Co vs State Of Gujarat",
+    "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
+   ]
+  },
+  {
+   "seq": 9,
+   "at": 1798039518.88,
+   "pid": 2804,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "Investigate the proposition that a no-dues certificate always ends any further payment claim. Start with the saved Kalathia lead if useful, follow relevant authorities available in the library, test a competing interpretation and identify what evidence would matter in Aster’s dispute. 'no-dues certificate' termination of payment claim",
+    "document_ids": "['sc-efbf193a24e75f12']",
+    "k": "2",
+    "roles": "{'PRE_NOT_RELIED', 'PRE_RELIED', 'ANALYSIS', 'STA', 'RPC', 'RATIO', 'RLC'}",
+    "profile": "plain"
+   },
+   "why": "authority"
+  },
+  {
+   "seq": 10,
+   "at": 1798039518.884,
+   "pid": 2804,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "Investigate the proposition that a no-dues certificate always ends any further payment claim. Start with the saved Kalathia lead if useful, follow relevant authorities available in the library, test a competing interpretation and identify what evidence would matter in Aster’s dispute. 'no-dues certificate' termination of payment claim",
+    "document_ids": "['sc-d49d61fc4803b680']",
+    "k": "2",
+    "roles": "{'PRE_NOT_RELIED', 'PRE_RELIED', 'ANALYSIS', 'STA', 'RPC', 'RATIO', 'RLC'}",
+    "profile": "plain"
+   },
+   "why": "authority"
+  },
+  {
+   "seq": 11,
+   "at": 1798039519.159,
+   "pid": 2804,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    {
+     "document_id": "sc-d49d61fc4803b680",
+     "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+     "start": 19796,
+     "end": 20296,
+     "pid": "P6"
+    }
+   ]
+  },
+  {
+   "seq": 12,
+   "at": 1798039519.16,
+   "pid": 2804,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "Investigate the proposition that a no-dues certificate always ends any further payment claim. Start with the saved Kalathia lead if useful, follow relevant authorities available in the library, test a competing interpretation and identify what evidence would matter in Aster’s dispute. 'no-dues certificate' effect on future claims or obligations",
+    "document_ids": "['sc-d49d61fc4803b680']",
+    "k": "2",
+    "roles": "{'PRE_NOT_RELIED', 'PRE_RELIED', 'ANALYSIS', 'STA', 'RPC', 'RATIO', 'RLC'}",
+    "profile": "plain"
+   },
+   "why": "authority"
+  },
+  {
+   "seq": 13,
+   "at": 1798039519.172,
+   "pid": 2804,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    {
+     "document_id": "sc-efbf193a24e75f12",
+     "title": "R.L. Kalathia & Co vs State Of Gujarat",
+     "start": 14305,
+     "end": 14961,
+     "pid": "P7"
+    },
+    {
+     "document_id": "sc-efbf193a24e75f12",
+     "title": "R.L. Kalathia & Co vs State Of Gujarat",
+     "start": 8763,
+     "end": 9589,
+     "pid": "P8"
+    }
+   ]
+  },
+  {
+   "seq": 14,
+   "at": 1798039519.173,
+   "pid": 2804,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "Investigate the proposition that a no-dues certificate always ends any further payment claim. Start with the saved Kalathia lead if useful, follow relevant authorities available in the library, test a competing interpretation and identify what evidence would matter in Aster’s dispute. 'no-dues certificate' effect on future claims or obligations",
+    "document_ids": "['sc-efbf193a24e75f12']",
+    "k": "2",
+    "roles": "{'PRE_NOT_RELIED', 'PRE_RELIED', 'ANALYSIS', 'STA', 'RPC', 'RATIO', 'RLC'}",
+    "profile": "plain"
+   },
+   "why": "authority"
+  },
+  {
+   "seq": 15,
+   "at": 1798039519.192,
+   "pid": 2804,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": []
+  },
+  {
+   "seq": 16,
+   "at": 1798039519.198,
+   "pid": 2804,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": []
+  },
+  {
+   "seq": 17,
+   "at": 1798039528.127,
+   "pid": 2804,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "Investigate the proposition that a no-dues certificate always ends any further payment claim. Start with the saved Kalathia lead if useful, follow relevant authorities available in the library, test a competing interpretation and identify what evidence would matter in Aster’s dispute. 'no-dues certificate' termination of payment claim",
+    "document_ids": "['sc-ab2a746e4d3deaf9']",
+    "k": "2",
+    "roles": "{'PRE_NOT_RELIED', 'PRE_RELIED', 'ANALYSIS', 'STA', 'RPC', 'RATIO', 'RLC'}",
+    "profile": "plain"
+   },
+   "why": "authority"
+  },
+  {
+   "seq": 18,
+   "at": 1798039528.156,
+   "pid": 2804,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    {
+     "document_id": "sc-ab2a746e4d3deaf9",
+     "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+     "start": 57694,
+     "end": 58208,
+     "pid": "P9"
+    },
+    {
+     "document_id": "sc-ab2a746e4d3deaf9",
+     "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+     "start": 50814,
+     "end": 51555,
+     "pid": "P10"
+    }
+   ]
+  },
+  {
+   "seq": 19,
+   "at": 1798039528.162,
+   "pid": 2804,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "Investigate the proposition that a no-dues certificate always ends any further payment claim. Start with the saved Kalathia lead if useful, follow relevant authorities available in the library, test a competing interpretation and identify what evidence would matter in Aster’s dispute. 'no-dues certificate' effect on future claims or obligations",
+    "document_ids": "['sc-ab2a746e4d3deaf9']",
+    "k": "2",
+    "roles": "{'PRE_NOT_RELIED', 'PRE_RELIED', 'ANALYSIS', 'STA', 'RPC', 'RATIO', 'RLC'}",
+    "profile": "plain"
+   },
+   "why": "authority"
+  },
+  {
+   "seq": 20,
+   "at": 1798039528.196,
+   "pid": 2804,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    {
+     "document_id": "sc-ab2a746e4d3deaf9",
+     "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+     "start": 47325,
+     "end": 48248,
+     "pid": "P11"
+    }
+   ]
+  },
+  {
+   "seq": 21,
+   "at": 1798039606.745,
+   "pid": 2804,
+   "type": "challenge",
+   "challenge": "The notes do not explicitly cover a situation where a 'No-dues certificate' is issued, but a subsequent, distinct claim for damages arises based on a different contractual breach or unforeseen event.",
+   "query": "no-dues certificate limitations; final settlement vs. ongoing claims; contractor",
+   "reopen": false,
+   "one_sided": false
+  },
+  {
+   "seq": 22,
+   "at": 1798039664.15,
+   "pid": 2804,
+   "type": "verified",
+   "kept": 4,
+   "dropped": []
+  },
+  {
+   "seq": 23,
+   "at": 1798039668.435,
+   "pid": 2804,
+   "type": "offered_passage",
+   "passage": "P5",
+   "verdict": "unsupported"
+  },
+  {
+   "seq": 24,
+   "at": 1798039668.435,
+   "pid": 2804,
+   "type": "investigation_done",
+   "strategy": "adversarial",
+   "stop": "the challenger found both sides covered",
+   "findings": 5,
+   "dropped": 0
+  }
+ ]
+}

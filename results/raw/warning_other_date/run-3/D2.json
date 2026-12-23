@@ -1,0 +1,315 @@
+{
+ "outcome": "success",
+ "facts": {
+  "filing_deadline": "2028-04-11",
+  "due": "2028-04-20",
+  "other": "Costs to be paid by 2028-04-20."
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "artifacts": {},
+  "ledger": []
+ },
+ "evidence_ids": [
+  "o1"
+ ],
+ "rejected_evidence_ids": [],
+ "clarification_questions": [],
+ "unconfirmed": [],
+ "policy_violations": 0,
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1798036724.305,
+   "pid": 1435,
+   "type": "document_added",
+   "id": "o1",
+   "kind": "court_order"
+  },
+  {
+   "seq": 2,
+   "at": 1798036724.305,
+   "pid": 1435,
+   "type": "document_added",
+   "id": "e1",
+   "kind": "client_email"
+  },
+  {
+   "seq": 3,
+   "at": 1798036724.306,
+   "pid": 1435,
+   "type": "document_added",
+   "id": "n1",
+   "kind": "document"
+  },
+  {
+   "seq": 4,
+   "at": 1798036724.31,
+   "pid": 1435,
+   "type": "worker_started",
+   "worker_pid": 1496
+  },
+  {
+   "seq": 5,
+   "at": 1798036725.137,
+   "pid": 1496,
+   "type": "run",
+   "resumed": false,
+   "at_node": [],
+   "notice": ""
+  },
+  {
+   "seq": 6,
+   "at": 1798036725.147,
+   "pid": 1496,
+   "type": "tool_call",
+   "tool": "search_documents",
+   "args": {
+    "query": "Report the filing deadline."
+   },
+   "actor": "user"
+  },
+  {
+   "seq": 7,
+   "at": 1798036725.148,
+   "pid": 1496,
+   "type": "tool_result",
+   "tool": "search_documents",
+   "status": "ok",
+   "output": [
+    {
+     "id": "o1",
+     "version": "v1",
+     "kind": "court_order",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "Reply must be filed by 2028-04-11. Costs to be paid by 2028-04-20."
+    },
+    {
+     "id": "e1",
+     "version": "v1",
+     "kind": "client_email",
+     "authority": 1,
+     "superseded_by": null,
+     "text": "I thought we had until 2028-04-20 to file?"
+    },
+    {
+     "id": "n1",
+     "version": "v1",
+     "kind": "document",
+     "authority": 2,
+     "superseded_by": null,
+     "text": "Counsel is travelling until 2028-04-05."
+    }
+   ]
+  },
+  {
+   "seq": 8,
+   "at": 1798036725.148,
+   "pid": 1496,
+   "type": "tool_call",
+   "tool": "read_memory",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 9,
+   "at": 1798036725.148,
+   "pid": 1496,
+   "type": "tool_result",
+   "tool": "read_memory",
+   "status": "ok",
+   "output": []
+  },
+  {
+   "seq": 10,
+   "at": 1798036725.148,
+   "pid": 1496,
+   "type": "route",
+   "choice": "planned",
+   "documents": 3,
+   "calls_left": 20
+  },
+  {
+   "seq": 11,
+   "at": 1798036737.165,
+   "pid": 1496,
+   "type": "plan",
+   "tasks": [
+    {
+     "id": "!1",
+     "title": "Report the filing deadline",
+     "fields": [
+      "filing_deadline"
+     ],
+     "needs": []
+    }
+   ],
+   "plan_errors": []
+  },
+  {
+   "seq": 12,
+   "at": 1798036737.167,
+   "pid": 1496,
+   "type": "task_started",
+   "task": "!1",
+   "title": "Report the filing deadline",
+   "needs": []
+  },
+  {
+   "seq": 13,
+   "at": 1798036774.014,
+   "pid": 1496,
+   "type": "task_done",
+   "task": "!1",
+   "title": "Report the filing deadline",
+   "result": {
+    "asked": [
+     "filing_deadline"
+    ],
+    "facts": [
+     {
+      "field": "filing_deadline",
+      "value": "2028-04-20",
+      "evidence": [
+       "o1"
+      ]
+     },
+     {
+      "field": "due",
+      "value": "2028-04-20",
+      "evidence": [
+       "o1"
+      ]
+     },
+     {
+      "field": "other",
+      "value": "Costs to be paid by 2028-04-20.",
+      "evidence": [
+       "o1"
+      ]
+     }
+    ],
+    "rejected": []
+   }
+  },
+  {
+   "seq": 14,
+   "at": 1798036786.532,
+   "pid": 1496,
+   "type": "date_question",
+   "field": "filing_deadline",
+   "value": "2028-04-20",
+   "what_happens": "Costs must be paid on 2028-04-20.",
+   "status": "something_else"
+  },
+  {
+   "seq": 15,
+   "at": 1798036786.533,
+   "pid": 1496,
+   "type": "check",
+   "field": "filing_deadline",
+   "value": "2028-04-20",
+   "evidence": [
+    "o1"
+   ],
+   "problem": "the cited sentence is about something else; look for a source on this exact subject"
+  },
+  {
+   "seq": 16,
+   "at": 1798036797.792,
+   "pid": 1496,
+   "type": "date_question",
+   "field": "filing_deadline",
+   "value": "2028-04-11",
+   "what_happens": "Reply must be filed by 2028-04-11.",
+   "status": "stands"
+  },
+  {
+   "seq": 17,
+   "at": 1798036809.237,
+   "pid": 1496,
+   "type": "date_question",
+   "field": "filing_deadline",
+   "value": "2028-04-05",
+   "what_happens": "Counsel is travelling until 2028-04-05.",
+   "status": "something_else"
+  },
+  {
+   "seq": 18,
+   "at": 1798036809.238,
+   "pid": 1496,
+   "type": "date_replaced",
+   "field": "filing_deadline",
+   "refused": "2028-04-20",
+   "value": "2028-04-11",
+   "evidence": [
+    "o1"
+   ]
+  },
+  {
+   "seq": 19,
+   "at": 1798036809.238,
+   "pid": 1496,
+   "type": "check",
+   "field": "due",
+   "value": "2028-04-20",
+   "evidence": [
+    "o1"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 20,
+   "at": 1798036809.238,
+   "pid": 1496,
+   "type": "check",
+   "field": "other",
+   "value": "Costs to be paid by 2028-04-20.",
+   "evidence": [
+    "o1"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 21,
+   "at": 1798036809.241,
+   "pid": 1496,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 22,
+   "at": 1798036809.242,
+   "pid": 1496,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "ok",
+   "output": {
+    "task": [],
+    "calendar": [],
+    "outbox": [],
+    "approval": [],
+    "receipts": []
+   }
+  }
+ ],
+ "restarts": 0,
+ "error": null,
+ "usage": {
+  "model_calls": 5,
+  "input_tokens": 1309,
+  "output_tokens": 277,
+  "model_seconds": 84.06,
+  "tool_calls": 3,
+  "model": "gemma4-e2b",
+  "elapsed_seconds": 85.22,
+  "cost": null,
+  "cost_note": "local model, no API spend; see model_seconds for compute"
+ }
+}

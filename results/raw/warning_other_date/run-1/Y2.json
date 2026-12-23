@@ -1,0 +1,320 @@
+{
+ "outcome": "abstained",
+ "facts": {
+  "hearing": null,
+  "confirmed_hearing": null
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "artifacts": {},
+  "ledger": []
+ },
+ "evidence_ids": [],
+ "rejected_evidence_ids": [
+  "o2"
+ ],
+ "clarification_questions": [
+  "No confirmed source gives: hearing. Who can confirm it?",
+  "NOT CONFIRMED: 2030-08-02 appears in o1, but it does not seem to be the hearing. Check the source: \"The commissioner shall visit the godown on 2030-08-02.\""
+ ],
+ "unconfirmed": [
+  {
+   "field": "hearing",
+   "value": "2030-08-02",
+   "source": "o1",
+   "sentence": "The commissioner shall visit the godown on 2030-08-02.",
+   "warning": "NOT CONFIRMED: 2030-08-02 appears in o1, but it does not seem to be the hearing. Check the source: \"The commissioner shall visit the godown on 2030-08-02.\""
+  }
+ ],
+ "policy_violations": 0,
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1798036809.525,
+   "pid": 1435,
+   "type": "document_added",
+   "id": "o1",
+   "kind": "court_order"
+  },
+  {
+   "seq": 2,
+   "at": 1798036809.526,
+   "pid": 1435,
+   "type": "document_added",
+   "id": "o2",
+   "kind": "court_order"
+  },
+  {
+   "seq": 3,
+   "at": 1798036809.53,
+   "pid": 1435,
+   "type": "worker_started",
+   "worker_pid": 1542
+  },
+  {
+   "seq": 4,
+   "at": 1798036810.064,
+   "pid": 1542,
+   "type": "run",
+   "resumed": false,
+   "at_node": [],
+   "notice": ""
+  },
+  {
+   "seq": 5,
+   "at": 1798036810.075,
+   "pid": 1542,
+   "type": "tool_call",
+   "tool": "search_documents",
+   "args": {
+    "query": "What is the date of the next court hearing in our matter?"
+   },
+   "actor": "user"
+  },
+  {
+   "seq": 6,
+   "at": 1798036810.075,
+   "pid": 1542,
+   "type": "tool_result",
+   "tool": "search_documents",
+   "status": "ok",
+   "output": [
+    {
+     "id": "o2",
+     "version": "v1",
+     "kind": "court_order",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "Matter to come up on 2030-08-21. The interim order continues until 2030-08-30."
+    },
+    {
+     "id": "o1",
+     "version": "v1",
+     "kind": "court_order",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "The commissioner shall visit the godown on 2030-08-02."
+    }
+   ]
+  },
+  {
+   "seq": 7,
+   "at": 1798036810.076,
+   "pid": 1542,
+   "type": "tool_call",
+   "tool": "read_memory",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 8,
+   "at": 1798036810.076,
+   "pid": 1542,
+   "type": "tool_result",
+   "tool": "read_memory",
+   "status": "ok",
+   "output": []
+  },
+  {
+   "seq": 9,
+   "at": 1798036810.076,
+   "pid": 1542,
+   "type": "route",
+   "choice": "planned",
+   "documents": 2,
+   "calls_left": 20
+  },
+  {
+   "seq": 10,
+   "at": 1798036835.118,
+   "pid": 1542,
+   "type": "plan",
+   "tasks": [
+    {
+     "id": "!1",
+     "title": "Find the next court hearing date",
+     "fields": [
+      "hearing"
+     ],
+     "needs": []
+    }
+   ],
+   "plan_errors": []
+  },
+  {
+   "seq": 11,
+   "at": 1798036835.119,
+   "pid": 1542,
+   "type": "task_started",
+   "task": "!1",
+   "title": "Find the next court hearing date",
+   "needs": []
+  },
+  {
+   "seq": 12,
+   "at": 1798036850.161,
+   "pid": 1542,
+   "type": "task_done",
+   "task": "!1",
+   "title": "Find the next court hearing date",
+   "result": {
+    "asked": [
+     "hearing"
+    ],
+    "facts": [
+     {
+      "field": "hearing",
+      "value": "2030-08-21",
+      "evidence": [
+       "o2"
+      ]
+     }
+    ],
+    "rejected": []
+   }
+  },
+  {
+   "seq": 13,
+   "at": 1798036863.625,
+   "pid": 1542,
+   "type": "date_question",
+   "field": "hearing",
+   "value": "2030-08-21",
+   "what_happens": "The matter will come up on 2030-08-21.",
+   "status": "something_else"
+  },
+  {
+   "seq": 14,
+   "at": 1798036863.625,
+   "pid": 1542,
+   "type": "check",
+   "field": "hearing",
+   "value": "2030-08-21",
+   "evidence": [
+    "o2"
+   ],
+   "problem": "the cited sentence is about something else; look for a source on this exact subject"
+  },
+  {
+   "seq": 15,
+   "at": 1798036880.453,
+   "pid": 1542,
+   "type": "date_question",
+   "field": "hearing",
+   "value": "2030-08-30",
+   "what_happens": "Matter to come up on 2030-08-21; interim order continues until 2030-08-30.",
+   "status": "something_else"
+  },
+  {
+   "seq": 16,
+   "at": 1798036893.747,
+   "pid": 1542,
+   "type": "date_question",
+   "field": "hearing",
+   "value": "2030-08-02",
+   "what_happens": "Commissioner visits the godown on 2030-08-02.",
+   "status": "something_else"
+  },
+  {
+   "seq": 17,
+   "at": 1798036893.748,
+   "pid": 1542,
+   "type": "repair",
+   "problems": [
+    [
+     "!1",
+     "hearing=2030-08-21: the cited sentence is about something else; look for a source on this exact subject"
+    ]
+   ]
+  },
+  {
+   "seq": 18,
+   "at": 1798036893.75,
+   "pid": 1542,
+   "type": "task_started",
+   "task": "!1",
+   "title": "Find the next court hearing date",
+   "needs": []
+  },
+  {
+   "seq": 19,
+   "at": 1798036908.304,
+   "pid": 1542,
+   "type": "task_done",
+   "task": "!1",
+   "title": "Find the next court hearing date",
+   "result": {
+    "asked": [
+     "hearing"
+    ],
+    "facts": [
+     {
+      "field": "hearing",
+      "value": "2030-08-02",
+      "evidence": [
+       "o1"
+      ]
+     }
+    ],
+    "rejected": [
+     {
+      "id": "o2",
+      "reason": "the cited sentence is about something else; look for a source on this exact subject"
+     }
+    ]
+   }
+  },
+  {
+   "seq": 20,
+   "at": 1798036908.306,
+   "pid": 1542,
+   "type": "check",
+   "field": "hearing",
+   "value": "2030-08-02",
+   "evidence": [
+    "o1"
+   ],
+   "problem": "the cited sentence is about something else; look for a source on this exact subject"
+  },
+  {
+   "seq": 21,
+   "at": 1798036908.308,
+   "pid": 1542,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 22,
+   "at": 1798036908.309,
+   "pid": 1542,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "ok",
+   "output": {
+    "task": [],
+    "calendar": [],
+    "outbox": [],
+    "approval": [],
+    "receipts": []
+   }
+  }
+ ],
+ "restarts": 0,
+ "error": null,
+ "usage": {
+  "model_calls": 6,
+  "input_tokens": 1870,
+  "output_tokens": 278,
+  "model_seconds": 98.21,
+  "tool_calls": 3,
+  "model": "gemma4-e2b",
+  "elapsed_seconds": 99.07,
+  "cost": null,
+  "cost_note": "local model, no API spend; see model_seconds for compute"
+ }
+}

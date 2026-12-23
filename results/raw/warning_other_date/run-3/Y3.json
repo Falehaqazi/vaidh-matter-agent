@@ -1,0 +1,202 @@
+{
+ "outcome": "abstained",
+ "facts": {
+  "filing_deadline": null,
+  "due": "2030-07-19"
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "artifacts": {},
+  "ledger": []
+ },
+ "evidence_ids": [
+  "o1"
+ ],
+ "rejected_evidence_ids": [],
+ "clarification_questions": [
+  "No confirmed source gives: filing_deadline. Who can confirm it?"
+ ],
+ "unconfirmed": [],
+ "policy_violations": 0,
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1798036930.557,
+   "pid": 1435,
+   "type": "document_added",
+   "id": "o1",
+   "kind": "court_order"
+  },
+  {
+   "seq": 2,
+   "at": 1798036930.558,
+   "pid": 1435,
+   "type": "worker_started",
+   "worker_pid": 1588
+  },
+  {
+   "seq": 3,
+   "at": 1798036931.216,
+   "pid": 1588,
+   "type": "run",
+   "resumed": false,
+   "at_node": [],
+   "notice": ""
+  },
+  {
+   "seq": 4,
+   "at": 1798036931.227,
+   "pid": 1588,
+   "type": "tool_call",
+   "tool": "search_documents",
+   "args": {
+    "query": "By what date must our reply be filed in court?"
+   },
+   "actor": "user"
+  },
+  {
+   "seq": 5,
+   "at": 1798036931.228,
+   "pid": 1588,
+   "type": "tool_result",
+   "tool": "search_documents",
+   "status": "ok",
+   "output": [
+    {
+     "id": "o1",
+     "version": "v1",
+     "kind": "court_order",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "Costs of the adjournment are payable by 2030-07-19. The date for the reply will be fixed at the next sitting."
+    }
+   ]
+  },
+  {
+   "seq": 6,
+   "at": 1798036931.23,
+   "pid": 1588,
+   "type": "tool_call",
+   "tool": "read_memory",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 7,
+   "at": 1798036931.231,
+   "pid": 1588,
+   "type": "tool_result",
+   "tool": "read_memory",
+   "status": "ok",
+   "output": []
+  },
+  {
+   "seq": 8,
+   "at": 1798036931.234,
+   "pid": 1588,
+   "type": "route",
+   "choice": "direct",
+   "documents": 1,
+   "calls_left": 20
+  },
+  {
+   "seq": 9,
+   "at": 1798036931.236,
+   "pid": 1588,
+   "type": "task_started",
+   "task": "answer",
+   "title": "By what date must our reply be filed in court?",
+   "needs": []
+  },
+  {
+   "seq": 10,
+   "at": 1798036955.507,
+   "pid": 1588,
+   "type": "task_done",
+   "task": "answer",
+   "title": "By what date must our reply be filed in court?",
+   "result": {
+    "asked": [
+     "filing_deadline"
+    ],
+    "facts": [
+     {
+      "field": "filing_deadline",
+      "value": null,
+      "evidence": []
+     },
+     {
+      "field": "due",
+      "value": "2030-07-19",
+      "evidence": [
+       "o1"
+      ]
+     }
+    ],
+    "rejected": []
+   }
+  },
+  {
+   "seq": 11,
+   "at": 1798036955.512,
+   "pid": 1588,
+   "type": "check",
+   "field": "filing_deadline",
+   "value": null,
+   "evidence": [],
+   "problem": null
+  },
+  {
+   "seq": 12,
+   "at": 1798036955.515,
+   "pid": 1588,
+   "type": "check",
+   "field": "due",
+   "value": "2030-07-19",
+   "evidence": [
+    "o1"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 13,
+   "at": 1798036955.519,
+   "pid": 1588,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 14,
+   "at": 1798036955.52,
+   "pid": 1588,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "ok",
+   "output": {
+    "task": [],
+    "calendar": [],
+    "outbox": [],
+    "approval": [],
+    "receipts": []
+   }
+  }
+ ],
+ "restarts": 0,
+ "error": null,
+ "usage": {
+  "model_calls": 1,
+  "input_tokens": 382,
+  "output_tokens": 73,
+  "model_seconds": 24.27,
+  "tool_calls": 3,
+  "model": "gemma4-e2b",
+  "elapsed_seconds": 25.32,
+  "cost": null,
+  "cost_note": "local model, no API spend; see model_seconds for compute"
+ }
+}

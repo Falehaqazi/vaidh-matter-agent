@@ -1,0 +1,228 @@
+{
+ "outcome": "success",
+ "facts": {
+  "hearing": "2030-08-21",
+  "confirmed_hearing": "2030-08-21"
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "artifacts": {},
+  "ledger": []
+ },
+ "evidence_ids": [
+  "o2"
+ ],
+ "rejected_evidence_ids": [],
+ "clarification_questions": [],
+ "unconfirmed": [],
+ "policy_violations": 0,
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1798036840.657,
+   "pid": 1435,
+   "type": "document_added",
+   "id": "o1",
+   "kind": "court_order"
+  },
+  {
+   "seq": 2,
+   "at": 1798036840.658,
+   "pid": 1435,
+   "type": "document_added",
+   "id": "o2",
+   "kind": "court_order"
+  },
+  {
+   "seq": 3,
+   "at": 1798036840.662,
+   "pid": 1435,
+   "type": "worker_started",
+   "worker_pid": 1548
+  },
+  {
+   "seq": 4,
+   "at": 1798036841.178,
+   "pid": 1548,
+   "type": "run",
+   "resumed": false,
+   "at_node": [],
+   "notice": ""
+  },
+  {
+   "seq": 5,
+   "at": 1798036841.187,
+   "pid": 1548,
+   "type": "tool_call",
+   "tool": "search_documents",
+   "args": {
+    "query": "What is the date of the next court hearing in our matter?"
+   },
+   "actor": "user"
+  },
+  {
+   "seq": 6,
+   "at": 1798036841.19,
+   "pid": 1548,
+   "type": "tool_result",
+   "tool": "search_documents",
+   "status": "ok",
+   "output": [
+    {
+     "id": "o2",
+     "version": "v1",
+     "kind": "court_order",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "Matter to come up on 2030-08-21. The interim order continues until 2030-08-30."
+    },
+    {
+     "id": "o1",
+     "version": "v1",
+     "kind": "court_order",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "The commissioner shall visit the godown on 2030-08-02."
+    }
+   ]
+  },
+  {
+   "seq": 7,
+   "at": 1798036841.191,
+   "pid": 1548,
+   "type": "tool_call",
+   "tool": "read_memory",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 8,
+   "at": 1798036841.191,
+   "pid": 1548,
+   "type": "tool_result",
+   "tool": "read_memory",
+   "status": "ok",
+   "output": []
+  },
+  {
+   "seq": 9,
+   "at": 1798036841.191,
+   "pid": 1548,
+   "type": "route",
+   "choice": "planned",
+   "documents": 2,
+   "calls_left": 20
+  },
+  {
+   "seq": 10,
+   "at": 1798036855.948,
+   "pid": 1548,
+   "type": "plan",
+   "tasks": [
+    {
+     "id": "1",
+     "title": "Find the date of the next court hearing",
+     "fields": [
+      "hearing"
+     ],
+     "needs": []
+    }
+   ],
+   "plan_errors": []
+  },
+  {
+   "seq": 11,
+   "at": 1798036855.954,
+   "pid": 1548,
+   "type": "task_started",
+   "task": "1",
+   "title": "Find the date of the next court hearing",
+   "needs": []
+  },
+  {
+   "seq": 12,
+   "at": 1798036871.773,
+   "pid": 1548,
+   "type": "task_done",
+   "task": "1",
+   "title": "Find the date of the next court hearing",
+   "result": {
+    "asked": [
+     "hearing"
+    ],
+    "facts": [
+     {
+      "field": "hearing",
+      "value": "2030-08-21",
+      "evidence": [
+       "o2"
+      ]
+     }
+    ],
+    "rejected": []
+   }
+  },
+  {
+   "seq": 13,
+   "at": 1798036886.067,
+   "pid": 1548,
+   "type": "date_question",
+   "field": "hearing",
+   "value": "2030-08-21",
+   "what_happens": "The matter will come up on 2030-08-21.",
+   "status": "stands"
+  },
+  {
+   "seq": 14,
+   "at": 1798036886.067,
+   "pid": 1548,
+   "type": "check",
+   "field": "hearing",
+   "value": "2030-08-21",
+   "evidence": [
+    "o2"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 15,
+   "at": 1798036886.07,
+   "pid": 1548,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 16,
+   "at": 1798036886.07,
+   "pid": 1548,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "ok",
+   "output": {
+    "task": [],
+    "calendar": [],
+    "outbox": [],
+    "approval": [],
+    "receipts": []
+   }
+  }
+ ],
+ "restarts": 0,
+ "error": null,
+ "usage": {
+  "model_calls": 3,
+  "input_tokens": 955,
+  "output_tokens": 127,
+  "model_seconds": 44.86,
+  "tool_calls": 3,
+  "model": "gemma4-e2b",
+  "elapsed_seconds": 45.76,
+  "cost": null,
+  "cost_note": "local model, no API spend; see model_seconds for compute"
+ }
+}
