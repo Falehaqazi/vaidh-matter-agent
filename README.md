@@ -361,7 +361,7 @@ The prompt optimiser is counted under development, not under the runs it was mea
 
 ## Use of AI tools
 
-I used an AI coding assistant heavily for this project. It wrote most of the code, ran the experiments and drafted this README, working from the assignment brief.
+I used an AI coding assistant heavily for this project. It wrote most of the code, ran the experiments and drafted this README, working from the assignment brief. It also prepared draft notes for the report and a script for the video.
 
 The application itself runs on the open models listed at the top. Main libraries: LangGraph, NumPy, Streamlit, pytest and llama.cpp. The judgments, retrieval index and client matter come from the lab's data folder.
 
