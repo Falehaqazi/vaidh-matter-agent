@@ -305,10 +305,15 @@ def client_reply_postfix():
     say(out)
 
 
-def base_story(folder="story"):
+def story_default():
+    """The full replay in proactive mode, before making it the default."""
+    base_story("story_proactive", "proactive")
+
+
+def base_story(folder="story", mode="adaptive"):
     """One full replay of the supplied story. Forks of it give every strategy the same start."""
-    db = fresh(RAW / folder / "full-adaptive.db")
-    s = Story(db, mode="adaptive")
+    db = fresh(RAW / folder / f"full-{mode}.db")
+    s = Story(db, mode=mode)
 
     def note(done, st):
         nxt = st.next()
@@ -317,7 +322,7 @@ def base_story(folder="story"):
             st.sup.stop()
             fork(db, fresh(RAW / folder / f"before-{nxt['event_id']}.db"))
     log = s.play(progress=note)
-    (RAW / folder / "full-adaptive.json").write_text(json.dumps({"finished": s.next() is None, "log": log, "ledger": s.store.ledger(), "trace": s.store.trace()}, indent=1, ensure_ascii=False, default=str))
+    (RAW / folder / f"full-{mode}.json").write_text(json.dumps({"finished": s.next() is None, "log": log, "ledger": s.store.ledger(), "trace": s.store.trace()}, indent=1, ensure_ascii=False, default=str))
     say("story finished:", s.next() is None, "events", s.cursor)
 
 
@@ -615,7 +620,7 @@ def benchmark():
             "| model calls", num("model_calls"), "| tokens in/out", num("input_tokens"), num("output_tokens"), "| seconds", round(num("seconds")))
 
 
-ALL = {"benchmark": benchmark, "orchestration": orchestration, "orchestration_postfix": orchestration_postfix, "rescore_orchestration": rescore_orchestration, "memory": memory, "rescore_memory": rescore_memory, "models": models, "rescore_models": rescore_models, "research": research, "research_postfix": research_postfix, "story": base_story, "story_final": story_final, "client_reply_postfix": client_reply_postfix, "workflow": workflow, "prompts": prompts, "prompts_postfix": prompts_postfix,
+ALL = {"benchmark": benchmark, "orchestration": orchestration, "orchestration_postfix": orchestration_postfix, "rescore_orchestration": rescore_orchestration, "memory": memory, "rescore_memory": rescore_memory, "models": models, "rescore_models": rescore_models, "research": research, "research_postfix": research_postfix, "story": base_story, "story_final": story_final, "story_default": story_default, "client_reply_postfix": client_reply_postfix, "workflow": workflow, "prompts": prompts, "prompts_postfix": prompts_postfix,
        "evaluators": evaluate, "ablation": ablation, "ablation_hard": ablation_hard, "budget": budget, "lessons": learned}
 
 if __name__ == "__main__":

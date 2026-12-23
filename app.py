@@ -29,7 +29,7 @@ with st.sidebar:
     st.title("Matter workspace")
     which = st.selectbox("Matter", ["Aster v Horizon (supplied)", "Nila Textiles (custom)"])
     folder = None if which.startswith("Aster") else str(config.ROOT / "cases" / "story2")
-    mode = st.radio("Workflow", ["adaptive", "proactive", "reactive"], help="What happens when a document arrives and nobody has asked for anything")
+    mode = st.radio("Workflow", ["proactive", "adaptive", "reactive"], help="What happens when a document arrives and nobody has asked for anything")
     run = st.text_input("Run name", "demo", help="Same name resumes the saved run. A new name starts clean.")
     story = open_story(f"{run}-{'a' if folder is None else 'n'}", folder, mode)
     store = story.store

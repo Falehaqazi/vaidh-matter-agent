@@ -21,7 +21,7 @@ def kind_of(d):
 
 
 class Story:
-    def __init__(self, db, folder=None, mode="adaptive", **settings):
+    def __init__(self, db, folder=None, mode="proactive", **settings):
         self.dir = Path(folder or config.DATA / "story")
         load = lambda n: [json.loads(l) for l in (self.dir / n).read_text().splitlines() if l.strip()]
         self.requests = {r["request_id"]: r for r in load("requests.jsonl")}
