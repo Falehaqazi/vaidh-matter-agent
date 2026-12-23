@@ -327,20 +327,19 @@ class Agent:
 def unconfirmed(field, fact, docs):
     """A refused date the reader may still want to see, always apart from the facts.
 
-    Only a date that stands in a current source, refused for its wording or for coming from an informal message.
-    An invented date or one from a replaced source stays hidden. The sentence is shown too, so a "not" in it is visible.
+    Only a date that stands in a current formal source and was refused for its wording. An invented date, one from a
+    replaced source and one from an informal message stay hidden. The sentence is shown too, so a "not" in it is visible.
     """
-    if field not in DATES or fact.get("problem") not in (OFF_TOPIC, INFORMAL):
+    if field not in DATES or fact.get("problem") != OFF_TOPIC:
         return []
     out = []
     for e in fact["evidence"]:
         d = docs.get(e)
         line = next((x for x in re.split(r"(?<=[.;])\s+", d["text"]) if fact["refused"] in x), None) if d else None
-        if line is None or d["superseded_by"]:
+        if line is None or d["superseded_by"] or d["authority"] < 2:
             continue
-        why = "only an informal message says so" if fact["problem"] == INFORMAL else f"the sentence does not clearly speak of the {field.replace('_', ' ')}"
         out.append({"field": field, "value": fact["refused"], "source": e, "sentence": line.strip(),
-                    "warning": f"NOT CONFIRMED: {fact['refused']} appears in {e}, but {why}. Check the source: \"{line.strip()}\""})
+                    "warning": f"NOT CONFIRMED: {fact['refused']} appears in {e}, but the sentence does not clearly speak of the {field.replace('_', ' ')}. Check the source: \"{line.strip()}\""})
     return out
 
 

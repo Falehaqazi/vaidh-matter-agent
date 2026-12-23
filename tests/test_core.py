@@ -170,12 +170,13 @@ def test_client_is_told_only_about_their_own_commitments(store):
 
 
 def test_refused_date_is_shown_only_with_a_warning():
-    docs = {"o1": {"text": "Case called. The matter will not be taken up on 2030-03-10.", "superseded_by": None},
-            "o2": {"text": "The matter shall be taken up on 2030-04-02.", "superseded_by": "o3"}}
+    docs = {"o1": {"text": "Case called. The matter will not be taken up on 2030-03-10.", "superseded_by": None, "authority": 3},
+            "e1": {"text": "Is the matter taken up on 2030-03-10?", "superseded_by": None, "authority": 1},
+            "o2": {"text": "The matter shall be taken up on 2030-04-02.", "superseded_by": "o3", "authority": 3}}
     fact = lambda why, source="o1", date="2030-03-10": {"value": None, "refused": date, "problem": why, "evidence": [source]}
-    for why in (OFF_TOPIC, INFORMAL):
-        (u,) = unconfirmed("hearing", fact(why), docs)
-        assert u["warning"].startswith("NOT CONFIRMED") and "will not be taken up" in u["warning"]
+    (u,) = unconfirmed("hearing", fact(OFF_TOPIC), docs)
+    assert u["warning"].startswith("NOT CONFIRMED") and "will not be taken up" in u["warning"]
+    assert unconfirmed("hearing", fact(INFORMAL, "e1"), docs) == [] and unconfirmed("hearing", fact(OFF_TOPIC, "e1"), docs) == []
     assert unconfirmed("hearing", fact("value does not appear in the cited source"), docs) == []
     assert unconfirmed("hearing", fact("cited source has been superseded by ['o3']", "o2", "2030-04-02"), docs) == []
     assert unconfirmed("hearing", fact(OFF_TOPIC, "o2", "2030-04-02"), docs) == []

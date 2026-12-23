@@ -140,7 +140,7 @@ Three things to know before trusting this table:
 - **It is not a first try.** An early development pass scored 8 of 12. The first official pass scored 11 of 12: C06 failed because the agent picked the same wrong source twice. I changed the retry and ran everything again. The common cases are therefore development cases, not unseen ones. The first pass is kept in `results/first_pass/`.
 - **My first baseline was unfair.** I stopped it at 14 steps although it had a budget of 20, so it never got its last-turn warning. That version passed 4 of 12. The table uses the corrected one.
 - **The checker can pass a bad run.** The baseline saved the same C10 reminder six times and still got PASS, because the checker does not count writes. My tables do.
-- **It still holds on the final code.** After the last code changes I ran the 12 cases once more: 12 of 12 (`results/raw/final_check/`).
+- **It still holds on the final code.** After the main code changes I ran the 12 cases once more: 12 of 12 (`results/raw/final_check/`). A later change, showing refused dates with a warning, was followed by another full pass, again 12 of 12.
 
 ### Task 1: ways to organise a request
 
@@ -288,9 +288,19 @@ The check does not make the model right. In D2 it only turned a wrong date into 
 
 - **Five of seven predictions were right, and the two that mattered most were wrong.** The model understood both cancelled hearings by itself and gave no date.
 - The gap in the check is still real. Given the cancelled date directly, the check accepts it. Here the model never offered it one, so on this point the system depends on the model.
-- **A harder follow-up was handled too.** The date was put in one order and the cancellation in a second one, which never says that it replaces the first. The prediction, again committed first, was a wrong date in one of three cases. All 18 runs were right, with and without the check (`meaning_followup`). So this experiment did not find a cancelled date that fools the model. In X2 above, one did get through without the check, with a different prompt and three documents.
+- **A harder follow-up was handled too.** The date was put in one order and the cancellation in a second one, which never says that it replaces the first. The prediction, again committed first, was a wrong date in one of three cases. All 18 runs were right, with and without the check (`meaning_followup`). So these ten cases did not find a cancelled date that fools the model. The next test did.
 - On the first seven cases the check did only harm: it refused one correct date, because "taken up" is not among its words for a hearing. The three cases above, where it stopped wrong values, are the reason it stays on. A refused date sends a person to look at the order, and a wrong one can mean a missed hearing.
 - "Taken up" was not added to the word list. That would fix this sentence and not the next one. A better check would ask the model a second, narrow question about whether the date still stands. That has not been built or tested.
+
+**Refused dates are now shown with a warning.** "Taken up on 2 April" was a correct date that the reader never saw. A refused date now appears next to the answer, marked NOT CONFIRMED, together with the sentence it came from. It never enters the facts. This is in the output of `agent.py`, the agent for single cases. The client matter workspace works differently and does not have it. Ten cases, three runs each, predictions committed first (`warning`):
+
+- **No refused date was stated as a fact in any of the 30 runs.** The date replaced by a later order stayed hidden in every run.
+- "Taken up on 2 April" is now shown, as intended.
+- **"The matter will not be taken up on 10 March" was a wrong prediction.** The model missed the "not" and offered 10 March in all three runs. The check refused it. So the check does protect against some of the model's misreadings, though here only because "taken up" is not on its list. The reader now sees the date with the warning and the full sentence, "not" included.
+- Two dates that should have been shown were not. After the first refusal the model gave a different answer, and only the last refusal is shown.
+- In D2 it showed a wrong filing deadline from an email, nine days after the real one. After that, only dates from formal sources such as court orders are shown. In the rerun of four cases (`warning_postfix`) the email date stayed hidden and the other results did not change.
+
+What remains: a cancelled date in a sentence with the word "hearing" still passes the check if the model ever offers it.
 
 Two more things were switched off in the R01 and R02 research. Following citations found the linked authorities, but the count of reference passages stayed at 3 of 6 without it. With the `metadata` profile in place of `plain`, R01 dropped from 3 of 6 to 2 of 6.
 
@@ -359,10 +369,10 @@ Model use in the saved runs, all on the same 4 CPU cores. Nothing was paid for.
 | Common cases, first pass (development) | 190 | 137,840 | 7,697 | 23 |
 | Story replays | 199 | 108,731 | 19,483 | 62 |
 | Comparisons for Tasks 1 to 4 | 301 | 200,060 | 28,101 | 76 |
-| Task 5: prompts (final cases), evaluators, ablation, budget | 221 | 82,531 | 15,028 | 45 |
+| Task 5: prompts (final cases), evaluators, ablation, budget | 315 | 117,608 | 22,309 | 61 |
 | Prompt tuning (development) | 71 | 23,380 | 7,313 | 19 |
 | Reruns after a fix (development) | 116 | 95,428 | 7,478 | 25 |
-| **Total** | **1336** | **834,240** | **94,821** | **279** |
+| **Total** | **1430** | **869,317** | **102,102** | **295** |
 
 The prompt optimiser is counted under development, not under the runs it was meant to improve. Runs that I threw away while writing the code, before results were kept, are not in this table, so the true development cost is higher.
 
@@ -370,7 +380,7 @@ The prompt optimiser is counted under development, not under the runs it was mea
 
 - **Legal reasoning is weak.** The best strategy found half the reference passages on R01 and almost none on R02. A lawyer has to check everything.
 - **Written summaries can twist a fact.** In the final replay the brief says the claimant "demands a no-dues certificate". The petition says the certificate was demanded *from* the claimant. The code checks dates, amounts and sources, not who did what to whom. A person has to read the brief against the file.
-- **The value check matches words.** It looks for expected words near a value ("hearing", "file"). A document that uses other words will be refused, as X4 and the "taken up" case showed. It also accepts a cancelled date, and only the model's reading stops that. It is tuned to English text of this kind.
+- **The value check matches words.** It looks for expected words near a value ("hearing", "file"). A document that uses other words will be refused, as X4 and the "taken up" case showed. It also accepts a cancelled date, and only the model's reading stops that. The model can miss a "not", as the "will not be taken up" case showed. It is tuned to English text of this kind.
 - **No real query encoder.** The saved bge-m3 vectors need the bge-m3 model to encode a new query, and I could not download it. I search with BM25 first and then use the vectors of the best hits. `VAIDH_BGE_M3=1` switches the real encoder on, but **that path has never been run**.
 - **Small samples.** Most cells are one run. C10 and C12 were repeated three times and the crash runs five.
 - **Not perfectly repeatable.** Temperature 0 and a fixed seed do not give identical replies every time on this server. The same request (adaptive, one tool down) took 3 calls in one experiment and 2 in another.
@@ -401,6 +411,8 @@ I set what this project had to be, the rules it was built under and the standard
 | Review calls | 10 | 5 |
 
 I chose proactive, because in legal work a missed action usually costs more than an extra suggestion to dismiss. I accepted about twice the review calls for that.
+
+**Product decision: show a refused date with a warning.** When the case agent (`agent.py`) refuses a date from a court order, its output now shows it marked NOT CONFIRMED, with the sentence it came from. The assistant recommended this over keeping the date hidden, and I accepted, on the condition that it was good for the project. It was tested on that condition: no refused date was ever stated as a fact. One weakness turned up, a wrong deadline from an email, so only dates from formal sources are shown.
 
 **Disclosure.** I decided that this README should state the AI help plainly.
 

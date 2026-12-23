@@ -1,8 +1,10 @@
 """Showing a refused date with a warning: does it help, and can the date ever pass as confirmed?
 The predictions in labels/warning_predictions.json were committed before the first run. Three runs per case.
 
-python -m experiments.warning
+python -m experiments.warning                # all cases
+python -m experiments.warning postfix M5 W1 W2 D2   # after limiting it to formal sources
 """
+import sys
 from concurrent.futures import ThreadPoolExecutor
 
 from vaidh.agent import PROMPTS
@@ -11,8 +13,9 @@ from .common import Table, cases, label
 from .run import solve
 
 
-def main(trials=3):
-    t, plan = Table("warning", "Task 5", "Q10"), label("warning_predictions.json")["cases"]
+def main(part="", *only, trials=3):
+    t, plan = Table("warning" + (f"_{part}" if part else ""), "Task 5", "Q10"), label("warning_predictions.json")["cases"]
+    plan = {k: p for k, p in plan.items() if not only or k in only}
     pool = {k: c for f in ("warning_cases", "meaning_cases", "meaning_followup_cases", "final_cases", "dev_cases") for k, c in cases(f"{f}.json").items()}
     prompt_of = lambda i: "static" if i in ("X2", "D2") else "manual"  # the prompts of the earlier test, where the check fired
     todo = [(i, n) for i in plan for n in range(1, trials + 1)]
@@ -33,4 +36,4 @@ def main(trials=3):
 
 
 if __name__ == "__main__":
-    main()
+    main(*sys.argv[1:])

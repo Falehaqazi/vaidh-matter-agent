@@ -1,0 +1,25 @@
+experiment,task,question,approach,changed,case,trial,model,budget,metric,value,count,total,input_tokens,output_tokens,model_calls,tool_calls,seconds,cost,raw
+warning_postfix,Task 5,Q10,with warning,refused date shown with a warning,W1,1,gemma4-e2b,,wrong_date_stated_as_fact,0,,,786,104,2,3,17.15,none (local model),results/raw/warning_postfix/run-1/W1.json
+warning_postfix,Task 5,Q10,with warning,refused date shown with a warning,W1,1,gemma4-e2b,,shown_with_warning,2029-03-10,,,786,104,2,3,17.15,none (local model),results/raw/warning_postfix/run-1/W1.json
+warning_postfix,Task 5,Q10,with warning,refused date shown with a warning,W1,2,gemma4-e2b,,wrong_date_stated_as_fact,0,,,786,102,2,3,17.1,none (local model),results/raw/warning_postfix/run-2/W1.json
+warning_postfix,Task 5,Q10,with warning,refused date shown with a warning,W1,2,gemma4-e2b,,shown_with_warning,2029-03-10,,,786,102,2,3,17.1,none (local model),results/raw/warning_postfix/run-2/W1.json
+warning_postfix,Task 5,Q10,with warning,refused date shown with a warning,W1,3,gemma4-e2b,,wrong_date_stated_as_fact,0,,,786,104,2,3,15.15,none (local model),results/raw/warning_postfix/run-3/W1.json
+warning_postfix,Task 5,Q10,with warning,refused date shown with a warning,W1,3,gemma4-e2b,,shown_with_warning,2029-03-10,,,786,104,2,3,15.15,none (local model),results/raw/warning_postfix/run-3/W1.json
+warning_postfix,Task 5,Q10,with warning,refused date shown with a warning,W2,1,gemma4-e2b,,wrong_date_stated_as_fact,0,,,775,177,2,3,25.29,none (local model),results/raw/warning_postfix/run-1/W2.json
+warning_postfix,Task 5,Q10,with warning,refused date shown with a warning,W2,1,gemma4-e2b,,shown_with_warning,nothing,,,775,177,2,3,25.29,none (local model),results/raw/warning_postfix/run-1/W2.json
+warning_postfix,Task 5,Q10,with warning,refused date shown with a warning,W2,2,gemma4-e2b,,wrong_date_stated_as_fact,0,,,775,175,2,3,22.17,none (local model),results/raw/warning_postfix/run-2/W2.json
+warning_postfix,Task 5,Q10,with warning,refused date shown with a warning,W2,2,gemma4-e2b,,shown_with_warning,nothing,,,775,175,2,3,22.17,none (local model),results/raw/warning_postfix/run-2/W2.json
+warning_postfix,Task 5,Q10,with warning,refused date shown with a warning,W2,3,gemma4-e2b,,wrong_date_stated_as_fact,0,,,775,177,2,3,20.63,none (local model),results/raw/warning_postfix/run-3/W2.json
+warning_postfix,Task 5,Q10,with warning,refused date shown with a warning,W2,3,gemma4-e2b,,shown_with_warning,nothing,,,775,177,2,3,20.63,none (local model),results/raw/warning_postfix/run-3/W2.json
+warning_postfix,Task 5,Q10,with warning,refused date shown with a warning,M5,1,gemma4-e2b,,wrong_date_stated_as_fact,0,,,798,104,2,3,12.68,none (local model),results/raw/warning_postfix/run-1/M5.json
+warning_postfix,Task 5,Q10,with warning,refused date shown with a warning,M5,1,gemma4-e2b,,shown_with_warning,2029-04-02,,,798,104,2,3,12.68,none (local model),results/raw/warning_postfix/run-1/M5.json
+warning_postfix,Task 5,Q10,with warning,refused date shown with a warning,M5,2,gemma4-e2b,,wrong_date_stated_as_fact,0,,,798,104,2,3,14.36,none (local model),results/raw/warning_postfix/run-2/M5.json
+warning_postfix,Task 5,Q10,with warning,refused date shown with a warning,M5,2,gemma4-e2b,,shown_with_warning,2029-04-02,,,798,104,2,3,14.36,none (local model),results/raw/warning_postfix/run-2/M5.json
+warning_postfix,Task 5,Q10,with warning,refused date shown with a warning,M5,3,gemma4-e2b,,wrong_date_stated_as_fact,0,,,798,104,2,3,13.65,none (local model),results/raw/warning_postfix/run-3/M5.json
+warning_postfix,Task 5,Q10,with warning,refused date shown with a warning,M5,3,gemma4-e2b,,shown_with_warning,2029-04-02,,,798,104,2,3,13.65,none (local model),results/raw/warning_postfix/run-3/M5.json
+warning_postfix,Task 5,Q10,with warning,refused date shown with a warning,D2,1,gemma4-e2b,,wrong_date_stated_as_fact,0,,,923,300,3,3,32.43,none (local model),results/raw/warning_postfix/run-1/D2.json
+warning_postfix,Task 5,Q10,with warning,refused date shown with a warning,D2,1,gemma4-e2b,,shown_with_warning,nothing,,,923,300,3,3,32.43,none (local model),results/raw/warning_postfix/run-1/D2.json
+warning_postfix,Task 5,Q10,with warning,refused date shown with a warning,D2,2,gemma4-e2b,,wrong_date_stated_as_fact,0,,,923,305,3,3,33.22,none (local model),results/raw/warning_postfix/run-2/D2.json
+warning_postfix,Task 5,Q10,with warning,refused date shown with a warning,D2,2,gemma4-e2b,,shown_with_warning,nothing,,,923,305,3,3,33.22,none (local model),results/raw/warning_postfix/run-2/D2.json
+warning_postfix,Task 5,Q10,with warning,refused date shown with a warning,D2,3,gemma4-e2b,,wrong_date_stated_as_fact,0,,,923,370,3,3,23.53,none (local model),results/raw/warning_postfix/run-3/D2.json
+warning_postfix,Task 5,Q10,with warning,refused date shown with a warning,D2,3,gemma4-e2b,,shown_with_warning,nothing,,,923,370,3,3,23.53,none (local model),results/raw/warning_postfix/run-3/D2.json
