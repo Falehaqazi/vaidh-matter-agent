@@ -56,6 +56,10 @@ python -m experiments.run story            # replay the supplied matter
 python -m experiments.run orchestration    # or memory, models, research, workflow, prompts,
                                            # evaluators, ablation, budget, lessons
 python -m experiments.crash_points mine    # 60 forced kills, about 30 seconds, no model
+python -m experiments.dates dev            # the date question; held_out for the unseen sentences
+python -m experiments.warning after_question W1 W2 W3 M4 M5 M6 N1 N2 X2 D2
+python -m experiments.reading              # how much of 60 other judgments each search setting reads
+python -m experiments.run research_repeats # R01 and R02, three rounds
 ```
 
 `workflow` starts from the saved `story` run and `evaluators` reads the benchmark traces, so run those first. Names ending in `_postfix` rerun one thing after a fix. Names starting with `rescore` only score saved answers again. `models` expects the second model on port 8081.
