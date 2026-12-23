@@ -5,6 +5,7 @@ import pytest
 
 from vaidh import evaluators, fields, lessons, library, optimise, policy
 from vaidh.agent import check_plan
+from vaidh.matter import Matter
 from vaidh.memory import Structured
 from vaidh.store import Store
 from vaidh.tools import Toolbox, ToolError, ToolTimeout
@@ -141,3 +142,28 @@ def test_a_finding_that_repeats_the_question_is_removed(tmp_path):
     inv.said = ["Does a disputed no-dues certificate bar further payment claims?"]
     echo, real = {"claim": "A disputed no-dues certificate may bar further payment claims."}, {"claim": "The certificate was signed under pressure, so the dispute could go to arbitration."}
     assert inv.no_echoes([echo, real]) == [real]
+
+
+def test_subject_check_accepts_time_to_file_but_not_a_cost_deadline():
+    assert not fields.off_subject("filing_deadline", "2030-01-02", "Time to file is extended to 2030-01-02; the rest stands.")
+    assert fields.off_subject("filing_deadline", "2030-01-09", "Reply must be filed by 2030-01-02. Costs are payable by 2030-01-09.")
+
+
+def test_receipt_and_record_are_saved_together(store):
+    doc(store, "o1", "Hearing 2030-01-02.")
+    approve(store)
+    t = Toolbox(store, ACTOR, ALL)
+    real, t._write_effect = t._write_effect, lambda *a: 1 / 0
+    with pytest.raises(ZeroDivisionError):
+        t.call("apply_action", id="ap")
+    assert store.ledger() == [] and store.rows("calendar") == []
+    t._write_effect = real
+    assert t.call("apply_action", id="ap")["status"] == "committed"
+    assert len(store.ledger()) == len(store.rows("calendar")) == 1
+
+
+def test_client_is_told_only_about_their_own_commitments(store):
+    m = Matter(store, {}, None, {**ACTOR, "actor_id": "meera", "allowed_visibility": ["matter_shared"]})
+    work = [{"what": "bank entries", "owner": "meera"}, {"what": "research note", "owner": "arjun"}, {"what": "certificate copy", "owner": None}]
+    seen = m.own_only({"commitments": {"commitments": work}, "hearing": {"room": "3"}})
+    assert [c["what"] for c in seen["commitments"]["commitments"]] == ["bank entries"] and seen["hearing"] == {"room": "3"}

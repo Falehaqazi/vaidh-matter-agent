@@ -20,7 +20,7 @@ def real(folder, system):
     for cid, case in common.items():
         d = folder / f"{cid}-t1"
         db = d / f"{cid}.db"
-        if not db.exists():
+        if not db.exists() or not (d / "result.json").exists():  # a run the checker timed out leaves no result to judge
             continue
         r = json.loads((d / "result.json").read_text())
         run = json.loads(json.dumps(evaluators.freeze(r, case, Store(db)), default=str))

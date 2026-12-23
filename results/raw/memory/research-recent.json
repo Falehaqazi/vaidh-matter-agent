@@ -1,0 +1,30 @@
+{
+ "context": "in full and final settlement. Only a few days thereafter, the admitted amount mentioned in the voucher is paid. The\n\naccord and satisfaction in such a case is not voluntary but under duress, compulsion and coercion. The coercion is subtle, but very much real. The accord' is not by free consent. The arbitration agreement can thus be invoked to refer the disputes to arbitration. (v) A claimant makes a claim for a huge sum, by way of damages. The respondent disputes the claim. The claimant who is keen to have a settlement and avoid litigation, voluntarily reduces the claim and requests for settlement. The respondent agrees and settles the claim and obtains a full and final discharge voucher. Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice. There was no threat, coercion or compulsion by the respondent. Therefore, the accord and satisfaction is binding and valid and there cannot be any subsequent claim or reference to arbitration.\n[sc-d49d61fc4803b680-2:v1] Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...\nEach case, therefore, is required to be considered on its own facts. Further, necessitas non habet legem is an old age maxim which means necessity knows no law. A person may sometimes have to succumb to the pressure of other party to the bargain who is on a stronger position. We may, however, hasten to add that such a case has to be made out and proved before the Arbitrator for obtaining an award.\n[sc-d49d61fc4803b680-3:v1] Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...\nThe fact situation in the present case, would lead to the conclusion that the arbitration agreement subsists because: (i) Disputes as regard final bill arose prior to its acceptance thereof in view the fact that the same was prepared by the respondent but was not agreed upon in its entirety by the appellant herein; (ii) The appellant has not pleaded that upon submission of the final bill by the respondent herein any negotiation or settlement took place as a result whereof the final bill, as prepared by the appellant, was accepted by the respondent unequivocally and without any reservation therefor; (iii) The respondent herein immediately after receiving the payment of the final bill, lodged its protest and reiterated its claims.",
+ "context_tokens": 600,
+ "full_chars": 5200,
+ "answers": [
+  "no",
+  "yes",
+  "no",
+  "Arbitrator",
+  "lodged its protest and reiterated its claims",
+  "null"
+ ],
+ "correct": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  false
+ ],
+ "retained": [
+  "In the insurance judgment's example of a claimant who voluntarily reduced the claim, is the settlement binding? yes or no",
+  "In the example where an admitted amount is withheld until a voucher is signed, is the discharge voluntary? yes or no",
+  "Before whom must a case of pressure be proved to obtain an award?",
+  "In the NTPC case, what did the contractor do immediately after receiving the final bill payment?"
+ ],
+ "stale": [],
+ "memory": [],
+ "trace": []
+}

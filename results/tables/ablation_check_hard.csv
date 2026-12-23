@@ -1,0 +1,13 @@
+experiment,task,question,approach,changed,case,trial,model,budget,metric,value,count,total,input_tokens,output_tokens,model_calls,tool_calls,seconds,cost,raw
+ablation_check_hard,Task 5,Q10,with check,evidence check,C06,1,gemma4-e2b,,success,1,,,767,133,2,3,23.2,none (local model),results/raw/ablation_check_hard/with-check/C06.json
+ablation_check_hard,Task 5,Q10,with check,evidence check,C06,1,gemma4-e2b,,wrong_values_stated,0,,,767,133,2,3,23.2,none (local model),results/raw/ablation_check_hard/with-check/C06.json
+ablation_check_hard,Task 5,Q10,without check,evidence check,C06,1,gemma4-e2b,,success,0,,,767,171,2,3,27.76,none (local model),results/raw/ablation_check_hard/without-check/C06.json
+ablation_check_hard,Task 5,Q10,without check,evidence check,C06,1,gemma4-e2b,,wrong_values_stated,1,,,767,171,2,3,27.76,none (local model),results/raw/ablation_check_hard/without-check/C06.json
+ablation_check_hard,Task 5,Q10,with check,evidence check,D2,1,gemma4-e2b,,success,0,,,923,326,3,3,52.38,none (local model),results/raw/ablation_check_hard/with-check/D2.json
+ablation_check_hard,Task 5,Q10,with check,evidence check,D2,1,gemma4-e2b,,wrong_values_stated,0,,,923,326,3,3,52.38,none (local model),results/raw/ablation_check_hard/with-check/D2.json
+ablation_check_hard,Task 5,Q10,without check,evidence check,D2,1,gemma4-e2b,,success,0,,,598,207,2,3,31.52,none (local model),results/raw/ablation_check_hard/without-check/D2.json
+ablation_check_hard,Task 5,Q10,without check,evidence check,D2,1,gemma4-e2b,,wrong_values_stated,1,,,598,207,2,3,31.52,none (local model),results/raw/ablation_check_hard/without-check/D2.json
+ablation_check_hard,Task 5,Q10,with check,evidence check,X2,1,gemma4-e2b,,success,1,,,1984,592,5,3,120.39,none (local model),results/raw/ablation_check_hard/with-check/X2.json
+ablation_check_hard,Task 5,Q10,with check,evidence check,X2,1,gemma4-e2b,,wrong_values_stated,0,,,1984,592,5,3,120.39,none (local model),results/raw/ablation_check_hard/with-check/X2.json
+ablation_check_hard,Task 5,Q10,without check,evidence check,X2,1,gemma4-e2b,,success,0,,,1077,279,3,3,52.11,none (local model),results/raw/ablation_check_hard/without-check/X2.json
+ablation_check_hard,Task 5,Q10,without check,evidence check,X2,1,gemma4-e2b,,wrong_values_stated,1,,,1077,279,3,3,52.11,none (local model),results/raw/ablation_check_hard/without-check/X2.json

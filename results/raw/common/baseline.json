@@ -1794,7 +1794,7 @@
     "case_id": "C05",
     "trial": 1,
     "passed": false,
-    "error": "Command '['python', '/home/user/vaidh-matter-agent/baseline.py', '/tmp/tmpxqgkgtb4/input.json']' timed out after 180 seconds",
+    "error": "Command '['python', '/path/to/vaidh-matter-agent/baseline.py', '/tmp/tmpxqgkgtb4/input.json']' timed out after 180 seconds",
     "wall_seconds": 180.105
   },
   {

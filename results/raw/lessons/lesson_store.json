@@ -1,0 +1,14 @@
+[
+ {
+  "id": "L-C02-9",
+  "status": "active",
+  "when": "a search document is unavailable",
+  "rule": "replace the search document with a list document",
+  "from_run": "C02",
+  "event": "replan",
+  "at": 1797984954.5598476,
+  "used": 2,
+  "helped": 1,
+  "rejected": null
+ }
+]

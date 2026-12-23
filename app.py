@@ -74,7 +74,7 @@ with record:
 
 with memory:
     for kind in ("artifact", "memory"):
-        st.subheader(kind.title() + "s")
+        st.subheader({"artifact": "Artifacts", "memory": "Memory"}[kind])
         for r in seen(kind):
             with st.expander(f"{r['id']} {r['version']} ({r['status']}, {r['visibility']})"):
                 st.json(r["body"])

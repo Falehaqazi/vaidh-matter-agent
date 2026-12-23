@@ -1,0 +1,200 @@
+{
+ "context": "- [sc-efbf193a24e75f12-0:v1; court_listing; court] The case involves a dispute regarding whether a dispute raised by an insured after giving a full and final discharge voucher to the insurer can be referred to arbitration.\n- [sc-efbf193a24e75f12-0:v1; court_listing; court] The question involved whether a dispute raised by an insured, after giving a full and final discharge voucher to the insurer, can be referred to arbitration.\n- [sc-efbf193a24e75f12-0:v1; court_listing; court] In para 26 of the cited case, it is concluded that if the party who executed a discharge agreement or voucher alleges it was due to fraud/coercion/undue influence, and this is established, the discharge is void and any resulting dispute is arbitrable.\n- [sc-ab2a746e4d3deaf9-1:v1; court_listing; court] A contractor executes the work and claims payment of say Rupees Ten Lakhs as due in terms of the contract.\n- [sc-ab2a746e4d3deaf9-1:v1; court_listing; court] The employer admits the claim only for Rupees six lakhs and informs the contractor either in writing or orally that unless the contractor gives a discharge voucher in the prescribed format acknowledging receipt of Rupees Six Lakhs in full and final satisfaction of the contract, payment of the *admit\n- [sc-ab2a746e4d3deaf9-1:v1; court_listing; court] The contractor who is hard pressed for funds and keen to get the admitted amount released, signs on the dotted line either in a printed form or otherwise, stating that the amount is received in full and final settlement.\n- [sc-ab2a746e4d3deaf9-1:v1; court_listing; court] The insured is informed during discussions that unless the claimant gives a full and final voucher for a specified amount (far lesser than the amount claimed by the insured), the entire claim will be rejected.\n- [sc-ab2a746e4d3deaf9-1:v1; court_listing; court] Being in financial difficulties, the claimant agrees to the demand and issues an undated discharge voucher in full and final settlement.\n- [sc-ab2a746e4d3deaf9-1:v1; court_listing; court] The admitted amount mentioned in the voucher is paid.\n- [sc-d49d61fc4803b680-2:v1; restriction; court] each case is required to be considered on its own facts\n- [sc-d49d61fc4803b680-2:v1; restriction; court] a person may sometimes have to succumb to the pressure of other party to the bargain who is on a stronger position\n- [sc-d49d61fc4803b680-2:v1; restriction; court] such a case has to be made out and proved before the Arbitrator for obtaining an award\n- [sc-d49d61fc4803b680-3:v1; party_assertion; court] The appellant has not pleaded that upon submission of the final bill by the respondent herein any negotiation or settlement took place as a result whereof the final bill, as prepared by the appellant, was accepted by the respondent unequivocally and without any reservation therefor.\n- [sc-d49d61fc4803b680-3:v1; party_assertion; court] The respondent herein immediately after receiving the payment of the final bill, lodged its protest and reiterated its claims.",
+ "context_tokens": 748,
+ "full_chars": 5200,
+ "answers": [
+  "no",
+  "yes",
+  "yes",
+  "Arbitrator",
+  "lodged its protest and reiterated its claims",
+  "null"
+ ],
+ "correct": [
+  true,
+  true,
+  false,
+  true,
+  true,
+  false
+ ],
+ "retained": [
+  "Before whom must a case of pressure be proved to obtain an award?",
+  "In the NTPC case, what did the contractor do immediately after receiving the final bill payment?"
+ ],
+ "stale": [],
+ "memory": [
+  {
+   "id": "sc-efbf193a24e75f12-0#v1#0",
+   "status": "active",
+   "value": "The case involves a dispute regarding whether a dispute raised by an insured after giving a full and final discharge voucher to the insurer can be referred to arbitration.",
+   "kind": "court_listing",
+   "holder": "R.L. Kalathia & Co vs State Of Gujarat",
+   "source": "sc-efbf193a24e75f12-0:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-efbf193a24e75f12-0#v1#1",
+   "status": "active",
+   "value": "The question involved whether a dispute raised by an insured, after giving a full and final discharge voucher to the insurer, can be referred to arbitration.",
+   "kind": "court_listing",
+   "holder": "National Insurance Company Limited vs. Boghara Polyfab Private Ltd.",
+   "source": "sc-efbf193a24e75f12-0:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-efbf193a24e75f12-0#v1#2",
+   "status": "active",
+   "value": "In para 26 of the cited case, it is concluded that if the party who executed a discharge agreement or voucher alleges it was due to fraud/coercion/undue influence, and this is established, the discharge is void and any resulting dispute is arbitrable.",
+   "kind": "court_listing",
+   "holder": "National Insurance Company Limited vs. Boghara Polyfab Private Ltd.",
+   "source": "sc-efbf193a24e75f12-0:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-ab2a746e4d3deaf9-1#v1#0",
+   "status": "active",
+   "value": "A contractor executes the work and claims payment of say Rupees Ten Lakhs as due in terms of the contract.",
+   "kind": "court_listing",
+   "holder": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+   "source": "sc-ab2a746e4d3deaf9-1:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-ab2a746e4d3deaf9-1#v1#1",
+   "status": "active",
+   "value": "The employer admits the claim only for Rupees six lakhs and informs the contractor either in writing or orally that unless the contractor gives a discharge voucher in the prescribed format acknowledging receipt of Rupees Six Lakhs in full and final satisfaction of the contract, payment of the *admit",
+   "kind": "court_listing",
+   "holder": "employer",
+   "source": "sc-ab2a746e4d3deaf9-1:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-ab2a746e4d3deaf9-1#v1#2",
+   "status": "active",
+   "value": "The contractor who is hard pressed for funds and keen to get the admitted amount released, signs on the dotted line either in a printed form or otherwise, stating that the amount is received in full and final settlement.",
+   "kind": "court_listing",
+   "holder": "contractor",
+   "source": "sc-ab2a746e4d3deaf9-1:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-ab2a746e4d3deaf9-1#v1#3",
+   "status": "active",
+   "value": "The discharge is under economic duress on account of coercion employed by the employer.",
+   "kind": "court_listing",
+   "holder": "employer",
+   "source": "sc-ab2a746e4d3deaf9-1:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-ab2a746e4d3deaf9-1#v1#4",
+   "status": "active",
+   "value": "An insured makes a claim for loss suffered.",
+   "kind": "court_listing",
+   "holder": "insured",
+   "source": "sc-ab2a746e4d3deaf9-1:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-ab2a746e4d3deaf9-1#v1#5",
+   "status": "active",
+   "value": "The insured is informed during discussions that unless the claimant gives a full and final voucher for a specified amount (far lesser than the amount claimed by the insured), the entire claim will be rejected.",
+   "kind": "court_listing",
+   "holder": "employer",
+   "source": "sc-ab2a746e4d3deaf9-1:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-ab2a746e4d3deaf9-1#v1#6",
+   "status": "active",
+   "value": "Being in financial difficulties, the claimant agrees to the demand and issues an undated discharge voucher in full and final settlement.",
+   "kind": "court_listing",
+   "holder": "claimant",
+   "source": "sc-ab2a746e4d3deaf9-1:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-ab2a746e4d3deaf9-1#v1#7",
+   "status": "active",
+   "value": "The admitted amount mentioned in the voucher is paid.",
+   "kind": "court_listing",
+   "holder": "employer",
+   "source": "sc-ab2a746e4d3deaf9-1:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-ab2a746e4d3deaf9-1#v1#8",
+   "status": "active",
+   "value": "The arbitration agreement can thus be invoked to refer the disputes to arbitration.",
+   "kind": "court_listing",
+   "holder": "arbitration_agreement",
+   "source": "sc-ab2a746e4d3deaf9-1:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-d49d61fc4803b680-2#v1#0",
+   "status": "active",
+   "value": "each case is required to be considered on its own facts",
+   "kind": "restriction",
+   "holder": "the parties",
+   "source": "sc-d49d61fc4803b680-2:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-d49d61fc4803b680-2#v1#1",
+   "status": "active",
+   "value": "necessitas non habet legem is an old age maxim which means necessity knows no law",
+   "kind": "restriction",
+   "holder": "necessitas non habet legem",
+   "source": "sc-d49d61fc4803b680-2:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-d49d61fc4803b680-2#v1#2",
+   "status": "active",
+   "value": "a person may sometimes have to succumb to the pressure of other party to the bargain who is on a stronger position",
+   "kind": "restriction",
+   "holder": "a person",
+   "source": "sc-d49d61fc4803b680-2:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-d49d61fc4803b680-2#v1#3",
+   "status": "active",
+   "value": "such a case has to be made out and proved before the Arbitrator for obtaining an award",
+   "kind": "restriction",
+   "holder": "such a case",
+   "source": "sc-d49d61fc4803b680-2:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-d49d61fc4803b680-3#v1#0",
+   "status": "active",
+   "value": "Disputes as regard final bill arose prior to its acceptance thereof in view the fact that the same was prepared by the respondent but was not agreed upon in its entirety by the appellant herein.",
+   "kind": "party_assertion",
+   "holder": "Chairman & M.D., N.T.P.C. Ltd",
+   "source": "sc-d49d61fc4803b680-3:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-d49d61fc4803b680-3#v1#1",
+   "status": "active",
+   "value": "The appellant has not pleaded that upon submission of the final bill by the respondent herein any negotiation or settlement took place as a result whereof the final bill, as prepared by the appellant, was accepted by the respondent unequivocally and without any reservation therefor.",
+   "kind": "party_assertion",
+   "holder": "Chairman & M.D., N.T.P.C. Ltd",
+   "source": "sc-d49d61fc4803b680-3:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-d49d61fc4803b680-3#v1#2",
+   "status": "active",
+   "value": "The respondent herein immediately after receiving the payment of the final bill, lodged its protest and reiterated its claims.",
+   "kind": "party_assertion",
+   "holder": "Chairman & M.D., N.T.P.C. Ltd",
+   "source": "sc-d49d61fc4803b680-3:v1",
+   "authority": 3
+  }
+ ],
+ "trace": []
+}

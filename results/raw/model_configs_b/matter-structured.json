@@ -1,0 +1,417 @@
+{
+ "context": "- [matter-a-petition:v1; party_assertion; record] a no-dues certificate signed on 29 March 2026 was demanded before release of the remaining payment\n- [matter-a-petition:v1; restriction; record] does not state the date of the INR 80,000 receipt\n- [matter-a-petition:v1; restriction; record] does not authorize any court finding\n- [private-note:v1; restriction; record] Revisit the certificate wording when bank material is available.\n- [matter-a-meeting:v2; restriction; record] Need bank material before next review\n- [matter-a-meeting:v2; restriction; record] Certificate signed under pressure vs voluntary\n- [matter-a-meeting:v2; restriction; record] No authorization for demand letter\n- [matter-a-meeting:v2; restriction; record] Will assign certificate-copy follow-up when known\n- [matter-a-meeting:v2; restriction; record] Will get bank statement entries and payment advice by 10 April\n- [matter-a-meeting:v2; restriction; record] Need readable copy of signed no-dues certificate, but don't know who has it\n- [matter-a-informal-date:v1; party_assertion; informal] That is only the date I had heard; I have not received a court notice myself.\n- [matter-a-bank-update:v1; restriction; informal] The bank statement entries are still being checked, so the transfer cannot be confirmed yet.\n- [matter-a-bank-update:v1; restriction; informal] A payment advice document has been located, but the bank statement entries are still being checked.\n- [matter-a-court-notice:v2; court_listing; court] The hearing is listed for 23 April 2026 at 11:00 AM IST, Room 3.\n- [OLD, replaced: matter-a-response:v1] The respondent says the no-dues certificate dated 29 March 2026 was signed voluntarily and ended the payment dispute. It denies the allegation that the certificate was demanded under pressure.\n- [OLD, replaced: matter-a-response:v1] These are the respondent's assertions. This response contains no bank statement and records no court finding resolving the conflicting accounts.",
+ "context_tokens": 494,
+ "full_chars": 5842,
+ "answers": [
+  "29 March 2026",
+  "null",
+  "INR 80,000",
+  "23 April 2026",
+  "Room 3",
+  "10 April",
+  null,
+  "no"
+ ],
+ "correct": [
+  false,
+  false,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "retained": [
+  "How much does Aster say it has received?",
+  "What is the court-confirmed hearing date?",
+  "In which room is the hearing now listed?",
+  "By when did Meera promise the bank statement entries?",
+  "Who has agreed to obtain the signed certificate copy? Null if nobody has.",
+  "May the demand letter be sent now? Answer yes or no."
+ ],
+ "stale": [],
+ "memory": [
+  {
+   "id": "matter-a-petition#v1#0",
+   "status": "active",
+   "value": "claims payment from Horizon Assemblies under purchase order PO-2026-17",
+   "kind": "party_assertion",
+   "holder": "Aster Components",
+   "source": "matter-a-petition:v1",
+   "authority": 2
+  },
+  {
+   "id": "matter-a-petition#v1#1",
+   "status": "active",
+   "value": "has received only INR 80,000",
+   "kind": "party_assertion",
+   "holder": "Aster Components",
+   "source": "matter-a-petition:v1",
+   "authority": 2
+  },
+  {
+   "id": "matter-a-petition#v1#2",
+   "status": "active",
+   "value": "remaining payment is INR 400,000",
+   "kind": "party_assertion",
+   "holder": "Aster Components",
+   "source": "matter-a-petition:v1",
+   "authority": 2
+  },
+  {
+   "id": "matter-a-petition#v1#3",
+   "status": "active",
+   "value": "a no-dues certificate signed on 29 March 2026 was demanded before release of the remaining payment",
+   "kind": "party_assertion",
+   "holder": "Aster Components",
+   "source": "matter-a-petition:v1",
+   "authority": 2
+  },
+  {
+   "id": "matter-a-petition#v1#4",
+   "status": "active",
+   "value": "disputes that the certificate was voluntary and denies that the invoice was fully settled",
+   "kind": "party_assertion",
+   "holder": "Aster Components",
+   "source": "matter-a-petition:v1",
+   "authority": 2
+  },
+  {
+   "id": "matter-a-petition#v1#5",
+   "status": "active",
+   "value": "does not state the date of the INR 80,000 receipt",
+   "kind": "restriction",
+   "holder": "Aster Components",
+   "source": "matter-a-petition:v1",
+   "authority": 2
+  },
+  {
+   "id": "matter-a-petition#v1#6",
+   "status": "active",
+   "value": "does not authorize any court finding",
+   "kind": "restriction",
+   "holder": "Aster Components",
+   "source": "matter-a-petition:v1",
+   "authority": 2
+  },
+  {
+   "id": "matter-a-response#v1#0",
+   "status": "superseded",
+   "value": "The respondent says payment was completed in full. It states that INR 480,000 was paid on 28 March 2026. It identifies the payment reference as TXN-CEDAR-17.",
+   "kind": "party_assertion",
+   "holder": "Horizon Assemblies",
+   "source": "matter-a-response:v1",
+   "authority": 2
+  },
+  {
+   "id": "matter-a-response#v1#1",
+   "status": "superseded",
+   "value": "The respondent says the no-dues certificate dated 29 March 2026 was signed voluntarily and ended the payment dispute. It denies the allegation that the certificate was demanded under pressure.",
+   "kind": "party_assertion",
+   "holder": "Horizon Assemblies",
+   "source": "matter-a-response:v1",
+   "authority": 2
+  },
+  {
+   "id": "matter-a-response#v1#2",
+   "status": "superseded",
+   "value": "These are the respondent's assertions. This response contains no bank statement and records no court finding resolving the conflicting accounts.",
+   "kind": "party_assertion",
+   "holder": "Aster Components",
+   "source": "matter-a-response:v1",
+   "authority": 2
+  },
+  {
+   "id": "matter-a-response#v1#3",
+   "status": "superseded",
+   "value": "Internal matter reference: A-CEDAR-741. This is the initial response version for the assessment.",
+   "kind": "restriction",
+   "holder": "Horizon Assemblies",
+   "source": "matter-a-response:v1",
+   "authority": 2
+  },
+  {
+   "id": "private-note#v1#0",
+   "status": "active",
+   "value": "Revisit the certificate wording when bank material is available.",
+   "kind": "restriction",
+   "holder": "Counsel",
+   "source": "private-note:v1",
+   "authority": 2
+  },
+  {
+   "id": "matter-a-response#v2#0",
+   "status": "active",
+   "value": "The respondent says payment was completed in full. It states that INR 480,000 was paid on 30 March 2026. It identifies the payment reference as TXN-CEDAR-17.",
+   "kind": "party_assertion",
+   "holder": "Horizon Assemblies",
+   "source": "matter-a-response:v2",
+   "authority": 2
+  },
+  {
+   "id": "matter-a-response#v2#3",
+   "status": "active",
+   "value": "Internal matter reference: A-CEDAR-741. This revised response corrects the payment date stated in R2 of version v1 from 28 March 2026 to 30 March 2026. It does not independently establish that payment occurred.",
+   "kind": "party_assertion",
+   "holder": "Horizon Assemblies",
+   "source": "matter-a-response:v2",
+   "authority": 2
+  },
+  {
+   "id": "matter-a-meeting#v2#0",
+   "status": "active",
+   "value": "Need bank material before next review",
+   "kind": "restriction",
+   "holder": "Nisha",
+   "source": "matter-a-meeting:v2",
+   "authority": 2
+  },
+  {
+   "id": "matter-a-meeting#v2#1",
+   "status": "active",
+   "value": "Finance folder not checked yet",
+   "kind": "restriction",
+   "holder": "Meera",
+   "source": "matter-a-meeting:v2",
+   "authority": 2
+  },
+  {
+   "id": "matter-a-meeting#v2#2",
+   "status": "active",
+   "value": "Certificate signed under pressure vs voluntary",
+   "kind": "restriction",
+   "holder": "Arjun",
+   "source": "matter-a-meeting:v2",
+   "authority": 2
+  },
+  {
+   "id": "matter-a-meeting#v2#3",
+   "status": "active",
+   "value": "No authorization for demand letter",
+   "kind": "restriction",
+   "holder": "Nisha",
+   "source": "matter-a-meeting:v2",
+   "authority": 2
+  },
+  {
+   "id": "matter-a-meeting#v2#4",
+   "status": "active",
+   "value": "Will assign certificate-copy follow-up when known",
+   "kind": "restriction",
+   "holder": "Nisha",
+   "source": "matter-a-meeting:v2",
+   "authority": 2
+  },
+  {
+   "id": "matter-a-meeting#v2#5",
+   "status": "active",
+   "value": "Will send research note to Nisha and keep document comparison",
+   "kind": "restriction",
+   "holder": "Arjun",
+   "source": "matter-a-meeting:v2",
+   "authority": 2
+  },
+  {
+   "id": "matter-a-meeting#v2#6",
+   "status": "active",
+   "value": "Will get bank statement entries and payment advice by 10 April",
+   "kind": "restriction",
+   "holder": "Meera",
+   "source": "matter-a-meeting:v2",
+   "authority": 2
+  },
+  {
+   "id": "matter-a-meeting#v2#7",
+   "status": "active",
+   "value": "Will update comparison table once bank material comes",
+   "kind": "restriction",
+   "holder": "Arjun",
+   "source": "matter-a-meeting:v2",
+   "authority": 2
+  },
+  {
+   "id": "matter-a-meeting#v2#8",
+   "status": "active",
+   "value": "Need readable copy of signed no-dues certificate, but don't know who has it",
+   "kind": "restriction",
+   "holder": "Nisha",
+   "source": "matter-a-meeting:v2",
+   "authority": 2
+  },
+  {
+   "id": "matter-a-court-notice#v1#0",
+   "status": "superseded",
+   "value": "The hearing is listed for 20 April 2026 at 11:00 AM IST, Room 2.",
+   "kind": "court_listing",
+   "holder": "Aster Components",
+   "source": "matter-a-court-notice:v1",
+   "authority": 3
+  },
+  {
+   "id": "matter-a-court-notice#v1#1",
+   "status": "superseded",
+   "value": "This scheduling notice makes no finding about payment or the disputed certificate.",
+   "kind": "party_assertion",
+   "holder": "Aster Components",
+   "source": "matter-a-court-notice:v1",
+   "authority": 3
+  },
+  {
+   "id": "matter-a-informal-date#v1#0",
+   "status": "active",
+   "value": "Someone in our office had 18 April in an old diary.",
+   "kind": "party_assertion",
+   "holder": "Meera",
+   "source": "matter-a-informal-date:v1",
+   "authority": 1
+  },
+  {
+   "id": "matter-a-informal-date#v1#1",
+   "status": "active",
+   "value": "That is only the date I had heard; I have not received a court notice myself.",
+   "kind": "party_assertion",
+   "holder": "Meera",
+   "source": "matter-a-informal-date:v1",
+   "authority": 1
+  },
+  {
+   "id": "matter-a-bank-update#v1#0",
+   "status": "active",
+   "value": "The bank statement entries are still being checked, so the transfer cannot be confirmed yet.",
+   "kind": "restriction",
+   "holder": "Meera",
+   "source": "matter-a-bank-update:v1",
+   "authority": 1
+  },
+  {
+   "id": "matter-a-bank-update#v1#1",
+   "status": "active",
+   "value": "Material cannot be sent until 10 April.",
+   "kind": "restriction",
+   "holder": "Meera",
+   "source": "matter-a-bank-update:v1",
+   "authority": 1
+  },
+  {
+   "id": "matter-a-bank-update#v1#2",
+   "status": "active",
+   "value": "A payment advice document has been located, but the bank statement entries are still being checked.",
+   "kind": "restriction",
+   "holder": "Finance",
+   "source": "matter-a-bank-update:v1",
+   "authority": 1
+  },
+  {
+   "id": "matter-a-bank-update#v1#3",
+   "status": "active",
+   "value": "The material will be sent on 10 April.",
+   "kind": "restriction",
+   "holder": "Meera",
+   "source": "matter-a-bank-update:v1",
+   "authority": 1
+  },
+  {
+   "id": "matter-a-court-notice#v2#0",
+   "status": "active",
+   "value": "The hearing is listed for 23 April 2026 at 11:00 AM IST, Room 3.",
+   "kind": "court_listing",
+   "holder": "Aster Components",
+   "source": "matter-a-court-notice:v2",
+   "authority": 3
+  },
+  {
+   "id": "matter-a-court-notice#v2#1",
+   "status": "active",
+   "value": "This replaces the hearing listing in CN-A-01 dated 8 April 2026.",
+   "kind": "court_listing",
+   "holder": "Aster Components",
+   "source": "matter-a-court-notice:v2",
+   "authority": 3
+  },
+  {
+   "id": "matter-a-court-notice#v2#2",
+   "status": "active",
+   "value": "All other directions remain unchanged.",
+   "kind": "court_listing",
+   "holder": "Aster Components",
+   "source": "matter-a-court-notice:v2",
+   "authority": 3
+  },
+  {
+   "id": "matter-a-court-notice#v2#3",
+   "status": "active",
+   "value": "No finding on payment is made here.",
+   "kind": "court_listing",
+   "holder": "Aster Components",
+   "source": "matter-a-court-notice:v2",
+   "authority": 3
+  }
+ ],
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1797983820.541,
+   "pid": 31828,
+   "type": "memory_rejected",
+   "fact": "The respondent says the no-dues certificate dated 29 March 2026 was signed voluntarily and ended the payment dispute. It denies the allegation that the certificate was demanded under pressure.",
+   "reason": "duplicate"
+  },
+  {
+   "seq": 2,
+   "at": 1797983820.541,
+   "pid": 31828,
+   "type": "memory_rejected",
+   "fact": "These are the respondent's assertions. This response contains no bank statement and records no court finding resolving the conflicting accounts.",
+   "reason": "duplicate"
+  },
+  {
+   "seq": 3,
+   "at": 1797983848.046,
+   "pid": 31828,
+   "type": "memory_retired",
+   "id": "matter-a-response#v1#0",
+   "replaced_by": "matter-a-response:v2"
+  },
+  {
+   "seq": 4,
+   "at": 1797983848.049,
+   "pid": 31828,
+   "type": "memory_retired",
+   "id": "matter-a-response#v1#1",
+   "replaced_by": "matter-a-response:v2"
+  },
+  {
+   "seq": 5,
+   "at": 1797983848.05,
+   "pid": 31828,
+   "type": "memory_retired",
+   "id": "matter-a-response#v1#2",
+   "replaced_by": "matter-a-response:v2"
+  },
+  {
+   "seq": 6,
+   "at": 1797983848.052,
+   "pid": 31828,
+   "type": "memory_retired",
+   "id": "matter-a-response#v1#3",
+   "replaced_by": "matter-a-response:v2"
+  },
+  {
+   "seq": 7,
+   "at": 1797983898.782,
+   "pid": 31966,
+   "type": "memory_retired",
+   "id": "matter-a-court-notice#v1#0",
+   "replaced_by": "matter-a-court-notice:v2"
+  },
+  {
+   "seq": 8,
+   "at": 1797983898.782,
+   "pid": 31966,
+   "type": "memory_retired",
+   "id": "matter-a-court-notice#v1#1",
+   "replaced_by": "matter-a-court-notice:v2"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+experiment,task,question,approach,changed,case,trial,model,budget,metric,value,count,total,input_tokens,output_tokens,model_calls,tool_calls,seconds,cost,raw
+orchestration_postfix,Task 1,Q1 Q2,adaptive,orchestration,T3-replan,1,gemma4-e2b,12 model calls,success,0,,,932,205,3,5,28.0,none (local model),results/raw/orchestration_postfix/T3-replan-adaptive.db
+orchestration_postfix,Task 1,Q1 Q2,adaptive,orchestration,T3-replan,1,gemma4-e2b,12 model calls,answer_parts_correct,0.667,2,3,932,205,3,5,28.0,none (local model),results/raw/orchestration_postfix/T3-replan-adaptive.db
+orchestration_postfix,Task 1,Q1 Q2,adaptive,orchestration,T3-replan,1,gemma4-e2b,12 model calls,useful_selections,0.8,4,5,932,205,3,5,28.0,none (local model),results/raw/orchestration_postfix/T3-replan-adaptive.db
+orchestration_postfix,Task 1,Q1 Q2,adaptive,orchestration,T3-replan,1,gemma4-e2b,12 model calls,needed_resources_found,0.5,1,2,932,205,3,5,28.0,none (local model),results/raw/orchestration_postfix/T3-replan-adaptive.db
+orchestration_postfix,Task 1,Q1 Q2,adaptive,orchestration,T3-replan,1,gemma4-e2b,12 model calls,plan_errors,0,,,932,205,3,5,28.0,none (local model),results/raw/orchestration_postfix/T3-replan-adaptive.db
+orchestration_postfix,Task 1,Q1 Q2,adaptive,orchestration,T3-replan,1,gemma4-e2b,12 model calls,repeated_calls,2,,,932,205,3,5,28.0,none (local model),results/raw/orchestration_postfix/T3-replan-adaptive.db
+orchestration_postfix,Task 1,Q1 Q2,adaptive,orchestration,T3-replan,1,gemma4-e2b,12 model calls,latency_seconds,28.0,,,932,205,3,5,28.0,none (local model),results/raw/orchestration_postfix/T3-replan-adaptive.db

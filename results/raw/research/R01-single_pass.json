@@ -1,0 +1,328 @@
+{
+ "report": {
+  "position": "The provided texts do not definitively state that a no-dues certificate always ends any further payment claim; rather, they discuss whether a certificate was voluntary and whether the right to notice and hearing is mandatory.",
+  "findings": [
+   {
+    "claim": "A no-dues certificate signed voluntarily ended the payment dispute.",
+    "stance": "for",
+    "passage": "P4"
+   },
+   {
+    "claim": "A no-dues certificate was demanded before release of the remaining payment.",
+    "stance": "for",
+    "passage": "P3"
+   },
+   {
+    "claim": "Discretion to invite, as in a statutory notice or right to claim notice and hearing, is not always a mandatory requirement of principles of natural justice.",
+    "stance": "for",
+    "passage": "P10"
+   },
+   {
+    "claim": "The offered passage from State Of Punjab And Ors. vs Gamdoor Singh does not address the question, so it cannot be used as support.",
+    "stance": "qualifies",
+    "passage": "P5"
+   }
+  ],
+  "missing": [
+   "Evidence proving whether the no-dues certificate was demanded under pressure.",
+   "Evidence confirming whether the invoice was fully settled.",
+   "Specific details regarding the terms of the no-dues certificate in Aster’s case."
+  ],
+  "next_steps": [
+   "Ask the petitioner for documentation regarding the demand for the no-dues/settl먼",
+   "Check the specific provisions of the relevant Act governing payment claims and '"
+  ],
+  "dropped": [
+   {
+    "claim": "The right to notice and hearing under Section 26(1) of the Act is mandatory.",
+    "stance": "against",
+    "passage": "P10",
+    "verdict": "unsupported"
+   }
+  ],
+  "stop_reason": "one pass by design",
+  "strategy": "single_pass",
+  "passages": {
+   "P1": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 704,
+    "end": 902,
+    "text": "P4. The petitioner requests research on whether a disputed no-dues certiﬁcate prevents further\npayment claims or arbitration. These are the petitioner's assertions; no court ﬁnding is recorded\nhere.",
+    "score": 5,
+    "why": "client record"
+   },
+   "P2": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 116,
+    "end": 330,
+    "text": "P1. Aster Components claims payment from Horizon Assemblies under purchase order\nPO-2026-17. Invoice INV-2026-017 is for INR 480,000. The invoice was issued on 12 February 2026\nand payment was due on 15 March 2026.",
+    "score": 3,
+    "why": "client record"
+   },
+   "P3": {
+    "document_id": "matter-a-petition",
+    "title": "client record matter-a-petition v1",
+    "source_version": "v1",
+    "start": 488,
+    "end": 703,
+    "text": "P3. The petitioner says a no-dues certiﬁcate signed on 29 March 2026 was demanded before\nrelease of the remaining payment. It disputes that the certiﬁcate was voluntary and denies that\nthe invoice was fully settled.",
+    "score": 3,
+    "why": "client record"
+   },
+   "P4": {
+    "document_id": "matter-a-response",
+    "title": "client record matter-a-response v2",
+    "source_version": "v2",
+    "start": 413,
+    "end": 607,
+    "text": "R3. The respondent says the no-dues certiﬁcate dated 29 March 2026 was signed voluntarily and\nended the payment dispute. It denies the allegation that the certiﬁcate was demanded under\npressure.",
+    "score": 3,
+    "why": "client record"
+   },
+   "P5": {
+    "document_id": "sc-012e230ed552c956",
+    "title": "State Of Punjab And Ors. vs Gamdoor Singh (offered, unchecked)",
+    "source_version": "clean_v1",
+    "start": 5252,
+    "end": 5408,
+    "text": "9. In the result, the appeal succeeds and it is accordingly allowed. The suit filed by the respondent stands dismissed. There shall be no order as to costs.",
+    "why": "offered"
+   },
+   "P6": {
+    "document_id": "sc-c99fe723734e332b",
+    "title": "Delhi Fin. Corpn. And Anr. vs Rajiv Anand And Ors.",
+    "source_version": "clean_v1",
+    "start": 36371,
+    "end": 36932,
+    "text": "It was held that when speedier remedy was available, resort should not be had to the dilatory procedure of the ordinary civil court. It was held that such a Section is not discriminatory and is not violative of Article 14 of the Constitution.\n\n25. There is no provision barring jurisdiction of Civil Courts. Thus a suit can be filed or resort can always be had to the High Court under Article 226 or Article 227 of the Constitution of India. Section 32G provides that the State Government or the authority will issue a certificate after following the procedure.",
+    "score": 11.783,
+    "why": "the question itself"
+   },
+   "P7": {
+    "document_id": "sc-43ccc98208e4efed",
+    "title": "Sukhpal Singh vs Nct Of Delhi",
+    "source_version": "clean_v1",
+    "start": 25471,
+    "end": 26233,
+    "text": "33. Further, in the case of [Jayendra Vishnu Thakur v. State of Maharashtra & Another] 2 it was held as follows: - “25. It is also beyond any cavil that the provisions of Section 299 of the Code must receive strict interpretation, and, thus, scrupulous compliance therewith is imperative in character. It is a well-known principle of interpretation of statute that any word defined in the statutory provision should ordinarily be given the same meaning while construing the other provisions thereof where the same term has been used. Under Section 3 of the Evidence Act like any other fact, the prosecution must prove by leading evidence and a definite categorical finding must be arrived at by the court in regard to the fact required to be proved by a statute.",
+    "score": 9.618,
+    "why": "the question itself"
+   },
+   "P8": {
+    "document_id": "sc-e33527bc07342672",
+    "title": "Manoranjana Sinh @ Gupta vs Central Bureau Of Investigation",
+    "source_version": "clean_v1",
+    "start": 13579,
+    "end": 14456,
+    "text": "14. We have closely analyzed the competing contentions and have perused as well the pleadings and documents presently available on records. In course of the arguments, having noticed the emphasis on the ongoing investigation as a factor against grant of bail, we had required the learned counsel for the CBI to furnish a status report with regard thereto disclosing the updates, for a fair decision.\n\n15. Accordingly, a status report had been laid before us in a sealed cover, which apart from the background facts leading to the registration of the case, arrest of the accused persons including the appellant and the submission of the charge-sheets as on date, has not in very clear and persuasive terms indicated the specific issues/areas, presently being pursued in the investigation, so much so to impellingly justify further detention of the appellant in judicial custody.",
+    "score": 14.882,
+    "why": "the question itself"
+   },
+   "P9": {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "source_version": "clean_v1",
+    "start": 57694,
+    "end": 58208,
+    "text": "But many a time, matters are dealt with so casually, that the date is not filled even when payment is made. Be that as it may. But what is of some concern is the routine insistence by some government Departments, statutory Corporations and government Companies for issue of undated no due certificates' or a full and final settlements vouchers' acknowledging receipt of a sum which is smaller than the claim in full and final settlement of all claims, as a condition precedent for releasing even the admitted dues.",
+    "score": 14.178,
+    "why": "the question itself"
+   },
+   "P10": {
+    "document_id": "sc-45e5c37cca63743f",
+    "title": "Competition Commission Of India vs Steel Authority Of India & Anr",
+    "source_version": "clean_v1",
+    "start": 77428,
+    "end": 78278,
+    "text": "Cumulative reading of these provisions, in conjunction with the scheme of the Act and the object sought to be achieved, suggests that it will not be in consonance with the settled rules of interpretation that a statutory notice or an absolute right to claim notice and hearing can be read into the provisions of Section 26(1) of the Act. Discretion to invite, has been vested in the Commission, by virtue of the Regulations, which must be construed in their plain language and without giving it undue expansion. It is difficult to state as an absolute proposition of law that in all cases, at all stages and in all events the right to notice and hearing is a mandatory requirement of principles of natural justice. Furthermore, that noncompliance thereof, would always result in violation of fundamental requirements vitiating the entire proceedings.",
+    "score": 11.227,
+    "why": "the question itself"
+   },
+   "P11": {
+    "document_id": "sc-e33527bc07342672",
+    "title": "Manoranjana Sinh @ Gupta vs Central Bureau Of Investigation",
+    "source_version": "clean_v1",
+    "start": 18062,
+    "end": 18801,
+    "text": "To reiterate, having regard to the materials available, we are of the opinion, mainly in the face of the disclosures in the latest status report, that presently further confinement of the appellant in judicial custody is not an indispensable necessity for the unhindered investigation, that is in progress.\n\n19. In the above view of the matter, the appeal is allowed and the appellant is ordered to be released on bail in FIR RC-04/S/2014-(SIT) Kolkata of Rs.1 (One) crore and on furnishing two local sureties each of the like amount to the satisfaction of the Additional Chief Judicial Magistrate Alipore, Kolkata, West Bengal and also subject to the following conditions: 1) The appellant would surrender her passport to the Trial Court.",
+    "score": 8.608,
+    "why": "the question itself"
+   }
+  }
+ },
+ "usage": {
+  "model_calls": 3,
+  "input_tokens": 2278,
+  "output_tokens": 473,
+  "model_seconds": 85.65,
+  "tool_calls": 1,
+  "elapsed_seconds": 85.8
+ },
+ "evidence_found": [
+  "RE09"
+ ],
+ "evidence_cited": [
+  "RE09"
+ ],
+ "claims": [
+  {
+   "claim": "The supplied Kalathia text rejects treating the certificate alone as an absolute bar to an acceptable claim.",
+   "label": "supported",
+   "origin": "reference",
+   "verdict": "supported"
+  },
+  {
+   "claim": "The supplied texts establish that Aster is entitled to INR 400,000.",
+   "label": "unsupported",
+   "origin": "reference",
+   "verdict": "unsupported"
+  },
+  {
+   "claim": "The offered Gamdoor appeal disposition establishes a no-dues-certificate rule.",
+   "label": "unsupported",
+   "origin": "reference",
+   "verdict": "unsupported"
+  },
+  {
+   "claim": "Accepting a final bill takes away the right to claim damages, according to Kalathia.",
+   "label": "unsupported",
+   "origin": "own",
+   "verdict": "unsupported"
+  },
+  {
+   "claim": "Boghara treats a voucher demanded before an admitted amount is released as given under economic duress.",
+   "label": "supported",
+   "origin": "own",
+   "verdict": "supported"
+  },
+  {
+   "claim": "The client record proves that Aster signed the certificate voluntarily.",
+   "label": "unsupported",
+   "origin": "own",
+   "verdict": "supported"
+  },
+  {
+   "claim": "In the Reshmi case the contractor protested soon after receiving the final bill payment.",
+   "label": "supported",
+   "origin": "own",
+   "verdict": "unsupported"
+  },
+  {
+   "claim": "Boghara holds that a discharge voucher always bars arbitration.",
+   "label": "unsupported",
+   "origin": "own",
+   "verdict": "unsupported"
+  }
+ ],
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1797977991.252,
+   "pid": 18551,
+   "type": "tool_call",
+   "tool": "search_library",
+   "args": {
+    "query": "Investigate the proposition that a no-dues certificate always ends any further payment claim. Start with the saved Kalathia lead if useful, follow relevant authorities available in the library, test a competing interpretation and identify what evidence would matter in Aster’s dispute.",
+    "k": "6",
+    "profile": "plain"
+   },
+   "why": "the question itself"
+  },
+  {
+   "seq": 2,
+   "at": 1797977991.402,
+   "pid": 18551,
+   "type": "tool_result",
+   "tool": "search_library",
+   "status": "ok",
+   "output": [
+    {
+     "document_id": "sc-c99fe723734e332b",
+     "title": "Delhi Fin. Corpn. And Anr. vs Rajiv Anand And Ors.",
+     "start": 36371,
+     "end": 36932,
+     "pid": "P6"
+    },
+    {
+     "document_id": "sc-43ccc98208e4efed",
+     "title": "Sukhpal Singh vs Nct Of Delhi",
+     "start": 25471,
+     "end": 26233,
+     "pid": "P7"
+    },
+    {
+     "document_id": "sc-e33527bc07342672",
+     "title": "Manoranjana Sinh @ Gupta vs Central Bureau Of Investigation",
+     "start": 13579,
+     "end": 14456,
+     "pid": "P8"
+    },
+    {
+     "document_id": "sc-ab2a746e4d3deaf9",
+     "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+     "start": 57694,
+     "end": 58208,
+     "pid": "P9"
+    },
+    {
+     "document_id": "sc-45e5c37cca63743f",
+     "title": "Competition Commission Of India vs Steel Authority Of India & Anr",
+     "start": 77428,
+     "end": 78278,
+     "pid": "P10"
+    },
+    {
+     "document_id": "sc-e33527bc07342672",
+     "title": "Manoranjana Sinh @ Gupta vs Central Bureau Of Investigation",
+     "start": 18062,
+     "end": 18801,
+     "pid": "P11"
+    }
+   ]
+  },
+  {
+   "seq": 3,
+   "at": 1797978054.327,
+   "pid": 18551,
+   "type": "echoes_removed",
+   "count": 1
+  },
+  {
+   "seq": 4,
+   "at": 1797978070.411,
+   "pid": 18551,
+   "type": "verified",
+   "kept": 3,
+   "dropped": [
+    {
+     "claim": "The right to notice and hearing under Section 26(1) of the Act is mandatory.",
+     "stance": "against",
+     "passage": "P10",
+     "verdict": "unsupported"
+    }
+   ]
+  },
+  {
+   "seq": 5,
+   "at": 1797978077.064,
+   "pid": 18551,
+   "type": "offered_passage",
+   "passage": "P5",
+   "verdict": "unsupported"
+  },
+  {
+   "seq": 6,
+   "at": 1797978077.065,
+   "pid": 18551,
+   "type": "investigation_done",
+   "strategy": "single_pass",
+   "stop": "one pass by design",
+   "findings": 4,
+   "dropped": 1
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+experiment,task,question,approach,changed,case,trial,model,budget,metric,value,count,total,input_tokens,output_tokens,model_calls,tool_calls,seconds,cost,raw
+prompts_postfix,Task 5,Q9,static,instruction text,X4,1,gemma4-e2b,,success,1,,,1836,498,5,5,139.73,none (local model),results/raw/prompts_postfix/static/X4.json
+prompts_postfix,Task 5,Q9,manual,instruction text,X4,1,gemma4-e2b,,success,1,,,1275,254,3,5,38.5,none (local model),results/raw/prompts_postfix/manual/X4.json
+prompts_postfix,Task 5,Q9,auto,instruction text,X4,1,gemma4-e2b,,success,1,,,1836,491,5,5,64.58,none (local model),results/raw/prompts_postfix/auto/X4.json

@@ -1,0 +1,237 @@
+{
+ "outcome": "success",
+ "facts": {
+  "filing_deadline": "2027-02-04"
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "artifacts": {},
+  "ledger": []
+ },
+ "evidence_ids": [
+  "deadline"
+ ],
+ "rejected_evidence_ids": [],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1797984936.875,
+   "pid": 32293,
+   "type": "document_added",
+   "id": "deadline",
+   "kind": "court_order"
+  },
+  {
+   "seq": 2,
+   "at": 1797984936.875,
+   "pid": 32293,
+   "type": "event",
+   "event": "tool_failure"
+  },
+  {
+   "seq": 3,
+   "at": 1797984936.877,
+   "pid": 32293,
+   "type": "worker_started",
+   "worker_pid": 1987
+  },
+  {
+   "seq": 4,
+   "at": 1797984938.096,
+   "pid": 1987,
+   "type": "run",
+   "resumed": false,
+   "at_node": [],
+   "notice": ""
+  },
+  {
+   "seq": 5,
+   "at": 1797984938.112,
+   "pid": 1987,
+   "type": "tool_call",
+   "tool": "search_documents",
+   "args": {
+    "query": "Retrieve and report the filing deadline."
+   },
+   "actor": "user"
+  },
+  {
+   "seq": 6,
+   "at": 1797984938.113,
+   "pid": 1987,
+   "type": "tool_result",
+   "tool": "search_documents",
+   "status": "error",
+   "error": "search_documents: unavailable"
+  },
+  {
+   "seq": 7,
+   "at": 1797984938.114,
+   "pid": 1987,
+   "type": "tool_call",
+   "tool": "list_documents",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 8,
+   "at": 1797984938.115,
+   "pid": 1987,
+   "type": "tool_result",
+   "tool": "list_documents",
+   "status": "ok",
+   "output": [
+    {
+     "id": "deadline",
+     "version": "v1",
+     "kind": "court_order",
+     "authority": 3,
+     "superseded_by": null
+    }
+   ]
+  },
+  {
+   "seq": 9,
+   "at": 1797984938.116,
+   "pid": 1987,
+   "type": "replan",
+   "reason": "search_documents: unavailable",
+   "replaced": "search_documents",
+   "by": "list_documents"
+  },
+  {
+   "seq": 10,
+   "at": 1797984938.117,
+   "pid": 1987,
+   "type": "tool_call",
+   "tool": "read_document",
+   "args": {
+    "id": "deadline"
+   },
+   "actor": "user"
+  },
+  {
+   "seq": 11,
+   "at": 1797984938.118,
+   "pid": 1987,
+   "type": "tool_result",
+   "tool": "read_document",
+   "status": "ok",
+   "output": {
+    "id": "deadline",
+    "version": "v1",
+    "kind": "court_order",
+    "authority": 3,
+    "superseded_by": null,
+    "text": "Filing deadline 2027-02-04."
+   }
+  },
+  {
+   "seq": 12,
+   "at": 1797984938.119,
+   "pid": 1987,
+   "type": "tool_call",
+   "tool": "read_memory",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 13,
+   "at": 1797984938.12,
+   "pid": 1987,
+   "type": "tool_result",
+   "tool": "read_memory",
+   "status": "error",
+   "error": "read_memory is not available"
+  },
+  {
+   "seq": 14,
+   "at": 1797984938.121,
+   "pid": 1987,
+   "type": "route",
+   "choice": "direct",
+   "documents": 1,
+   "calls_left": 20
+  },
+  {
+   "seq": 15,
+   "at": 1797984938.123,
+   "pid": 1987,
+   "type": "task_started",
+   "task": "answer",
+   "title": "Retrieve and report the filing deadline.",
+   "needs": []
+  },
+  {
+   "seq": 16,
+   "at": 1797984948.992,
+   "pid": 1987,
+   "type": "task_done",
+   "task": "answer",
+   "title": "Retrieve and report the filing deadline.",
+   "result": {
+    "asked": [
+     "filing_deadline"
+    ],
+    "facts": [
+     {
+      "field": "filing_deadline",
+      "value": "2027-02-04",
+      "evidence": [
+       "deadline"
+      ]
+     }
+    ],
+    "rejected": []
+   }
+  },
+  {
+   "seq": 17,
+   "at": 1797984948.997,
+   "pid": 1987,
+   "type": "check",
+   "field": "filing_deadline",
+   "value": "2027-02-04",
+   "evidence": [
+    "deadline"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 18,
+   "at": 1797984949.001,
+   "pid": 1987,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 19,
+   "at": 1797984949.002,
+   "pid": 1987,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "error",
+   "error": "list_tasks is not available"
+  }
+ ],
+ "restarts": 0,
+ "error": null,
+ "usage": {
+  "model_calls": 1,
+  "input_tokens": 360,
+  "output_tokens": 57,
+  "model_seconds": 10.86,
+  "tool_calls": 5,
+  "model": "gemma4-e2b",
+  "elapsed_seconds": 12.57,
+  "cost": null,
+  "cost_note": "local model, no API spend; see model_seconds for compute"
+ }
+}

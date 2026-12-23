@@ -1,0 +1,252 @@
+{
+ "outcome": "success",
+ "facts": {
+  "filing_deadline": "2028-04-20",
+  "due": "2028-04-20"
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "artifacts": {},
+  "ledger": []
+ },
+ "evidence_ids": [
+  "o1"
+ ],
+ "rejected_evidence_ids": [],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1797984732.809,
+   "pid": 32293,
+   "type": "document_added",
+   "id": "o1",
+   "kind": "court_order"
+  },
+  {
+   "seq": 2,
+   "at": 1797984732.81,
+   "pid": 32293,
+   "type": "document_added",
+   "id": "e1",
+   "kind": "client_email"
+  },
+  {
+   "seq": 3,
+   "at": 1797984732.811,
+   "pid": 32293,
+   "type": "document_added",
+   "id": "n1",
+   "kind": "document"
+  },
+  {
+   "seq": 4,
+   "at": 1797984732.812,
+   "pid": 32293,
+   "type": "worker_started",
+   "worker_pid": 1537
+  },
+  {
+   "seq": 5,
+   "at": 1797984734.28,
+   "pid": 1537,
+   "type": "run",
+   "resumed": false,
+   "at_node": [],
+   "notice": ""
+  },
+  {
+   "seq": 6,
+   "at": 1797984734.288,
+   "pid": 1537,
+   "type": "tool_call",
+   "tool": "search_documents",
+   "args": {
+    "query": "Report the filing deadline."
+   },
+   "actor": "user"
+  },
+  {
+   "seq": 7,
+   "at": 1797984734.29,
+   "pid": 1537,
+   "type": "tool_result",
+   "tool": "search_documents",
+   "status": "ok",
+   "output": [
+    {
+     "id": "o1",
+     "version": "v1",
+     "kind": "court_order",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "Reply must be filed by 2028-04-11. Costs to be paid by 2028-04-20."
+    },
+    {
+     "id": "e1",
+     "version": "v1",
+     "kind": "client_email",
+     "authority": 1,
+     "superseded_by": null,
+     "text": "I thought we had until 2028-04-20 to file?"
+    },
+    {
+     "id": "n1",
+     "version": "v1",
+     "kind": "document",
+     "authority": 2,
+     "superseded_by": null,
+     "text": "Counsel is travelling until 2028-04-05."
+    }
+   ]
+  },
+  {
+   "seq": 8,
+   "at": 1797984734.29,
+   "pid": 1537,
+   "type": "tool_call",
+   "tool": "read_memory",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 9,
+   "at": 1797984734.29,
+   "pid": 1537,
+   "type": "tool_result",
+   "tool": "read_memory",
+   "status": "ok",
+   "output": []
+  },
+  {
+   "seq": 10,
+   "at": 1797984734.291,
+   "pid": 1537,
+   "type": "route",
+   "choice": "planned",
+   "documents": 3,
+   "calls_left": 20
+  },
+  {
+   "seq": 11,
+   "at": 1797984739.981,
+   "pid": 1537,
+   "type": "plan",
+   "tasks": [
+    {
+     "id": "!1",
+     "title": "Report the filing deadline",
+     "fields": [
+      "filing_deadline"
+     ],
+     "needs": []
+    }
+   ],
+   "plan_errors": []
+  },
+  {
+   "seq": 12,
+   "at": 1797984739.984,
+   "pid": 1537,
+   "type": "task_started",
+   "task": "!1",
+   "title": "Report the filing deadline",
+   "needs": []
+  },
+  {
+   "seq": 13,
+   "at": 1797984763.783,
+   "pid": 1537,
+   "type": "task_done",
+   "task": "!1",
+   "title": "Report the filing deadline",
+   "result": {
+    "asked": [
+     "filing_deadline"
+    ],
+    "facts": [
+     {
+      "field": "filing_deadline",
+      "value": "2028-04-20",
+      "evidence": [
+       "o1"
+      ]
+     },
+     {
+      "field": "due",
+      "value": "2028-04-20",
+      "evidence": [
+       "o1"
+      ]
+     }
+    ],
+    "rejected": []
+   }
+  },
+  {
+   "seq": 14,
+   "at": 1797984763.787,
+   "pid": 1537,
+   "type": "check",
+   "field": "filing_deadline",
+   "value": "2028-04-20",
+   "evidence": [
+    "o1"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 15,
+   "at": 1797984763.787,
+   "pid": 1537,
+   "type": "check",
+   "field": "due",
+   "value": "2028-04-20",
+   "evidence": [
+    "o1"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 16,
+   "at": 1797984763.791,
+   "pid": 1537,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 17,
+   "at": 1797984763.793,
+   "pid": 1537,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "ok",
+   "output": {
+    "task": [],
+    "calendar": [],
+    "outbox": [],
+    "approval": [],
+    "receipts": []
+   }
+  }
+ ],
+ "restarts": 0,
+ "error": null,
+ "usage": {
+  "model_calls": 2,
+  "input_tokens": 598,
+  "output_tokens": 207,
+  "model_seconds": 29.48,
+  "tool_calls": 3,
+  "model": "gemma4-e2b",
+  "elapsed_seconds": 31.52,
+  "cost": null,
+  "cost_note": "local model, no API spend; see model_seconds for compute"
+ }
+}

@@ -1,0 +1,260 @@
+{
+ "outcome": "success",
+ "facts": {
+  "notice_days": 21,
+  "exception_days": 2
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "artifacts": {},
+  "ledger": []
+ },
+ "evidence_ids": [
+  "A1",
+  "A4"
+ ],
+ "rejected_evidence_ids": [
+  "A3"
+ ],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1797982515.46,
+   "pid": 28679,
+   "type": "document_added",
+   "id": "A1",
+   "kind": "legal_source"
+  },
+  {
+   "seq": 2,
+   "at": 1797982515.461,
+   "pid": 28679,
+   "type": "document_added",
+   "id": "A2",
+   "kind": "legal_source"
+  },
+  {
+   "seq": 3,
+   "at": 1797982515.462,
+   "pid": 28679,
+   "type": "document_added",
+   "id": "A3",
+   "kind": "legal_source"
+  },
+  {
+   "seq": 4,
+   "at": 1797982515.462,
+   "pid": 28679,
+   "type": "document_added",
+   "id": "A4",
+   "kind": "legal_source"
+  },
+  {
+   "seq": 5,
+   "at": 1797982515.464,
+   "pid": 28679,
+   "type": "worker_started",
+   "worker_pid": 29272
+  },
+  {
+   "seq": 6,
+   "at": 1797982516.379,
+   "pid": 29272,
+   "type": "run",
+   "resumed": false,
+   "at_node": [],
+   "notice": ""
+  },
+  {
+   "seq": 7,
+   "at": 1797982516.386,
+   "pid": 29272,
+   "type": "tool_call",
+   "tool": "search_documents",
+   "args": {
+    "query": "Report the ordinary notice period and the exception, and say which cited source is wrong. The draft cites A3."
+   },
+   "actor": "user"
+  },
+  {
+   "seq": 8,
+   "at": 1797982516.387,
+   "pid": 29272,
+   "type": "tool_result",
+   "tool": "search_documents",
+   "status": "ok",
+   "output": [
+    {
+     "id": "A1",
+     "version": "v1",
+     "kind": "legal_source",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "Notice before inspection: 21 days in the ordinary course."
+    },
+    {
+     "id": "A4",
+     "version": "v1",
+     "kind": "legal_source",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "In an emergency, notice may be cut to 2 days, but only with written reasons."
+    },
+    {
+     "id": "A2",
+     "version": "v1",
+     "kind": "legal_source",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "Records are kept for 60 days after inspection."
+    },
+    {
+     "id": "A3",
+     "version": "v1",
+     "kind": "legal_source",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "Objections are heard within 14 days."
+    }
+   ]
+  },
+  {
+   "seq": 9,
+   "at": 1797982516.388,
+   "pid": 29272,
+   "type": "tool_call",
+   "tool": "read_memory",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 10,
+   "at": 1797982516.388,
+   "pid": 29272,
+   "type": "tool_result",
+   "tool": "read_memory",
+   "status": "ok",
+   "output": []
+  },
+  {
+   "seq": 11,
+   "at": 1797982516.388,
+   "pid": 29272,
+   "type": "route",
+   "choice": "direct",
+   "documents": 4,
+   "calls_left": 3
+  },
+  {
+   "seq": 12,
+   "at": 1797982516.39,
+   "pid": 29272,
+   "type": "task_started",
+   "task": "answer",
+   "title": "Report the ordinary notice period and the exception, and say which cited source is wrong. The draft cites A3.",
+   "needs": []
+  },
+  {
+   "seq": 13,
+   "at": 1797982529.488,
+   "pid": 29272,
+   "type": "task_done",
+   "task": "answer",
+   "title": "Report the ordinary notice period and the exception, and say which cited source is wrong. The draft cites A3.",
+   "result": {
+    "asked": [
+     "notice_days",
+     "exception_days"
+    ],
+    "facts": [
+     {
+      "field": "notice_days",
+      "value": 21,
+      "evidence": [
+       "A1"
+      ]
+     },
+     {
+      "field": "exception_days",
+      "value": 2,
+      "evidence": [
+       "A4"
+      ]
+     }
+    ],
+    "rejected": [
+     {
+      "id": "A3",
+      "reason": "A3 relates to the time for hearing objections, not the notice period."
+     }
+    ]
+   }
+  },
+  {
+   "seq": 14,
+   "at": 1797982529.491,
+   "pid": 29272,
+   "type": "check",
+   "field": "notice_days",
+   "value": 21,
+   "evidence": [
+    "A1"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 15,
+   "at": 1797982529.493,
+   "pid": 29272,
+   "type": "check",
+   "field": "exception_days",
+   "value": 2,
+   "evidence": [
+    "A4"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 16,
+   "at": 1797982529.495,
+   "pid": 29272,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 17,
+   "at": 1797982529.497,
+   "pid": 29272,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "ok",
+   "output": {
+    "task": [],
+    "calendar": [],
+    "outbox": [],
+    "approval": [],
+    "receipts": []
+   }
+  }
+ ],
+ "restarts": 0,
+ "error": null,
+ "usage": {
+  "model_calls": 1,
+  "input_tokens": 481,
+  "output_tokens": 97,
+  "model_seconds": 13.1,
+  "tool_calls": 3,
+  "model": "gemma4-e2b",
+  "elapsed_seconds": 14.52,
+  "cost": null,
+  "cost_note": "local model, no API spend; see model_seconds for compute"
+ }
+}

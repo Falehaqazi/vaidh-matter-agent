@@ -108,9 +108,10 @@ class Orchestrator:
         hist = []
         call = obj(tool=enum(*TOOLS), input=SHORT)
         schema = {"anyOf": [call, obj(tool=enum("finish"), **ANSWER["properties"])]}
-        for i in range(9):
-            out = self.llm.json("react", SYS + " Each turn give one tool call, or tool 'finish' with the answer. " + ASK.replace("RESULTS", "STEPS"),
-                                f"TOOLS\n{self.catalogue()}\nREQUEST: {request}\nSTEPS\n" + ("\n".join(hist) or "(none)"), schema, 400)
+        while self.llm.left > 0:
+            out = self.llm.json("react", SYS + " Each turn give one tool call, or tool 'finish' with the answer. Do not repeat a call whose result you already have. " + ASK.replace("RESULTS", "STEPS"),
+                                f"TOOLS\n{self.catalogue()}\nREQUEST: {request}\nSTEPS\n" + ("\n".join(hist) or "(none)")
+                                + ("\nThis is your last turn: use finish." if self.llm.left == 1 else ""), schema, 400)
             if out["tool"] == "finish":
                 return out
             res = self.use(out["tool"], out["input"])
@@ -177,7 +178,8 @@ class Orchestrator:
             for s in redo:
                 results.pop(s["id"], None)
             results = self.run_plan(steps, results, 4)
-        elif bad:
+            bad = [s for s in steps if empty(results.get(s["id"]))]
+        if bad:
             why = "; ".join(f"{s['tool']}({s['input'] or 'each'}) returned {json.dumps(results.get(s['id']))[:80]}" for s in bad)
             self.store.log("replan", reason=why)
             more = self.plan(request, f"ALREADY TRIED, DID NOT WORK: {why}. Use a different tool to get the same thing.")

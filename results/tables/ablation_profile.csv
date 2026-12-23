@@ -1,0 +1,22 @@
+experiment,task,question,approach,changed,case,trial,model,budget,metric,value,count,total,input_tokens,output_tokens,model_calls,tool_calls,seconds,cost,raw
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R01,1,gemma4-e2b,20 model calls,completed,1,,,3707,670,8,9,107.2,none (local model),results/raw/ablation_profile/R01-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R01,1,gemma4-e2b,20 model calls,evidence_found,0.333,2,6,3707,670,8,9,107.2,none (local model),results/raw/ablation_profile/R01-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R01,1,gemma4-e2b,20 model calls,evidence_cited_in_answer,0.333,2,6,3707,670,8,9,107.2,none (local model),results/raw/ablation_profile/R01-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R01,1,gemma4-e2b,20 model calls,issues_with_cited_evidence,0.667,2,3,3707,670,8,9,107.2,none (local model),results/raw/ablation_profile/R01-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R01,1,gemma4-e2b,20 model calls,both_sides_in_answer,1,,,3707,670,8,9,107.2,none (local model),results/raw/ablation_profile/R01-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R01,1,gemma4-e2b,20 model calls,findings_kept_by_check,1.0,7,7,3707,670,8,9,107.2,none (local model),results/raw/ablation_profile/R01-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R01,1,gemma4-e2b,20 model calls,citation_links_followed,1.0,2,2,3707,670,8,9,107.2,none (local model),results/raw/ablation_profile/R01-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R01,1,gemma4-e2b,20 model calls,false_acceptance,0.4,2,5,3707,670,8,9,107.2,none (local model),results/raw/ablation_profile/R01-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R01,1,gemma4-e2b,20 model calls,false_rejection,0.333,1,3,3707,670,8,9,107.2,none (local model),results/raw/ablation_profile/R01-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R01,1,gemma4-e2b,20 model calls,uncertain_verdicts,0,,,3707,670,8,9,107.2,none (local model),results/raw/ablation_profile/R01-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R01,1,gemma4-e2b,20 model calls,latency_seconds,107.2,,,3707,670,8,9,107.2,none (local model),results/raw/ablation_profile/R01-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R02,1,gemma4-e2b,20 model calls,completed,1,,,2422,389,6,10,62.1,none (local model),results/raw/ablation_profile/R02-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R02,1,gemma4-e2b,20 model calls,evidence_found,0.0,0,6,2422,389,6,10,62.1,none (local model),results/raw/ablation_profile/R02-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R02,1,gemma4-e2b,20 model calls,evidence_cited_in_answer,0.0,0,6,2422,389,6,10,62.1,none (local model),results/raw/ablation_profile/R02-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R02,1,gemma4-e2b,20 model calls,issues_with_cited_evidence,0.0,0,3,2422,389,6,10,62.1,none (local model),results/raw/ablation_profile/R02-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R02,1,gemma4-e2b,20 model calls,both_sides_in_answer,1,,,2422,389,6,10,62.1,none (local model),results/raw/ablation_profile/R02-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R02,1,gemma4-e2b,20 model calls,findings_kept_by_check,0.667,2,3,2422,389,6,10,62.1,none (local model),results/raw/ablation_profile/R02-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R02,1,gemma4-e2b,20 model calls,false_acceptance,0.0,0,3,2422,389,6,10,62.1,none (local model),results/raw/ablation_profile/R02-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R02,1,gemma4-e2b,20 model calls,false_rejection,1.0,5,5,2422,389,6,10,62.1,none (local model),results/raw/ablation_profile/R02-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R02,1,gemma4-e2b,20 model calls,uncertain_verdicts,0,,,2422,389,6,10,62.1,none (local model),results/raw/ablation_profile/R02-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R02,1,gemma4-e2b,20 model calls,latency_seconds,62.1,,,2422,389,6,10,62.1,none (local model),results/raw/ablation_profile/R02-adversarial.db

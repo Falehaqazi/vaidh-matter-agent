@@ -8,6 +8,7 @@ import json
 import sqlite3
 import threading
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 SCHEMA = """
@@ -41,6 +42,18 @@ class Store:
     def q(self, sql, *args):
         with self.lock:
             return [dict(r) for r in self.db.execute(sql, args).fetchall()]
+
+    @contextmanager
+    def together(self):
+        """Everything inside is saved, or nothing is, even if the process is killed halfway."""
+        with self.lock:
+            self.db.execute("BEGIN IMMEDIATE")
+            try:
+                yield
+            except BaseException:
+                self.db.execute("ROLLBACK")
+                raise
+            self.db.execute("COMMIT")
 
     # records ---------------------------------------------------------------
     def put(self, kind, id, body, *, version="v1", org="O1", matter="A",

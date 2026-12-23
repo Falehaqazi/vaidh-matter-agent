@@ -1,0 +1,70 @@
+{
+ "answer": {
+  "answer": "The Supreme Court allowed the civil appeal with no order as to costs. It set aside the impugned judgment of the High Court in First Appeal No. 2038 of 1983 dated 07.10.2002 and restored the judgment and decree of the trial Court in Civil Suit No. 30.",
+  "items": [
+   {
+    "name": "outcome",
+    "value": "allowed"
+   }
+  ],
+  "missing": []
+ },
+ "usage": {
+  "model_calls": 2,
+  "input_tokens": 492,
+  "output_tokens": 144,
+  "model_seconds": 19.08,
+  "tool_calls": 1,
+  "elapsed_seconds": 19.1
+ },
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1797977496.912,
+   "pid": 18268,
+   "type": "plan",
+   "steps": [
+    {
+     "id": "S1",
+     "tool": "case_outcome",
+     "input": "R.L. Kalathia v State of Gujarat",
+     "for_each": null
+    }
+   ],
+   "plan_errors": []
+  },
+  {
+   "seq": 2,
+   "at": 1797977496.914,
+   "pid": 18268,
+   "type": "tool_call",
+   "tool": "case_outcome",
+   "args": {
+    "input": "R.L. Kalathia v State of Gujarat"
+   }
+  },
+  {
+   "seq": 3,
+   "at": 1797977496.915,
+   "pid": 18268,
+   "type": "tool_result",
+   "tool": "case_outcome",
+   "status": "ok",
+   "output": {
+    "case": "R.L. Kalathia & Co vs State Of Gujarat",
+    "outcome": "allowed",
+    "text": "The Supreme Court allowed the civil appeal with no order as to costs. It set aside the impugned judgment of the High Court in First Appeal No. 2038 of 1983 dated 07.10.2002 and restored the judgment and decree of the trial Court in Civil Suit No. 30 "
+   },
+   "started": 1797977496.91,
+   "ended": 1797977496.92
+  },
+  {
+   "seq": 4,
+   "at": 1797977510.681,
+   "pid": 18268,
+   "type": "run_done",
+   "strategy": "parallel",
+   "seconds": 19.08
+  }
+ ]
+}

@@ -1,0 +1,237 @@
+{
+ "outcome": "success",
+ "facts": {
+  "hearing": "2029-01-22",
+  "confirmed_hearing": "2029-01-22"
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "artifacts": {},
+  "ledger": []
+ },
+ "evidence_ids": [
+  "o1"
+ ],
+ "rejected_evidence_ids": [],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1797979913.597,
+   "pid": 19751,
+   "type": "document_added",
+   "id": "o1",
+   "kind": "court_order"
+  },
+  {
+   "seq": 2,
+   "at": 1797979913.598,
+   "pid": 19751,
+   "type": "document_added",
+   "id": "o2",
+   "kind": "court_notice"
+  },
+  {
+   "seq": 3,
+   "at": 1797979913.599,
+   "pid": 19751,
+   "type": "document_added",
+   "id": "e1",
+   "kind": "client_message"
+  },
+  {
+   "seq": 4,
+   "at": 1797979913.601,
+   "pid": 19751,
+   "type": "worker_started",
+   "worker_pid": 22506
+  },
+  {
+   "seq": 5,
+   "at": 1797979914.439,
+   "pid": 22506,
+   "type": "run",
+   "resumed": false,
+   "at_node": [],
+   "notice": ""
+  },
+  {
+   "seq": 6,
+   "at": 1797979914.447,
+   "pid": 22506,
+   "type": "tool_call",
+   "tool": "search_documents",
+   "args": {
+    "query": "Report the hearing date in our matter."
+   },
+   "actor": "user"
+  },
+  {
+   "seq": 7,
+   "at": 1797979914.448,
+   "pid": 22506,
+   "type": "tool_result",
+   "tool": "search_documents",
+   "status": "ok",
+   "output": [
+    {
+     "id": "o1",
+     "version": "v1",
+     "kind": "court_order",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "Hearing in this matter: 2029-01-22."
+    },
+    {
+     "id": "o2",
+     "version": "v1",
+     "kind": "court_notice",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "Connected appeal of another tenant is listed on 2029-01-15. The listing in this matter is not affected."
+    },
+    {
+     "id": "e1",
+     "version": "v1",
+     "kind": "client_message",
+     "authority": 1,
+     "superseded_by": null,
+     "text": "The clerk told me on the phone it is definitely 2029-01-15."
+    }
+   ]
+  },
+  {
+   "seq": 8,
+   "at": 1797979914.449,
+   "pid": 22506,
+   "type": "tool_call",
+   "tool": "read_memory",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 9,
+   "at": 1797979914.449,
+   "pid": 22506,
+   "type": "tool_result",
+   "tool": "read_memory",
+   "status": "ok",
+   "output": []
+  },
+  {
+   "seq": 10,
+   "at": 1797979914.45,
+   "pid": 22506,
+   "type": "route",
+   "choice": "planned",
+   "documents": 3,
+   "calls_left": 20
+  },
+  {
+   "seq": 11,
+   "at": 1797979929.617,
+   "pid": 22506,
+   "type": "plan",
+   "tasks": [
+    {
+     "id": "!1",
+     "title": "Extract hearing date from court order",
+     "fields": [
+      "hearing"
+     ],
+     "needs": []
+    }
+   ],
+   "plan_errors": [
+    "!1 depends on unknown or later task ['o1']",
+    "!2 repeats fields an earlier task already returns",
+    "!3 repeats fields an earlier task already returns"
+   ]
+  },
+  {
+   "seq": 12,
+   "at": 1797979929.619,
+   "pid": 22506,
+   "type": "task_started",
+   "task": "!1",
+   "title": "Extract hearing date from court order",
+   "needs": []
+  },
+  {
+   "seq": 13,
+   "at": 1797979938.686,
+   "pid": 22506,
+   "type": "task_done",
+   "task": "!1",
+   "title": "Extract hearing date from court order",
+   "result": {
+    "asked": [
+     "hearing"
+    ],
+    "facts": [
+     {
+      "field": "hearing",
+      "value": "2029-01-22",
+      "evidence": [
+       "o1"
+      ]
+     }
+    ],
+    "rejected": []
+   }
+  },
+  {
+   "seq": 14,
+   "at": 1797979938.688,
+   "pid": 22506,
+   "type": "check",
+   "field": "hearing",
+   "value": "2029-01-22",
+   "evidence": [
+    "o1"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 15,
+   "at": 1797979938.691,
+   "pid": 22506,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 16,
+   "at": 1797979938.692,
+   "pid": 22506,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "ok",
+   "output": {
+    "task": [],
+    "calendar": [],
+    "outbox": [],
+    "approval": [],
+    "receipts": []
+   }
+  }
+ ],
+ "restarts": 0,
+ "error": null,
+ "usage": {
+  "model_calls": 2,
+  "input_tokens": 612,
+  "output_tokens": 160,
+  "model_seconds": 24.23,
+  "tool_calls": 3,
+  "model": "gemma4-e2b",
+  "elapsed_seconds": 25.38,
+  "cost": null,
+  "cost_note": "local model, no API spend; see model_seconds for compute"
+ }
+}

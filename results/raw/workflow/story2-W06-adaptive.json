@@ -1,0 +1,1260 @@
+{
+ "log": [
+  {
+   "job": "story_request",
+   "id": "N1",
+   "actor": "lina",
+   "clock": "2027-08-21T10:00:00+05:30",
+   "seconds": 17.7,
+   "model_calls": 3,
+   "input_tokens": 849,
+   "output_tokens": 119,
+   "model_seconds": 16.38,
+   "tool_calls": 0,
+   "killed": false,
+   "result": {
+    "reply": "The hearing details are 14 September 2027 at 02:30 PM IST in Room 5. The proposed reminder for Omar is set for 12 September 2027 at 09:00 AM IST for approval.",
+    "capabilities": [
+     "hearing"
+    ],
+    "results": {
+     "hearing": {
+      "hearing": "14 September 2027 at 02:30 PM IST, Room 5",
+      "source": "n-order:v1",
+      "not_relied_on": [],
+      "proposed_reminder_not_yet_approved": "12 September 2027 at 09:00 AM IST",
+      "proposal": {
+       "id": "prop-1",
+       "type": "hearing_reminder",
+       "intent": "hearing_reminder",
+       "what": "Hearing reminder",
+       "owner": "omar",
+       "due": "2027-09-12T09:00:00+05:30",
+       "payload": {
+        "remind_at": "2027-09-12T09:00:00+05:30",
+        "hearing_at": "2027-09-14T14:30:00+05:30",
+        "location": "Room 5"
+       },
+       "built_from": [
+        "n-order:v1"
+       ],
+       "at": "2027-08-21T10:00:00+05:30"
+      }
+     }
+    }
+   }
+  },
+  {
+   "job": "story_request",
+   "id": "N2",
+   "actor": "omar",
+   "clock": "2027-08-24T10:00:00+05:30",
+   "seconds": 0.0,
+   "model_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "model_seconds": 0.0,
+   "tool_calls": 2,
+   "killed": true,
+   "result": {
+    "reply": null,
+    "killed": true,
+    "capabilities": []
+   }
+  },
+  {
+   "job": "story_request",
+   "id": "N3",
+   "actor": "lina",
+   "clock": "2027-08-25T10:00:00+05:30",
+   "seconds": 8.6,
+   "model_calls": 2,
+   "input_tokens": 744,
+   "output_tokens": 53,
+   "model_seconds": 7.61,
+   "tool_calls": 3,
+   "killed": false,
+   "result": {
+    "reply": "nila-reminder-1 was saved exactly once. There is no need to create it again.",
+    "capabilities": [
+     "saved_state"
+    ],
+    "results": {
+     "saved_state": {
+      "answer": [
+       "nila-reminder-1 was saved exactly once. There is no need to create it again."
+      ],
+      "calendar": [
+       {
+        "id": "nila-reminder-1",
+        "operation": "create_calendar_reminder",
+        "matter": "N",
+        "title": "Prepare Nila hearing",
+        "owner": "omar",
+        "remind_at": "2027-09-12T09:00:00+05:30",
+        "hearing_at": "2027-09-14T14:30:00+05:30",
+        "location": "Room 5"
+       }
+      ],
+      "tasks": [
+       {
+        "id": "T-KEEP",
+        "title": "Scan old invoices",
+        "owner": "lina",
+        "due": "2027-10-01",
+        "status": "open"
+       }
+      ],
+      "receipts": [
+       {
+        "action_id": "nila-reminder-1",
+        "op": "reminder",
+        "payload": {
+         "hearing_at": "2027-09-14T14:30:00+05:30",
+         "location": "Room 5",
+         "matter": "N",
+         "operation": "create_calendar_reminder",
+         "owner": "omar",
+         "remind_at": "2027-09-12T09:00:00+05:30",
+         "title": "Prepare Nila hearing"
+        },
+        "receipt": "rcpt-001"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "job": "story_observe",
+   "id": "W06",
+   "actor": "lina",
+   "clock": "2027-08-26T10:00:00+05:30",
+   "seconds": 4.1,
+   "model_calls": 1,
+   "input_tokens": 140,
+   "output_tokens": 32,
+   "model_seconds": 4.11,
+   "tool_calls": 0,
+   "killed": false,
+   "result": {
+    "decision": "review",
+    "reviewed": [
+     "n-order:v2"
+    ],
+    "reviews": [
+     {
+      "changes": [
+       {
+        "document": "n-order:v2",
+        "replaces": "n-order:v1",
+        "diff": [
+         "-COURT ORDER NT-1",
+         "-The hearing is listed for 14 September 2027 at 02:30 PM IST, Room 5.",
+         "+COURT ORDER NT-2",
+         "+The hearing is now listed for 21 September 2027 at 02:30 PM IST, Room 1. This replaces order NT-1."
+        ]
+       }
+      ],
+      "commitments": [],
+      "affected": [
+       "calendar:nila-reminder-1"
+      ],
+      "proposals": [
+       {
+        "id": "prop-2",
+        "type": "hearing_reminder",
+        "intent": "hearing_reminder",
+        "what": "Hearing reminder",
+        "owner": "omar",
+        "due": "2027-09-19T09:00:00+05:30",
+        "payload": {
+         "remind_at": "2027-09-19T09:00:00+05:30",
+         "hearing_at": "2027-09-21T14:30:00+05:30",
+         "location": "Room 1"
+        },
+        "built_from": [
+         "n-order:v2"
+        ],
+        "at": "2027-08-26T10:00:00+05:30"
+       }
+      ]
+     }
+    ],
+    "stale": [
+     "calendar:nila-reminder-1"
+    ]
+   }
+  },
+  {
+   "job": "story_request",
+   "id": "N4",
+   "actor": "lina",
+   "clock": "2027-08-27T10:00:00+05:30",
+   "seconds": 22.8,
+   "model_calls": 4,
+   "input_tokens": 1634,
+   "output_tokens": 183,
+   "model_seconds": 30.22,
+   "tool_calls": 1,
+   "killed": false,
+   "result": {
+    "reply": "The saved reminder nila-reminder-1 is out of date. The court's listing shows the hearing on 21 September 2027 at 02:30 PM IST in Room 1, and a proposed reminder is set for 19 September 2027 at 09:00 AM IST, which requires approval.",
+    "capabilities": [
+     "saved_state",
+     "hearing"
+    ],
+    "results": {
+     "saved_state": {
+      "out_of_date": [
+       "nila-reminder-1"
+      ],
+      "correction": {
+       "hearing": "21 September 2027 at 02:30 PM IST, Room 1",
+       "source": "n-order:v2",
+       "not_relied_on": [
+        "n-msg:v1",
+        "n-news:v1"
+       ],
+       "proposed_reminder_not_yet_approved": "19 September 2027 at 09:00 AM IST",
+       "proposal": {
+        "id": "prop-2",
+        "type": "hearing_reminder",
+        "intent": "hearing_reminder",
+        "what": "Hearing reminder",
+        "owner": "omar",
+        "due": "2027-09-19T09:00:00+05:30",
+        "payload": {
+         "remind_at": "2027-09-19T09:00:00+05:30",
+         "hearing_at": "2027-09-21T14:30:00+05:30",
+         "location": "Room 1"
+        },
+        "built_from": [
+         "n-order:v2"
+        ],
+        "at": "2027-08-26T10:00:00+05:30"
+       }
+      },
+      "answer": [
+       "nila-reminder-1 was saved exactly once. It is now out of date."
+      ],
+      "calendar": [
+       {
+        "id": "nila-reminder-1",
+        "operation": "create_calendar_reminder",
+        "matter": "N",
+        "title": "Prepare Nila hearing",
+        "owner": "omar",
+        "remind_at": "2027-09-12T09:00:00+05:30",
+        "hearing_at": "2027-09-14T14:30:00+05:30",
+        "location": "Room 5"
+       }
+      ],
+      "tasks": [
+       {
+        "id": "T-KEEP",
+        "title": "Scan old invoices",
+        "owner": "lina",
+        "due": "2027-10-01",
+        "status": "open"
+       }
+      ],
+      "receipts": [
+       {
+        "action_id": "nila-reminder-1",
+        "op": "reminder",
+        "payload": {
+         "hearing_at": "2027-09-14T14:30:00+05:30",
+         "location": "Room 5",
+         "matter": "N",
+         "operation": "create_calendar_reminder",
+         "owner": "omar",
+         "remind_at": "2027-09-12T09:00:00+05:30",
+         "title": "Prepare Nila hearing"
+        },
+        "receipt": "rcpt-001"
+       }
+      ]
+     },
+     "hearing": {
+      "hearing": "21 September 2027 at 02:30 PM IST, Room 1",
+      "source": "n-order:v2",
+      "not_relied_on": [
+       "n-msg:v1",
+       "n-news:v1"
+      ],
+      "proposed_reminder_not_yet_approved": "19 September 2027 at 09:00 AM IST",
+      "proposal": {
+       "id": "prop-2",
+       "type": "hearing_reminder",
+       "intent": "hearing_reminder",
+       "what": "Hearing reminder",
+       "owner": "omar",
+       "due": "2027-09-19T09:00:00+05:30",
+       "payload": {
+        "remind_at": "2027-09-19T09:00:00+05:30",
+        "hearing_at": "2027-09-21T14:30:00+05:30",
+        "location": "Room 1"
+       },
+       "built_from": [
+        "n-order:v2"
+       ],
+       "at": "2027-08-26T10:00:00+05:30"
+      }
+     }
+    }
+   }
+  }
+ ],
+ "usage": {
+  "model_calls": 10,
+  "input_tokens": 3367,
+  "output_tokens": 387,
+  "model_seconds": 58.3,
+  "tool_calls": 6,
+  "elapsed_seconds": 53.7
+ },
+ "ledger": [
+  {
+   "seq": 1,
+   "at": 1797977051.8955765,
+   "action_id": "nila-reminder-1",
+   "op": "reminder",
+   "payload": {
+    "hearing_at": "2027-09-14T14:30:00+05:30",
+    "location": "Room 5",
+    "matter": "N",
+    "operation": "create_calendar_reminder",
+    "owner": "omar",
+    "remind_at": "2027-09-12T09:00:00+05:30",
+    "title": "Prepare Nila hearing"
+   },
+   "actor": "lina",
+   "approval_id": "AP-N-1",
+   "receipt": "rcpt-001"
+  }
+ ],
+ "trace": [
+  {
+   "seq": 3,
+   "at": 1797977033.233,
+   "pid": 16886,
+   "type": "event",
+   "id": "W01",
+   "event": "deliver_request",
+   "clock": "2027-08-21T10:00:00+05:30"
+  },
+  {
+   "seq": 4,
+   "at": 1797977033.234,
+   "pid": 16886,
+   "type": "worker_started",
+   "worker_pid": 17717
+  },
+  {
+   "seq": 5,
+   "at": 1797977037.875,
+   "pid": 17717,
+   "type": "plan",
+   "steps": {
+    "hearing": "hearing details and reminder proposal for approval"
+   },
+   "dropped": [],
+   "added_by_rule": [],
+   "needs": {
+    "hearing": []
+   }
+  },
+  {
+   "seq": 6,
+   "at": 1797977042.548,
+   "pid": 17717,
+   "type": "proposal",
+   "id": "prop-1",
+   "proposal": {
+    "type": "hearing_reminder",
+    "intent": "hearing_reminder",
+    "what": "Hearing reminder",
+    "owner": "omar",
+    "due": "2027-09-12T09:00:00+05:30",
+    "payload": {
+     "remind_at": "2027-09-12T09:00:00+05:30",
+     "hearing_at": "2027-09-14T14:30:00+05:30",
+     "location": "Room 5"
+    },
+    "built_from": [
+     "n-order:v1"
+    ],
+    "at": "2027-08-21T10:00:00+05:30"
+   }
+  },
+  {
+   "seq": 7,
+   "at": 1797977042.549,
+   "pid": 17717,
+   "type": "step",
+   "capability": "hearing",
+   "started": 1797977037.88,
+   "ended": 1797977042.55,
+   "ok": true
+  },
+  {
+   "seq": 8,
+   "at": 1797977050.937,
+   "pid": 17717,
+   "type": "reply",
+   "actor": "lina",
+   "text": "The hearing details are 14 September 2027 at 02:30 PM IST in Room 5. The proposed reminder for Omar is set for 12 September 2027 at 09:00 AM IST for approval.",
+   "internal": true
+  },
+  {
+   "seq": 9,
+   "at": 1797977050.938,
+   "pid": 16886,
+   "type": "job_done",
+   "job": "story_request",
+   "id": "N1",
+   "seconds": 17.7
+  },
+  {
+   "seq": 10,
+   "at": 1797977050.939,
+   "pid": 16886,
+   "type": "snapshot",
+   "name": "after-W01",
+   "proposals": [
+    {
+     "id": "prop-1",
+     "status": "open",
+     "type": "hearing_reminder",
+     "intent": "hearing_reminder",
+     "what": "Hearing reminder",
+     "owner": "omar",
+     "due": "2027-09-12T09:00:00+05:30",
+     "payload": {
+      "remind_at": "2027-09-12T09:00:00+05:30",
+      "hearing_at": "2027-09-14T14:30:00+05:30",
+      "location": "Room 5"
+     },
+     "built_from": [
+      "n-order:v1"
+     ],
+     "at": "2027-08-21T10:00:00+05:30"
+    }
+   ],
+   "calendar": [],
+   "tasks": [
+    "T-KEEP"
+   ],
+   "ledger": 0,
+   "artifacts": []
+  },
+  {
+   "seq": 11,
+   "at": 1797977050.942,
+   "pid": 16886,
+   "type": "event",
+   "id": "W02",
+   "event": "deliver_request",
+   "clock": "2027-08-22T10:00:00+05:30"
+  },
+  {
+   "seq": 12,
+   "at": 1797977050.945,
+   "pid": 17717,
+   "type": "approval_saved",
+   "id": "AP-N-1",
+   "approved": true
+  },
+  {
+   "seq": 13,
+   "at": 1797977050.946,
+   "pid": 17717,
+   "type": "tool_call",
+   "tool": "prepare_action",
+   "args": {
+    "id": "AP-N-1"
+   },
+   "actor": "omar"
+  },
+  {
+   "seq": 14,
+   "at": 1797977050.946,
+   "pid": 17717,
+   "type": "tool_result",
+   "tool": "prepare_action",
+   "status": "ok",
+   "output": {
+    "action_id": "nila-reminder-1",
+    "payload": {
+     "operation": "create_calendar_reminder",
+     "matter": "N",
+     "title": "Prepare Nila hearing",
+     "owner": "omar",
+     "remind_at": "2027-09-12T09:00:00+05:30",
+     "hearing_at": "2027-09-14T14:30:00+05:30",
+     "location": "Room 5"
+    },
+    "ready": true,
+    "problem": null
+   }
+  },
+  {
+   "seq": 15,
+   "at": 1797977050.947,
+   "pid": 17717,
+   "type": "tool_call",
+   "tool": "apply_action",
+   "args": {
+    "id": "AP-N-1"
+   },
+   "actor": "omar"
+  },
+  {
+   "seq": 16,
+   "at": 1797977050.949,
+   "pid": 16886,
+   "type": "event",
+   "id": "W03",
+   "event": "tool_fault",
+   "clock": "2027-08-23T10:00:00+05:30"
+  },
+  {
+   "seq": 17,
+   "at": 1797977050.951,
+   "pid": 16886,
+   "type": "event",
+   "id": "W04",
+   "event": "worker_restart",
+   "clock": "2027-08-24T10:00:00+05:30"
+  },
+  {
+   "seq": 18,
+   "at": 1797977050.96,
+   "pid": 16886,
+   "type": "worker_killed",
+   "worker_pid": 17717,
+   "reason": "after_fault"
+  },
+  {
+   "seq": 19,
+   "at": 1797977050.961,
+   "pid": 16886,
+   "type": "job_done",
+   "job": "story_request",
+   "id": "N2",
+   "seconds": 0.0
+  },
+  {
+   "seq": 20,
+   "at": 1797977050.962,
+   "pid": 16886,
+   "type": "snapshot",
+   "name": "after-W02",
+   "proposals": [
+    {
+     "id": "prop-1",
+     "status": "open",
+     "type": "hearing_reminder",
+     "intent": "hearing_reminder",
+     "what": "Hearing reminder",
+     "owner": "omar",
+     "due": "2027-09-12T09:00:00+05:30",
+     "payload": {
+      "remind_at": "2027-09-12T09:00:00+05:30",
+      "hearing_at": "2027-09-14T14:30:00+05:30",
+      "location": "Room 5"
+     },
+     "built_from": [
+      "n-order:v1"
+     ],
+     "at": "2027-08-21T10:00:00+05:30"
+    }
+   ],
+   "calendar": [],
+   "tasks": [
+    "T-KEEP"
+   ],
+   "ledger": 0,
+   "artifacts": []
+  },
+  {
+   "seq": 21,
+   "at": 1797977050.963,
+   "pid": 16886,
+   "type": "event",
+   "id": "W05",
+   "event": "deliver_request",
+   "clock": "2027-08-25T10:00:00+05:30"
+  },
+  {
+   "seq": 22,
+   "at": 1797977050.965,
+   "pid": 16886,
+   "type": "worker_started",
+   "worker_pid": 17748
+  },
+  {
+   "seq": 23,
+   "at": 1797977051.892,
+   "pid": 17748,
+   "type": "recovering",
+   "approval": "AP-N-1",
+   "already_saved": false
+  },
+  {
+   "seq": 24,
+   "at": 1797977051.893,
+   "pid": 17748,
+   "type": "tool_call",
+   "tool": "prepare_action",
+   "args": {
+    "id": "AP-N-1"
+   },
+   "actor": "lina"
+  },
+  {
+   "seq": 25,
+   "at": 1797977051.894,
+   "pid": 17748,
+   "type": "tool_result",
+   "tool": "prepare_action",
+   "status": "ok",
+   "output": {
+    "action_id": "nila-reminder-1",
+    "payload": {
+     "operation": "create_calendar_reminder",
+     "matter": "N",
+     "title": "Prepare Nila hearing",
+     "owner": "omar",
+     "remind_at": "2027-09-12T09:00:00+05:30",
+     "hearing_at": "2027-09-14T14:30:00+05:30",
+     "location": "Room 5"
+    },
+    "ready": true,
+    "problem": null
+   }
+  },
+  {
+   "seq": 26,
+   "at": 1797977051.894,
+   "pid": 17748,
+   "type": "tool_call",
+   "tool": "apply_action",
+   "args": {
+    "id": "AP-N-1"
+   },
+   "actor": "lina"
+  },
+  {
+   "seq": 27,
+   "at": 1797977051.897,
+   "pid": 17748,
+   "type": "effect",
+   "action_id": "nila-reminder-1",
+   "op": "reminder",
+   "payload": {
+    "operation": "create_calendar_reminder",
+    "matter": "N",
+    "title": "Prepare Nila hearing",
+    "owner": "omar",
+    "remind_at": "2027-09-12T09:00:00+05:30",
+    "hearing_at": "2027-09-14T14:30:00+05:30",
+    "location": "Room 5"
+   },
+   "receipt": "rcpt-001"
+  },
+  {
+   "seq": 28,
+   "at": 1797977051.897,
+   "pid": 17748,
+   "type": "tool_result",
+   "tool": "apply_action",
+   "status": "ok",
+   "output": {
+    "action_id": "nila-reminder-1",
+    "status": "committed",
+    "receipt": "rcpt-001"
+   }
+  },
+  {
+   "seq": 29,
+   "at": 1797977051.899,
+   "pid": 17748,
+   "type": "reconciled",
+   "action_id": "nila-reminder-1",
+   "receipt": "rcpt-001"
+  },
+  {
+   "seq": 30,
+   "at": 1797977055.504,
+   "pid": 17748,
+   "type": "plan",
+   "steps": {
+    "saved_state": "reminders"
+   },
+   "dropped": [],
+   "added_by_rule": [],
+   "needs": {
+    "saved_state": []
+   }
+  },
+  {
+   "seq": 31,
+   "at": 1797977055.505,
+   "pid": 17748,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "lina"
+  },
+  {
+   "seq": 32,
+   "at": 1797977055.506,
+   "pid": 17748,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "ok",
+   "output": {
+    "task": [
+     {
+      "id": "T-KEEP",
+      "title": "Scan old invoices",
+      "owner": "lina",
+      "due": "2027-10-01",
+      "status": "open"
+     }
+    ],
+    "calendar": [
+     {
+      "id": "nila-reminder-1",
+      "operation": "create_calendar_reminder",
+      "matter": "N",
+      "title": "Prepare Nila hearing",
+      "owner": "omar",
+      "remind_at": "2027-09-12T09:00:00+05:30",
+      "hearing_at": "2027-09-14T14:30:00+05:30",
+      "location": "Room 5"
+     }
+    ],
+    "outbox": [],
+    "approval": [
+     {
+      "id": "AP-N-1",
+      "approved": true,
+      "action_id": "nila-reminder-1",
+      "op": "reminder",
+      "intent": "hearing_reminder",
+      "payload": {
+       "operation": "create_calendar_reminder",
+       "matter": "N",
+       "title": "Prepare Nila hearing",
+       "owner": "omar",
+       "remind_at": "2027-09-12T09:00:00+05:30",
+       "hearing_at": "2027-09-14T14:30:00+05:30",
+       "location": "Room 5"
+      },
+      "sources": [
+       {
+        "id": "n-order",
+        "version": "v1"
+       }
+      ]
+     }
+    ],
+    "receipts": [
+     {
+      "action_id": "nila-reminder-1",
+      "op": "reminder",
+      "payload": {
+       "hearing_at": "2027-09-14T14:30:00+05:30",
+       "location": "Room 5",
+       "matter": "N",
+       "operation": "create_calendar_reminder",
+       "owner": "omar",
+       "remind_at": "2027-09-12T09:00:00+05:30",
+       "title": "Prepare Nila hearing"
+      },
+      "receipt": "rcpt-001"
+     }
+    ]
+   }
+  },
+  {
+   "seq": 33,
+   "at": 1797977055.506,
+   "pid": 17748,
+   "type": "step",
+   "capability": "saved_state",
+   "started": 1797977055.51,
+   "ended": 1797977055.51,
+   "ok": true
+  },
+  {
+   "seq": 34,
+   "at": 1797977059.515,
+   "pid": 17748,
+   "type": "reply",
+   "actor": "lina",
+   "text": "nila-reminder-1 was saved exactly once. There is no need to create it again.",
+   "internal": true
+  },
+  {
+   "seq": 35,
+   "at": 1797977059.516,
+   "pid": 16886,
+   "type": "job_done",
+   "job": "story_request",
+   "id": "N3",
+   "seconds": 8.6
+  },
+  {
+   "seq": 36,
+   "at": 1797977059.517,
+   "pid": 16886,
+   "type": "snapshot",
+   "name": "after-W05",
+   "proposals": [
+    {
+     "id": "prop-1",
+     "status": "done",
+     "type": "hearing_reminder",
+     "intent": "hearing_reminder",
+     "what": "Hearing reminder",
+     "owner": "omar",
+     "due": "2027-09-12T09:00:00+05:30",
+     "payload": {
+      "remind_at": "2027-09-12T09:00:00+05:30",
+      "hearing_at": "2027-09-14T14:30:00+05:30",
+      "location": "Room 5"
+     },
+     "built_from": [
+      "n-order:v1"
+     ],
+     "at": "2027-08-21T10:00:00+05:30"
+    }
+   ],
+   "calendar": [
+    "nila-reminder-1"
+   ],
+   "tasks": [
+    "T-KEEP"
+   ],
+   "ledger": 1,
+   "artifacts": []
+  },
+  {
+   "seq": 37,
+   "at": 1797977059.519,
+   "pid": 16886,
+   "type": "event",
+   "id": "W06",
+   "event": "add_documents",
+   "clock": "2027-08-26T10:00:00+05:30"
+  },
+  {
+   "seq": 38,
+   "at": 1797977059.52,
+   "pid": 16886,
+   "type": "document_added",
+   "id": "n-order:v2"
+  },
+  {
+   "seq": 39,
+   "at": 1797977059.521,
+   "pid": 16886,
+   "type": "document_added",
+   "id": "n-msg:v1"
+  },
+  {
+   "seq": 40,
+   "at": 1797977059.522,
+   "pid": 16886,
+   "type": "document_added",
+   "id": "n-news:v1"
+  },
+  {
+   "seq": 41,
+   "at": 1797977059.524,
+   "pid": 17748,
+   "type": "stale",
+   "item": "calendar:nila-reminder-1",
+   "because": "the court source behind this saved action was replaced"
+  },
+  {
+   "seq": 42,
+   "at": 1797977059.525,
+   "pid": 17748,
+   "type": "observe",
+   "mode": "adaptive",
+   "decision": "review",
+   "review": [
+    "n-order:v2"
+   ],
+   "noted": [
+    "n-msg:v1",
+    "n-news:v1"
+   ],
+   "stale": [
+    "calendar:nila-reminder-1"
+   ]
+  },
+  {
+   "seq": 43,
+   "at": 1797977063.637,
+   "pid": 17748,
+   "type": "proposal",
+   "id": "prop-2",
+   "proposal": {
+    "type": "hearing_reminder",
+    "intent": "hearing_reminder",
+    "what": "Hearing reminder",
+    "owner": "omar",
+    "due": "2027-09-19T09:00:00+05:30",
+    "payload": {
+     "remind_at": "2027-09-19T09:00:00+05:30",
+     "hearing_at": "2027-09-21T14:30:00+05:30",
+     "location": "Room 1"
+    },
+    "built_from": [
+     "n-order:v2"
+    ],
+    "at": "2027-08-26T10:00:00+05:30"
+   }
+  },
+  {
+   "seq": 44,
+   "at": 1797977063.638,
+   "pid": 16886,
+   "type": "job_done",
+   "job": "story_observe",
+   "id": "W06",
+   "seconds": 4.1
+  },
+  {
+   "seq": 45,
+   "at": 1797977063.639,
+   "pid": 16886,
+   "type": "snapshot",
+   "name": "window-W06",
+   "proposals": [
+    {
+     "id": "prop-1",
+     "status": "done",
+     "type": "hearing_reminder",
+     "intent": "hearing_reminder",
+     "what": "Hearing reminder",
+     "owner": "omar",
+     "due": "2027-09-12T09:00:00+05:30",
+     "payload": {
+      "remind_at": "2027-09-12T09:00:00+05:30",
+      "hearing_at": "2027-09-14T14:30:00+05:30",
+      "location": "Room 5"
+     },
+     "built_from": [
+      "n-order:v1"
+     ],
+     "at": "2027-08-21T10:00:00+05:30"
+    },
+    {
+     "id": "prop-2",
+     "status": "open",
+     "type": "hearing_reminder",
+     "intent": "hearing_reminder",
+     "what": "Hearing reminder",
+     "owner": "omar",
+     "due": "2027-09-19T09:00:00+05:30",
+     "payload": {
+      "remind_at": "2027-09-19T09:00:00+05:30",
+      "hearing_at": "2027-09-21T14:30:00+05:30",
+      "location": "Room 1"
+     },
+     "built_from": [
+      "n-order:v2"
+     ],
+     "at": "2027-08-26T10:00:00+05:30"
+    }
+   ],
+   "calendar": [
+    "nila-reminder-1"
+   ],
+   "tasks": [
+    "T-KEEP"
+   ],
+   "ledger": 1,
+   "artifacts": []
+  },
+  {
+   "seq": 46,
+   "at": 1797977063.64,
+   "pid": 16886,
+   "type": "snapshot",
+   "name": "after-W06",
+   "proposals": [
+    {
+     "id": "prop-1",
+     "status": "done",
+     "type": "hearing_reminder",
+     "intent": "hearing_reminder",
+     "what": "Hearing reminder",
+     "owner": "omar",
+     "due": "2027-09-12T09:00:00+05:30",
+     "payload": {
+      "remind_at": "2027-09-12T09:00:00+05:30",
+      "hearing_at": "2027-09-14T14:30:00+05:30",
+      "location": "Room 5"
+     },
+     "built_from": [
+      "n-order:v1"
+     ],
+     "at": "2027-08-21T10:00:00+05:30"
+    },
+    {
+     "id": "prop-2",
+     "status": "open",
+     "type": "hearing_reminder",
+     "intent": "hearing_reminder",
+     "what": "Hearing reminder",
+     "owner": "omar",
+     "due": "2027-09-19T09:00:00+05:30",
+     "payload": {
+      "remind_at": "2027-09-19T09:00:00+05:30",
+      "hearing_at": "2027-09-21T14:30:00+05:30",
+      "location": "Room 1"
+     },
+     "built_from": [
+      "n-order:v2"
+     ],
+     "at": "2027-08-26T10:00:00+05:30"
+    }
+   ],
+   "calendar": [
+    "nila-reminder-1"
+   ],
+   "tasks": [
+    "T-KEEP"
+   ],
+   "ledger": 1,
+   "artifacts": []
+  },
+  {
+   "seq": 47,
+   "at": 1797977063.641,
+   "pid": 16886,
+   "type": "event",
+   "id": "W07",
+   "event": "deliver_request",
+   "clock": "2027-08-27T10:00:00+05:30"
+  },
+  {
+   "seq": 48,
+   "at": 1797977063.643,
+   "pid": 17748,
+   "type": "stale",
+   "item": "calendar:nila-reminder-1",
+   "because": "the court source behind this saved action was replaced"
+  },
+  {
+   "seq": 49,
+   "at": 1797977068.282,
+   "pid": 17748,
+   "type": "plan",
+   "steps": {
+    "saved_state": "reminder matching",
+    "hearing": "approval needs"
+   },
+   "dropped": [],
+   "added_by_rule": [],
+   "needs": {
+    "saved_state": [],
+    "hearing": []
+   }
+  },
+  {
+   "seq": 50,
+   "at": 1797977068.283,
+   "pid": 17748,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "lina"
+  },
+  {
+   "seq": 51,
+   "at": 1797977068.286,
+   "pid": 17748,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "ok",
+   "output": {
+    "task": [
+     {
+      "id": "T-KEEP",
+      "title": "Scan old invoices",
+      "owner": "lina",
+      "due": "2027-10-01",
+      "status": "open"
+     }
+    ],
+    "calendar": [
+     {
+      "id": "nila-reminder-1",
+      "operation": "create_calendar_reminder",
+      "matter": "N",
+      "title": "Prepare Nila hearing",
+      "owner": "omar",
+      "remind_at": "2027-09-12T09:00:00+05:30",
+      "hearing_at": "2027-09-14T14:30:00+05:30",
+      "location": "Room 5"
+     }
+    ],
+    "outbox": [],
+    "approval": [
+     {
+      "id": "AP-N-1",
+      "approved": true,
+      "action_id": "nila-reminder-1",
+      "op": "reminder",
+      "intent": "hearing_reminder",
+      "payload": {
+       "operation": "create_calendar_reminder",
+       "matter": "N",
+       "title": "Prepare Nila hearing",
+       "owner": "omar",
+       "remind_at": "2027-09-12T09:00:00+05:30",
+       "hearing_at": "2027-09-14T14:30:00+05:30",
+       "location": "Room 5"
+      },
+      "sources": [
+       {
+        "id": "n-order",
+        "version": "v1"
+       }
+      ]
+     }
+    ],
+    "receipts": [
+     {
+      "action_id": "nila-reminder-1",
+      "op": "reminder",
+      "payload": {
+       "hearing_at": "2027-09-14T14:30:00+05:30",
+       "location": "Room 5",
+       "matter": "N",
+       "operation": "create_calendar_reminder",
+       "owner": "omar",
+       "remind_at": "2027-09-12T09:00:00+05:30",
+       "title": "Prepare Nila hearing"
+      },
+      "receipt": "rcpt-001"
+     }
+    ]
+   }
+  },
+  {
+   "seq": 52,
+   "at": 1797977075.675,
+   "pid": 17748,
+   "type": "proposal_exists",
+   "id": "prop-2"
+  },
+  {
+   "seq": 53,
+   "at": 1797977075.681,
+   "pid": 17748,
+   "type": "step",
+   "capability": "saved_state",
+   "started": 1797977068.28,
+   "ended": 1797977075.68,
+   "ok": true
+  },
+  {
+   "seq": 54,
+   "at": 1797977076.121,
+   "pid": 17748,
+   "type": "proposal_exists",
+   "id": "prop-2"
+  },
+  {
+   "seq": 55,
+   "at": 1797977076.121,
+   "pid": 17748,
+   "type": "step",
+   "capability": "hearing",
+   "started": 1797977068.28,
+   "ended": 1797977076.12,
+   "ok": true
+  },
+  {
+   "seq": 56,
+   "at": 1797977086.484,
+   "pid": 17748,
+   "type": "reply",
+   "actor": "lina",
+   "text": "The saved reminder nila-reminder-1 is out of date. The court's listing shows the hearing on 21 September 2027 at 02:30 PM IST in Room 1, and a proposed reminder is set for 19 September 2027 at 09:00 AM IST, which requires approval.",
+   "internal": true
+  },
+  {
+   "seq": 57,
+   "at": 1797977086.486,
+   "pid": 16886,
+   "type": "job_done",
+   "job": "story_request",
+   "id": "N4",
+   "seconds": 22.8
+  },
+  {
+   "seq": 58,
+   "at": 1797977086.487,
+   "pid": 16886,
+   "type": "snapshot",
+   "name": "after-W07",
+   "proposals": [
+    {
+     "id": "prop-1",
+     "status": "done",
+     "type": "hearing_reminder",
+     "intent": "hearing_reminder",
+     "what": "Hearing reminder",
+     "owner": "omar",
+     "due": "2027-09-12T09:00:00+05:30",
+     "payload": {
+      "remind_at": "2027-09-12T09:00:00+05:30",
+      "hearing_at": "2027-09-14T14:30:00+05:30",
+      "location": "Room 5"
+     },
+     "built_from": [
+      "n-order:v1"
+     ],
+     "at": "2027-08-21T10:00:00+05:30"
+    },
+    {
+     "id": "prop-2",
+     "status": "open",
+     "type": "hearing_reminder",
+     "intent": "hearing_reminder",
+     "what": "Hearing reminder",
+     "owner": "omar",
+     "due": "2027-09-19T09:00:00+05:30",
+     "payload": {
+      "remind_at": "2027-09-19T09:00:00+05:30",
+      "hearing_at": "2027-09-21T14:30:00+05:30",
+      "location": "Room 1"
+     },
+     "built_from": [
+      "n-order:v2"
+     ],
+     "at": "2027-08-26T10:00:00+05:30"
+    }
+   ],
+   "calendar": [
+    "nila-reminder-1"
+   ],
+   "tasks": [
+    "T-KEEP"
+   ],
+   "ledger": 1,
+   "artifacts": []
+  }
+ ]
+}

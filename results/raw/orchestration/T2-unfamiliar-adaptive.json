@@ -1,0 +1,215 @@
+{
+ "answer": {
+  "answer": "{\"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\": \"dismissed\", \"R.L. Kalathia & Co vs State Of Gujarat\": \"allowed\"}",
+  "items": [
+   {
+    "name": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "value": "dismissed"
+   },
+   {
+    "name": "R.L. Kalathia & Co vs State Of Gujarat",
+    "value": "allowed"
+   }
+  ],
+  "missing": []
+ },
+ "usage": {
+  "model_calls": 3,
+  "input_tokens": 1002,
+  "output_tokens": 251,
+  "model_seconds": 45.9,
+  "tool_calls": 5,
+  "elapsed_seconds": 45.9
+ },
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1797977669.534,
+   "pid": 18268,
+   "type": "plan",
+   "steps": [
+    {
+     "id": "S1",
+     "tool": "cases_citing",
+     "input": "NTPC v Reshmi Constructions",
+     "for_each": null
+    },
+    {
+     "id": "S2",
+     "tool": "case_outcome",
+     "input": ".case_name",
+     "for_each": null
+    }
+   ],
+   "plan_errors": [
+    "S1 waits for unknown step S2",
+    "S2 waits for unknown step S3"
+   ]
+  },
+  {
+   "seq": 2,
+   "at": 1797977669.535,
+   "pid": 18268,
+   "type": "tool_call",
+   "tool": "cases_citing",
+   "args": {
+    "input": "NTPC v Reshmi Constructions"
+   }
+  },
+  {
+   "seq": 3,
+   "at": 1797977669.538,
+   "pid": 18268,
+   "type": "tool_call",
+   "tool": "case_outcome",
+   "args": {
+    "input": ".case_name"
+   }
+  },
+  {
+   "seq": 4,
+   "at": 1797977669.541,
+   "pid": 18268,
+   "type": "tool_result",
+   "tool": "cases_citing",
+   "status": "ok",
+   "output": [
+    {
+     "case": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
+    },
+    {
+     "case": "R.L. Kalathia & Co vs State Of Gujarat"
+    }
+   ],
+   "started": 1797977669.53,
+   "ended": 1797977669.54
+  },
+  {
+   "seq": 5,
+   "at": 1797977669.542,
+   "pid": 18268,
+   "type": "tool_result",
+   "tool": "case_outcome",
+   "status": "error",
+   "output": {
+    "error": "no such case in the library"
+   },
+   "started": 1797977669.54,
+   "ended": 1797977669.54
+  },
+  {
+   "seq": 6,
+   "at": 1797977669.543,
+   "pid": 18268,
+   "type": "replan",
+   "reason": "case_outcome(.case_name) returned {\"error\": \"no such case in the library\"}"
+  },
+  {
+   "seq": 7,
+   "at": 1797977684.272,
+   "pid": 18268,
+   "type": "plan",
+   "steps": [
+    {
+     "id": "S1",
+     "tool": "cases_citing",
+     "input": "NTPC v Reshmi Constructions",
+     "for_each": null
+    },
+    {
+     "id": "S2",
+     "tool": "case_outcome",
+     "input": "[result_from_S1]",
+     "for_each": "S1"
+    }
+   ],
+   "plan_errors": []
+  },
+  {
+   "seq": 8,
+   "at": 1797977684.273,
+   "pid": 18268,
+   "type": "tool_call",
+   "tool": "cases_citing",
+   "args": {
+    "input": "NTPC v Reshmi Constructions"
+   }
+  },
+  {
+   "seq": 9,
+   "at": 1797977684.275,
+   "pid": 18268,
+   "type": "tool_result",
+   "tool": "cases_citing",
+   "status": "ok",
+   "output": [
+    {
+     "case": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
+    },
+    {
+     "case": "R.L. Kalathia & Co vs State Of Gujarat"
+    }
+   ],
+   "started": 1797977684.27,
+   "ended": 1797977684.28
+  },
+  {
+   "seq": 10,
+   "at": 1797977684.277,
+   "pid": 18268,
+   "type": "tool_call",
+   "tool": "case_outcome",
+   "args": {
+    "input": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
+   }
+  },
+  {
+   "seq": 11,
+   "at": 1797977684.279,
+   "pid": 18268,
+   "type": "tool_call",
+   "tool": "case_outcome",
+   "args": {
+    "input": "R.L. Kalathia & Co vs State Of Gujarat"
+   }
+  },
+  {
+   "seq": 12,
+   "at": 1797977684.282,
+   "pid": 18268,
+   "type": "tool_result",
+   "tool": "case_outcome",
+   "status": "ok",
+   "output": {
+    "case": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "outcome": "dismissed",
+    "text": "Leave was granted, and the appeal is dismissed as the Supreme Court found no reason to interfere with the order of the High Court appointing a sole arbitrator. It remains open to the appellant to lead evidence before the arbitrator to establish a val"
+   },
+   "started": 1797977684.28,
+   "ended": 1797977684.28
+  },
+  {
+   "seq": 13,
+   "at": 1797977684.283,
+   "pid": 18268,
+   "type": "tool_result",
+   "tool": "case_outcome",
+   "status": "ok",
+   "output": {
+    "case": "R.L. Kalathia & Co vs State Of Gujarat",
+    "outcome": "allowed",
+    "text": "The Supreme Court allowed the civil appeal with no order as to costs. It set aside the impugned judgment of the High Court in First Appeal No. 2038 of 1983 dated 07.10.2002 and restored the judgment and decree of the trial Court in Civil Suit No. 30 "
+   },
+   "started": 1797977684.28,
+   "ended": 1797977684.28
+  },
+  {
+   "seq": 14,
+   "at": 1797977705.109,
+   "pid": 18268,
+   "type": "run_done",
+   "strategy": "adaptive",
+   "seconds": 45.92
+  }
+ ]
+}

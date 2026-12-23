@@ -1,0 +1,107 @@
+{
+ "answer": {
+  "answer": "case_outcome is unavailable, judges: [\"P. Sathasivam\", \"P. SATHASIVAM\", \"DR. B.S. CHAUHAN\"]}",
+  "items": [],
+  "missing": []
+ },
+ "usage": {
+  "model_calls": 2,
+  "input_tokens": 505,
+  "output_tokens": 134,
+  "model_seconds": 19.13,
+  "tool_calls": 2,
+  "elapsed_seconds": 19.1
+ },
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1797977929.086,
+   "pid": 18268,
+   "type": "plan",
+   "steps": [
+    {
+     "id": "S1",
+     "tool": "case_outcome",
+     "input": "R.L. Kalathia v State of Gujarat",
+     "for_each": null
+    },
+    {
+     "id": "S2",
+     "tool": "case_people",
+     "input": "R.L. Kalathia v State of Gujarat",
+     "for_each": null
+    }
+   ],
+   "plan_errors": []
+  },
+  {
+   "seq": 2,
+   "at": 1797977929.087,
+   "pid": 18268,
+   "type": "tool_call",
+   "tool": "case_outcome",
+   "args": {
+    "input": "R.L. Kalathia v State of Gujarat"
+   }
+  },
+  {
+   "seq": 3,
+   "at": 1797977929.088,
+   "pid": 18268,
+   "type": "tool_result",
+   "tool": "case_outcome",
+   "status": "error",
+   "output": {
+    "error": "case_outcome is unavailable"
+   },
+   "started": 1797977929.09,
+   "ended": 1797977929.09
+  },
+  {
+   "seq": 4,
+   "at": 1797977929.089,
+   "pid": 18268,
+   "type": "tool_call",
+   "tool": "case_people",
+   "args": {
+    "input": "R.L. Kalathia v State of Gujarat"
+   }
+  },
+  {
+   "seq": 5,
+   "at": 1797977929.091,
+   "pid": 18268,
+   "type": "tool_result",
+   "tool": "case_people",
+   "status": "ok",
+   "output": {
+    "case": "R.L. Kalathia & Co vs State Of Gujarat",
+    "judge": [
+     "P. Sathasivam",
+     "P. SATHASIVAM",
+     "DR. B.S. CHAUHAN"
+    ],
+    "lawyer": [
+     "Altaf Ahmed",
+     "Madhavi Divan"
+    ],
+    "petitioner": [
+     "R.L. Kalathia & Co"
+    ],
+    "respondent": [
+     "State of Gujarat"
+    ]
+   },
+   "started": 1797977929.09,
+   "ended": 1797977929.09
+  },
+  {
+   "seq": 6,
+   "at": 1797977937.157,
+   "pid": 18268,
+   "type": "run_done",
+   "strategy": "parallel",
+   "seconds": 19.14
+  }
+ ]
+}

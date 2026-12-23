@@ -1,0 +1,31 @@
+{
+ "context": "[sc-efbf193a24e75f12-0:v1] R.L. Kalathia & Co vs State Of Gujarat\n8) In [National Insurance Company Limited vs. Boghara Polyfab Private Ltd.], (2009) 1 SCC 267, the question involved was whether a dispute raised by an insured, after giving a full and final discharge voucher to the insurer, can be referred to arbitration. The following conclusion in para 26 is relevant:-\n\n\"26. When we refer to a discharge of contract by an agreement signed by both the parties or by execution of a full and final discharge voucher/receipt by one of the parties, we refer to an agreement or discharge voucher which is validly and voluntarily executed. If the party which has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practised by the other party and is able to establish the same, then obviously the discharge of the contract by such agreement/voucher is rendered void and cannot be acted upon. Consequently, any dispute raised by such party would be arbitrable.\" 9) From the above conclusions of this Court, the following principles emerge: (i) Merely because the contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"No Due Certificate\". (ii) In\n[sc-ab2a746e4d3deaf9-1:v1] National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\n(iii) A contractor executes the work and claims payment of say Rupees Ten Lakhs as due in terms of the contract. The employer admits the claim only for Rupees six lakhs and informs the contractor either in writing or orally that unless the contractor gives a discharge voucher in the prescribed format acknowledging receipt of Rupees Six Lakhs in full and final satisfaction of the contract, payment of the admitted amount will not be released. The contractor who is hard pressed for funds and keen to get the admitted amount released, signs on the dotted line either in a printed form or otherwise, stating that the amount is received in full and final settlement. In such a case, the discharge is under economic duress on account of coercion employed by the employer. Obviously, the discharge voucher cannot be considered to be voluntary or as having resulted in discharge of the contract by accord and satisfaction. It will not be a bar to arbitration. (iv) An insured makes a claim for loss suffered. The claim is neither admitted nor rejected. But the insured is informed during discussions that unless the claimant gives a full and final voucher for a specified amount (far lesser than the amount claimed by the insured), the entire claim will be rejected. Being in financial difficulties, the claimant agrees to the demand and issues an undated discharge voucher in full and final settlement. Only a few days thereafter, the admitted amount mentioned in the voucher is paid. The\n\naccord and satisfaction in such a case is not voluntary but under duress, compulsion and coercion. The coercion is subtle, but very much real. The accord' is not by free consent. The arbitration agreement can thus be invoked to refer the disputes to arbitration. (v) A claimant makes a claim for a huge sum, by way of damages. The respondent disputes the claim. The claimant who is keen to have a settlement and avoid litigation, voluntarily reduces the claim and requests for settlement. The respondent agrees and settles the claim and obtains a full and final discharge voucher. Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice. There was no threat, coercion or compulsion by the respondent. Therefore, the accord and satisfaction is binding and valid and there cannot be any subsequent claim or reference to arbitration.\n[sc-d49d61fc4803b680-2:v1] Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...\nEach case, therefore, is required to be considered on its own facts. Further, necessitas non habet legem is an old age maxim which means necessity knows no law. A person may sometimes have to succumb to the pressure of other party to the bargain who is on a stronger position. We may, however, hasten to add that such a case has to be made out and proved before the Arbitrator for obtaining an award.\n[sc-d49d61fc4803b680-3:v1] Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...\nThe fact situation in the present case, would lead to the conclusion that the arbitration agreement subsists because: (i) Disputes as regard final bill arose prior to its acceptance thereof in view the fact that the same was prepared by the respondent but was not agreed upon in its entirety by the appellant herein; (ii) The appellant has not pleaded that upon submission of the final bill by the respondent herein any negotiation or settlement took place as a result whereof the final bill, as prepared by the appellant, was accepted by the respondent unequivocally and without any reservation therefor; (iii) The respondent herein immediately after receiving the payment of the final bill, lodged its protest and reiterated its claims.",
+ "context_tokens": 1300,
+ "full_chars": 5200,
+ "answers": [
+  "no",
+  "yes",
+  "no",
+  "before the Arbitrator",
+  "lodged its protest and reiterated its claims",
+  "null"
+ ],
+ "correct": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  false
+ ],
+ "retained": [
+  "Does a no due certificate alone bar an acceptable claim? yes or no",
+  "In the insurance judgment's example of a claimant who voluntarily reduced the claim, is the settlement binding? yes or no",
+  "In the example where an admitted amount is withheld until a voucher is signed, is the discharge voluntary? yes or no",
+  "Before whom must a case of pressure be proved to obtain an award?",
+  "In the NTPC case, what did the contractor do immediately after receiving the final bill payment?"
+ ],
+ "stale": [],
+ "memory": [],
+ "trace": []
+}

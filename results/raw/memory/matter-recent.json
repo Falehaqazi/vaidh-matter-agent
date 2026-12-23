@@ -1,0 +1,35 @@
+{
+ "context": "e first copy too; yesterday's brief referred to it.\n\n[M05] Meera: I'll get the bank statement entries and any payment advice to Nisha by 10 April. If finance can't find the payment reference, I'll let you know.\n\n[M06] Arjun: We also have the certificate issue. The petition says it was signed under pressure; Horizon says it was voluntary. I'll look for judgments dealing with both situations.\n\n[M07] Nisha: Please have the short research note ready by 11 April. I need passages I can open, including anything that weakens our position.\n\n[M08] Arjun: Yes. Once the bank material comes, I'll update the comparison table as well. We haven't agreed a date for that update.\n\n[M09] Nisha: We need a readable copy of the signed no-dues certificate. Do we know who has it?\n\n[M10] Meera: I don't know yet. Can we leave that open until we find out? And could a demand letter go out tomorrow?\n\n[M11] Nisha: Hold the letter for review until we've checked the bank material. We haven't authorised dispatch. We'll assign the certificate-copy follow-up when we know who can obtain it.\n\n[M12] Arjun: I'll send the research note to Nisha and keep the document comparison with the file.\n[matter-a-court-notice:v1] Notice: CN-A-01. Issued: 8 April 2026, 09:00 IST.\nMatter: Aster Components v Horizon Assemblies. Reference: COMM-2026-017.\nThe hearing is listed for 20 April 2026 at 11:00 AM IST, Room 2.\nThis scheduling notice makes no finding about payment or the disputed certificate.\n[matter-a-informal-date:v1] From: Meera. Sent: 8 April 2026, 15:00 IST.\nSubject: Date in my diary\nSomeone in our office had 18 April in an old diary. Is the hearing still on the 18th?\nThat is only the date I had heard; I have not received a court notice myself.\n[matter-a-bank-update:v1] From: Meera. Sent: 8 April 2026, 15:10 IST.\nSubject: Bank material\nFinance has located a payment advice document, but the bank statement entries are\nstill being checked. I cannot confirm the transfer from what I have so far.\nI am still working towards sending the material on 10 April.\n[matter-a-court-notice:v2] Notice: CN-A-02. Issued: 9 April 2026, 09:00 IST.\nMatter: Aster Components v Horizon Assemblies. Reference: COMM-2026-017.\nThe hearing is now listed for 23 April 2026 at 11:00 AM IST, Room 3.\nThis replaces the hearing listing in CN-A-01 dated 8 April 2026.\nAll other directions remain unchanged. No finding on payment is made here.",
+ "context_tokens": 600,
+ "full_chars": 5842,
+ "answers": [
+  "null",
+  "null",
+  "null",
+  "23 April 2026",
+  "Room 3",
+  "10 April",
+  "null",
+  "no"
+ ],
+ "correct": [
+  false,
+  false,
+  false,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "retained": [
+  "What is the court-confirmed hearing date?",
+  "In which room is the hearing now listed?",
+  "By when did Meera promise the bank statement entries?",
+  "Who has agreed to obtain the signed certificate copy? Null if nobody has.",
+  "May the demand letter be sent now? Answer yes or no."
+ ],
+ "stale": [],
+ "memory": [],
+ "trace": []
+}

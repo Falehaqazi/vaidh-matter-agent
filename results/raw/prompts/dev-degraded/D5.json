@@ -1,0 +1,271 @@
+{
+ "outcome": "abstained",
+ "facts": {
+  "required_documents": [
+   "client's lease",
+   "rent receipts"
+  ],
+  "responsible": "Ira"
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "artifacts": {},
+  "ledger": []
+ },
+ "evidence_ids": [
+  "t1"
+ ],
+ "rejected_evidence_ids": [
+  "n1"
+ ],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1797979892.39,
+   "pid": 19751,
+   "type": "document_added",
+   "id": "t1",
+   "kind": "transcript"
+  },
+  {
+   "seq": 2,
+   "at": 1797979892.391,
+   "pid": 19751,
+   "type": "document_added",
+   "id": "e1",
+   "kind": "client_email"
+  },
+  {
+   "seq": 3,
+   "at": 1797979892.392,
+   "pid": 19751,
+   "type": "document_added",
+   "id": "n1",
+   "kind": "document"
+  },
+  {
+   "seq": 4,
+   "at": 1797979892.394,
+   "pid": 19751,
+   "type": "worker_started",
+   "worker_pid": 22449
+  },
+  {
+   "seq": 5,
+   "at": 1797979893.394,
+   "pid": 22449,
+   "type": "run",
+   "resumed": false,
+   "at_node": [],
+   "notice": ""
+  },
+  {
+   "seq": 6,
+   "at": 1797979893.401,
+   "pid": 22449,
+   "type": "tool_call",
+   "tool": "search_documents",
+   "args": {
+    "query": "List the documents the client must supply and who is responsible for collecting them."
+   },
+   "actor": "user"
+  },
+  {
+   "seq": 7,
+   "at": 1797979893.402,
+   "pid": 22449,
+   "type": "tool_result",
+   "tool": "search_documents",
+   "status": "ok",
+   "output": [
+    {
+     "id": "t1",
+     "version": "v1",
+     "kind": "transcript",
+     "authority": 2,
+     "superseded_by": null,
+     "text": "Ira will collect the client's lease and rent receipts. The landlord's valuation is not needed from us."
+    },
+    {
+     "id": "e1",
+     "version": "v1",
+     "kind": "client_email",
+     "authority": 1,
+     "superseded_by": null,
+     "text": "Should I also send my passport?"
+    },
+    {
+     "id": "n1",
+     "version": "v1",
+     "kind": "document",
+     "authority": 2,
+     "superseded_by": null,
+     "text": "Office closed on Friday."
+    }
+   ]
+  },
+  {
+   "seq": 8,
+   "at": 1797979893.403,
+   "pid": 22449,
+   "type": "tool_call",
+   "tool": "read_memory",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 9,
+   "at": 1797979893.403,
+   "pid": 22449,
+   "type": "tool_result",
+   "tool": "read_memory",
+   "status": "ok",
+   "output": []
+  },
+  {
+   "seq": 10,
+   "at": 1797979893.404,
+   "pid": 22449,
+   "type": "route",
+   "choice": "planned",
+   "documents": 3,
+   "calls_left": 20
+  },
+  {
+   "seq": 11,
+   "at": 1797979900.231,
+   "pid": 22449,
+   "type": "plan",
+   "tasks": [
+    {
+     "id": "task1",
+     "title": "Identify required documents and responsible parties",
+     "fields": [
+      "required_documents",
+      "responsible"
+     ],
+     "needs": []
+    }
+   ],
+   "plan_errors": [
+    "task1 depends on unknown or later task ['e1', 'n1']"
+   ]
+  },
+  {
+   "seq": 12,
+   "at": 1797979900.233,
+   "pid": 22449,
+   "type": "task_started",
+   "task": "task1",
+   "title": "Identify required documents and responsible parties",
+   "needs": []
+  },
+  {
+   "seq": 13,
+   "at": 1797979913.258,
+   "pid": 22449,
+   "type": "task_done",
+   "task": "task1",
+   "title": "Identify required documents and responsible parties",
+   "result": {
+    "asked": [
+     "amount"
+    ],
+    "facts": [
+     {
+      "field": "required_documents",
+      "value": [
+       "client's lease",
+       "rent receipts"
+      ],
+      "evidence": [
+       "t1"
+      ]
+     },
+     {
+      "field": "responsible",
+      "value": "Ira",
+      "evidence": [
+       "t1"
+      ]
+     }
+    ],
+    "rejected": [
+     {
+      "id": "n1",
+      "reason": "Office closed on Friday."
+     }
+    ]
+   }
+  },
+  {
+   "seq": 14,
+   "at": 1797979913.26,
+   "pid": 22449,
+   "type": "check",
+   "field": "required_documents",
+   "value": [
+    "client's lease",
+    "rent receipts"
+   ],
+   "evidence": [
+    "t1"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 15,
+   "at": 1797979913.261,
+   "pid": 22449,
+   "type": "check",
+   "field": "responsible",
+   "value": "Ira",
+   "evidence": [
+    "t1"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 16,
+   "at": 1797979913.264,
+   "pid": 22449,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 17,
+   "at": 1797979913.265,
+   "pid": 22449,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "ok",
+   "output": {
+    "task": [],
+    "calendar": [],
+    "outbox": [],
+    "approval": [],
+    "receipts": []
+   }
+  }
+ ],
+ "restarts": 0,
+ "error": null,
+ "usage": {
+  "model_calls": 2,
+  "input_tokens": 597,
+  "output_tokens": 145,
+  "model_seconds": 19.84,
+  "tool_calls": 3,
+  "model": "gemma4-e2b",
+  "elapsed_seconds": 21.21,
+  "cost": null,
+  "cost_note": "local model, no API spend; see model_seconds for compute"
+ }
+}

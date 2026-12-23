@@ -1,0 +1,60 @@
+{
+ "auto": "You help a law firm. Answer the task from the sources. Return JSON.",
+ "history": [
+  {
+   "round": 1,
+   "rule_attribution": [
+    "reasoning",
+    "planning"
+   ],
+   "cause": "When extracting facts, ensure the extracted information directly and completely,",
+   "layer": "reasoning",
+   "instruction": "For every requested fact, meticulously cross-reference the source material to ensure that the extracted data accurately reflects the content of the source, avoiding inference or inclusion of extraneous details from other parts of the text.",
+   "keep": false,
+   "gained": [],
+   "regressions": [
+    "D3|facts.confirmed_hearing:is:None",
+    "D4|rejected_evidence_ids:is:S2"
+   ],
+   "regression_rate": "2/18"
+  },
+  {
+   "round": 2,
+   "rule_attribution": [
+    "reasoning",
+    "planning"
+   ],
+   "cause": "Ensure that every extracted fact is directly and verifiably supported by the 'o'",
+   "layer": "context",
+   "instruction": "When extracting information from legal sources, strictly limit the output to the explicit content found within the provided source material, ensuring that every piece of extracted data is directly traceable to the original text without any interpretation or addition.",
+   "keep": false,
+   "gained": [],
+   "regressions": [
+    "D4|rejected_evidence_ids:is:S2"
+   ],
+   "regression_rate": "1/18"
+  },
+  {
+   "round": 3,
+   "rule_attribution": [
+    "reasoning",
+    "planning"
+   ],
+   "cause": "Ensure all extracted facts are directly and verifiably supported by the provided",
+   "layer": "context",
+   "instruction": "Extract only the precise information requested from the source material, ensuring every piece of data is explicitly present in the text and nothing else.",
+   "keep": false,
+   "gained": [],
+   "regressions": [
+    "D4|rejected_evidence_ids:is:S2"
+   ],
+   "regression_rate": "1/18"
+  }
+ ],
+ "rollback_check": {
+  "keep": false,
+  "gained": [],
+  "regressions": [],
+  "regression_rate": "0/18"
+ }
+}

@@ -17,7 +17,7 @@ FIELDS = {
 DATES = {"hearing", "filing_deadline", "due"}
 COURT_DATES = {"hearing", "filing_deadline"}
 NUMBERS = {"notice_days", "exception_days"}
-ANCHORS = {"hearing": "hearing|listed", "filing_deadline": "filing|filed|deadline", "notice_days": "notice", "exception_days": "exception|emergency|urgent"}
+ANCHORS = {"hearing": "hearing|listed", "filing_deadline": r"\bfil(e|ed|ing)\b|deadline", "notice_days": "notice", "exception_days": "exception|emergency|urgent"}
 ROLE = re.compile(r"^(the |a )?(lawyer|advocate|counsel|attorney|mr|ms|mrs|dr)\.? ", re.I)
 ISO = re.compile(r"\d{4}-\d{2}-\d{2}")
 

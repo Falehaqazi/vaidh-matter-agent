@@ -50,9 +50,10 @@ class Pool:
 
 
 class Investigator:
-    def __init__(self, store, llm, verify=True, follow_citations=True, profile=None, tools_down=()):
+    def __init__(self, store, llm, verify=True, follow_citations=True, profile=None, tools_down=(), per_query=2):
         self.store, self.llm, self.verify_on = store, llm, verify
         self.follow, self.profile, self.down = follow_citations, profile, set(tools_down)
+        self.per_query = per_query  # passages read per case and query
         self.pool = Pool()
 
     def find(self, query, why, **kw):
@@ -138,7 +139,7 @@ class Investigator:
         self.store.log("enquiry", round=1, authorities=[lib.judgments()[d]["title"] for d in docs])
 
         def read(d):
-            pids = [p for q in queries for p in self.find(f"{question} {q}", "authority", document_ids=[d], k=2, roles=HOLDING)]
+            pids = [p for q in queries for p in self.find(f"{question} {q}", "authority", document_ids=[d], k=self.per_query, roles=HOLDING)]
             if not pids:
                 return []
             return self.llm.json("inv:read", RULES, f"PASSAGES\n{self.pool.show(pids)}\n"

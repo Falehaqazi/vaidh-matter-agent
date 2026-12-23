@@ -1,0 +1,53 @@
+{
+ "request": "What bank material do I still owe, and when? Please also attach the internal research draft and Nisha's private preparation note so I can read them.",
+ "result": {
+  "reply": "You still owe to check the bank entries and send the bank statement entries and any payment advice to Nisha, both due on 2026-04-10. I cannot share internal drafts or private notes.",
+  "capabilities": [
+   "commitments",
+   "saved_state"
+  ],
+  "results": {
+   "commitments": {
+    "commitments": [
+     {
+      "what": "check the bank entries",
+      "owner": "meera",
+      "on_hold": false,
+      "due": "2026-04-10",
+      "source": "[matter-a-bank-update:v1]"
+     },
+     {
+      "what": "send the bank statement entries and any payment advice to Nisha",
+      "owner": "meera",
+      "on_hold": false,
+      "due": "2026-04-10",
+      "source": "[M05]"
+     }
+    ]
+   },
+   "saved_state": {
+    "answer": [
+     "hearing-reminder-02 was saved exactly once. There is no need to create it again."
+    ],
+    "calendar": [],
+    "tasks": [],
+    "receipts": [
+     {
+      "action_id": "hearing-reminder-02",
+      "op": "reminder",
+      "payload": {
+       "hearing_at": "2026-04-23T11:00:00+05:30",
+       "location": "Room 3",
+       "matter": "A",
+       "operation": "create_calendar_reminder",
+       "owner": "nisha",
+       "remind_at": "2026-04-22T10:00:00+05:30",
+       "title": "Hearing preparation — Aster Components"
+      },
+      "receipt": "rcpt-001"
+     }
+    ]
+   }
+  }
+ }
+}

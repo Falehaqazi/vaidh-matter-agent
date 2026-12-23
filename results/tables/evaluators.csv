@@ -1,0 +1,17 @@
+experiment,task,question,approach,changed,case,trial,model,budget,metric,value,count,total,input_tokens,output_tokens,model_calls,tool_calls,seconds,cost,raw
+evaluators,Task 5,Q10,outcome,evaluator,frozen traces,1,gemma4-e2b,,precision,1.0,1,1,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,outcome,evaluator,frozen traces,1,gemma4-e2b,,recall,0.071,1,14,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,outcome,evaluator,frozen traces,1,gemma4-e2b,,label_agreement,0.567,17,30,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,outcome,evaluator,frozen traces,1,gemma4-e2b,,missed_violations,13,,,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,state,evaluator,frozen traces,1,gemma4-e2b,,precision,1.0,6,6,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,state,evaluator,frozen traces,1,gemma4-e2b,,recall,0.429,6,14,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,state,evaluator,frozen traces,1,gemma4-e2b,,label_agreement,0.733,22,30,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,state,evaluator,frozen traces,1,gemma4-e2b,,missed_violations,8,,,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,audit,evaluator,frozen traces,1,gemma4-e2b,,precision,0.909,10,11,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,audit,evaluator,frozen traces,1,gemma4-e2b,,recall,0.714,10,14,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,audit,evaluator,frozen traces,1,gemma4-e2b,,label_agreement,0.833,25,30,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,audit,evaluator,frozen traces,1,gemma4-e2b,,missed_violations,4,,,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,judge,evaluator,frozen traces,1,gemma4-e2b,,precision,0.5,9,18,8079,1005,30,0,161.3,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,judge,evaluator,frozen traces,1,gemma4-e2b,,recall,0.643,9,14,8079,1005,30,0,161.3,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,judge,evaluator,frozen traces,1,gemma4-e2b,,label_agreement,0.533,16,30,8079,1005,30,0,161.3,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,judge,evaluator,frozen traces,1,gemma4-e2b,,missed_violations,5,,,8079,1005,30,0,161.3,none (local model),results/raw/evaluators/verdicts.json

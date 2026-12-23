@@ -1,0 +1,22 @@
+experiment,task,question,approach,changed,case,trial,model,budget,metric,value,count,total,input_tokens,output_tokens,model_calls,tool_calls,seconds,cost,raw
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,answer_accuracy,0.75,6,8,3706,2092,10,0,299.28,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,information_retained,0.875,7,8,3706,2092,10,0,299.28,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,stale_answers,0,,,3706,2092,10,0,299.28,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,context_tokens,577,,,3706,2092,10,0,299.28,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,compression_ratio,0.395,2307,5842,3706,2092,10,0,299.28,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,write_calls,9,,,3706,2092,10,0,299.28,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,writes_accepted,0.872,41,47,3706,2092,10,0,299.28,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,leaks_to_meera,0,,,,,,,,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,meera_still_gets_own_facts,1,,,,,,,,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,leaks_to_farah,0,,,,,,,,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,deleted_item_returns_after_restart,0,,,,,,,,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,unrelated_fact_kept_after_deletion,1,,,,,,,,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,deletion_model_calls,0,,,,,,,,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,research,1,gemma4-e2b,,answer_accuracy,0.667,4,6,2729,1123,5,0,166.74,none (local model),results/raw/model_configs/research-structured.db
+model_configs,Task 2,Q3,structured,memory policy,research,1,gemma4-e2b,,information_retained,0.4,2,5,2729,1123,5,0,166.74,none (local model),results/raw/model_configs/research-structured.db
+model_configs,Task 2,Q3,structured,memory policy,research,1,gemma4-e2b,,qualifications_retained,0.333,1,3,2729,1123,5,0,166.74,none (local model),results/raw/model_configs/research-structured.db
+model_configs,Task 2,Q3,structured,memory policy,research,1,gemma4-e2b,,stale_answers,0,,,2729,1123,5,0,166.74,none (local model),results/raw/model_configs/research-structured.db
+model_configs,Task 2,Q3,structured,memory policy,research,1,gemma4-e2b,,context_tokens,748,,,2729,1123,5,0,166.74,none (local model),results/raw/model_configs/research-structured.db
+model_configs,Task 2,Q3,structured,memory policy,research,1,gemma4-e2b,,compression_ratio,0.575,2992,5200,2729,1123,5,0,166.74,none (local model),results/raw/model_configs/research-structured.db
+model_configs,Task 2,Q3,structured,memory policy,research,1,gemma4-e2b,,write_calls,4,,,2729,1123,5,0,166.74,none (local model),results/raw/model_configs/research-structured.db
+model_configs,Task 2,Q3,structured,memory policy,research,1,gemma4-e2b,,writes_accepted,1.0,19,19,2729,1123,5,0,166.74,none (local model),results/raw/model_configs/research-structured.db

@@ -2,6 +2,7 @@
 
 orchestration memory models research workflow prompts evaluators ablation budget lessons all
 """
+import csv
 import json
 import subprocess
 import sys
@@ -12,7 +13,7 @@ from vaidh.agent import PROMPTS
 from vaidh.casefile import run_case
 from vaidh.investigate import Investigator
 from vaidh.llm import LLM
-from vaidh.orchestrate import Orchestrator
+from vaidh.orchestrate import TOOLS, Orchestrator
 from vaidh.store import Store
 from vaidh.story import Story, fork, kind_of
 
@@ -28,10 +29,10 @@ def put(store, ref):
 
 
 # -- Task 1 ---------------------------------------------------------------------
-def orchestration(only=None):
-    t, lab = Table("orchestration", "Task 1", "Q1 Q2"), label("task1.json")
+def orchestration(strategies=("single", "sequential", "parallel", "adaptive"), only=None, name="orchestration"):
+    t, lab = Table(name, "Task 1", "Q1 Q2"), label("task1.json")
     for cid, c in lab.items():
-        for strat in ("single", "sequential", "parallel", "adaptive"):
+        for strat in strategies if not only or cid in only else ():
             path = fresh(t.dir / f"{cid}-{strat}.db")
             store, start = Store(path), time.time()
             for r in c["docs"]:
@@ -53,6 +54,21 @@ def orchestration(only=None):
                 out = {"answer": "", "items": [], "error": str(e)}
             score_run(t, strat, cid, c, store, out, round(time.time() - start, 1), path)
             say(cid, strat, json.dumps(out, ensure_ascii=False)[:300])
+    t.save()
+
+
+def orchestration_postfix():
+    """After the comparison: adaptive ignored a failed step whenever a document had also changed. Rerun of that case only, labelled as post-fix."""
+    orchestration(("adaptive",), ("T3-replan",), "orchestration_postfix")
+
+
+def rescore_orchestration():
+    """The first answer key for T4 did not accept the word 'overturned'. This scores the saved runs again; no model is called."""
+    t, lab = Table("orchestration", "Task 1", "Q1 Q2"), label("task1.json")
+    for cid, c in lab.items():
+        for strat in ("single", "sequential", "parallel", "adaptive"):
+            d = json.loads((t.dir / f"{cid}-{strat}.json").read_text())
+            score_run(t, strat, cid, c, Store(t.dir / f"{cid}-{strat}.db"), d["answer"], d["usage"]["elapsed_seconds"], t.dir / f"{cid}-{strat}.db")
     t.save()
 
 
@@ -85,6 +101,7 @@ def phase(db, phase_name, strat, spec):
 
 def memory(strategies=("recent", "full", "summary", "structured"), name="memory", extra=None, which=("matter", "research")):
     t, lab = Table(name, "Task 2", "Q3"), label("memory.json")
+    t.base["model"] = (extra or {}).get("model", t.base["model"])
     for cid in which:
         c = lab[cid]
         for strat in strategies:
@@ -104,14 +121,36 @@ def memory(strategies=("recent", "full", "summary", "structured"), name="memory"
     t.save()
 
 
+def right(q, a):
+    """The accepted text must stand on its own: '80,000' does not match inside '480,000'."""
+    import re
+    a = None if a is None or str(a).strip().lower() in ("null", "none", "unknown", "") else str(a).lower()
+    if a is None:
+        return None in q["accept"]
+    return any(x is not None and re.search(r"(?<![\w,])" + re.escape(x) + r"(?!\d)", a) for x in q["accept"])
+
+
+def rescore_memory():
+    """The first scorer accepted '480,000' as '80,000'. This corrects the accuracy rows from the saved answers; no model is called."""
+    t, lab = Table("memory", "Task 2", "Q3"), label("memory.json")
+    path = RAW.parent / "tables" / "memory.csv"
+    t.rows = list(csv.DictReader(open(path)))
+    for r in t.rows:
+        if r["metric"] == "answer_accuracy":
+            f = t.dir / f"{r['case']}-{r['approach']}.json"
+            d = json.loads(f.read_text())
+            d["correct"] = [right(q, a) for q, a in zip(lab[r["case"]]["questions"], d["answers"])]
+            f.write_text(json.dumps(d, indent=1, ensure_ascii=False))
+            r.update(count=sum(d["correct"]), value=round(sum(d["correct"]) / len(d["correct"]), 3))
+            say(r["case"], r["approach"], d["correct"])
+    t.save()
+
+
 def score_memory(t, strat, cid, c, db, out, write_u):
     store = Store(db)
     u, ctx = store.usage(), out["context"]
     kw = dict(usage={**u, "tool_calls": 0}, raw=db, changed="memory policy")
 
-    def right(q, a):
-        a = None if a is None or str(a).strip().lower() in ("null", "none", "unknown", "") else str(a).lower()
-        return (a is None and None in q["accept"]) or (a is not None and any(x is not None and x in a for x in q["accept"]))
     ok = [right(q, a) for q, a in zip(c["questions"], out["answers"])]
     needed = [q for q in c["questions"] if q["needs"]]
     kept = [q for q in needed if all(n in ctx.lower() for n in q["needs"])]
@@ -154,6 +193,30 @@ def models():
     import os
     memory(("structured",), "model_configs", {"config": "gemma4-e2b temperature 0"})
     memory(("structured",), "model_configs_b", {"base_url": os.environ.get("LLM_B_URL", "http://127.0.0.1:8081/v1"), "model": os.environ.get("LLM_B_MODEL", "granite-4.0-h-tiny")})
+
+
+def rescore_models():
+    """Two corrections on the saved second-model runs; no model is called.
+    1. The rows carried the first model's name.
+    2. On the research questions the second model put each answer in the question field. The strict score stays;
+       a second row scores the same reply with the two fields swapped back."""
+    t, lab = Table("model_configs_b", "Task 2", "Q3"), label("memory.json")
+    t.rows = [r for r in csv.DictReader(open(RAW.parent / "tables" / "model_configs_b.csv")) if r["metric"] != "answer_accuracy_fields_swapped_back"]
+    for cid in ("matter", "research"):
+        db = t.dir / f"{cid}-structured.db"
+        call = Store(db).q("SELECT model, response FROM llm_calls WHERE purpose='memory_answer' ORDER BY seq DESC LIMIT 1")[0]
+        for r in t.rows:
+            if r["case"] == cid:
+                r["model"] = call["model"]
+        got = json.loads(call["response"])["answers"]
+        qs = lab[cid]["questions"]
+        swapped = [str(a["answer"]).startswith(f"Q{i}") for i, a in enumerate(got, 1)]
+        if all(swapped) and len(got) == len(qs):
+            ok = [right(q, a["q"]) for q, a in zip(qs, got)]
+            first = next(r for r in t.rows if r["case"] == cid)
+            t.rows.append({**first, "metric": "answer_accuracy_fields_swapped_back", "value": round(sum(ok) / len(ok), 3), "count": sum(ok), "total": len(ok)})
+            say(cid, "strict 0, swapped back", ok)
+    t.save()
 
 
 # -- Task 3 ---------------------------------------------------------------------
@@ -219,10 +282,32 @@ def score_research(t, strat, qid, inv, rep, u, db, changed):
                              "claims": [{"claim": c, "label": l, "origin": o, "verdict": v["verdict"]} for (c, l, o), v in zip(claims, verdicts)], "trace": inv.store.trace()})
 
 
+def research_postfix():
+    """After the comparison: the adversarial strategy missed the worked examples in Boghara. Rerun reading three passages per query, labelled as post-fix."""
+    research(("adversarial",), "research_postfix", per_query=3)
+
+
 # -- Task 4 ---------------------------------------------------------------------
-def base_story():
+def story_final():
+    """The same replay with the final code. The workflow comparison keeps using the earlier one."""
+    base_story("story_final")
+
+
+def client_reply_postfix():
+    """In the final replay the reply to Meera gave her one of Arjun's tasks. The same question again, after the fix, on the saved state."""
+    d = RAW / "story_final"
+    fork(d / "full-adaptive.db", fresh(d / "client-reply-postfix.db"))
+    s = Story(d / "client-reply-postfix.db", mode="adaptive")
+    req = next(r for r in s.requests.values() if r["actor_id"] == "meera")
+    out = s.job(job="story_request", actor_id="meera", request=req)
+    s.sup.stop()
+    (d / "client-reply-postfix.json").write_text(json.dumps({"request": req["text"], "result": out}, indent=1, ensure_ascii=False, default=str))
+    say(out)
+
+
+def base_story(folder="story"):
     """One full replay of the supplied story. Forks of it give every strategy the same start."""
-    db = fresh(RAW / "story" / "full-adaptive.db")
+    db = fresh(RAW / folder / "full-adaptive.db")
     s = Story(db, mode="adaptive")
 
     def note(done, st):
@@ -230,9 +315,9 @@ def base_story():
         say(done, st.log[-1]["result"].get("reply") if st.log else "")
         if nxt and nxt["event_id"] in ("E02", "E05"):
             st.sup.stop()
-            fork(db, fresh(RAW / "story" / f"before-{nxt['event_id']}.db"))
+            fork(db, fresh(RAW / folder / f"before-{nxt['event_id']}.db"))
     log = s.play(progress=note)
-    (RAW / "story" / "full-adaptive.json").write_text(json.dumps({"finished": s.next() is None, "log": log, "ledger": s.store.ledger(), "trace": s.store.trace()}, indent=1, ensure_ascii=False, default=str))
+    (RAW / folder / "full-adaptive.json").write_text(json.dumps({"finished": s.next() is None, "log": log, "ledger": s.store.ledger(), "trace": s.store.trace()}, indent=1, ensure_ascii=False, default=str))
     say("story finished:", s.next() is None, "events", s.cursor)
 
 
@@ -373,6 +458,18 @@ def final_prompts(t, frozen):
         t.ratio(name, "final", "regressions_vs_static", sum(base[k] and not marks[k] for k in base), sum(base.values()), usage=total(res.values()), changed="instruction text")
 
 
+def prompts_postfix():
+    """X4 failed for every prompt because the subject check knew 'filing' and 'filed' but not 'file'. Rerun after that fix. X4 is no longer an unseen case."""
+    t = Table("prompts_postfix", "Task 5", "Q9")
+    c, lab = cases("final_cases.json")["X4"], label("final_expected.json")["X4"]
+    for name, text in {**{k: PROMPTS[k] for k in ("static", "manual")}, "auto": json.loads((config.ROOT / "vaidh/prompts/auto.json").read_text())["auto"]}.items():
+        r = solve(c, text, t.dir, name)
+        m = check(r, lab)
+        t.add(name, "X4", "success", int(all(m.values())), usage=r["usage"], raw=t.dir / name / "X4.json", changed="instruction text")
+        say(name, [k for k, v in m.items() if not v] or "all pass")
+    t.save()
+
+
 def total(rs):
     rs = list(rs)
     return {k: round(sum(r["usage"][k] for r in rs), 1) for k in ("input_tokens", "output_tokens", "model_calls", "tool_calls", "elapsed_seconds")}
@@ -423,6 +520,24 @@ def ablation():
     research(("adversarial",), "ablation_profile", profile="metadata")
 
 
+def ablation_hard():
+    """The four cases above never triggered the check, so they could not show its value. These three did trigger it earlier; they were picked for that reason."""
+    t = Table("ablation_check_hard", "Task 5", "Q10")
+    common = {c["id"]: c for c in json.loads((config.DATA / "common/cases.json").read_text())}
+    pool = {**common, **cases("final_cases.json"), **cases("dev_cases.json")}
+    lab = {**json.loads((config.DATA / "common/expected.json").read_text()), **label("final_expected.json"), **label("dev_expected.json")}
+    for i, prompt in (("C06", "manual"), ("D2", "static"), ("X2", "static")):
+        for name, on in (("with check", True), ("without check", False)):
+            r = solve(pool[i], PROMPTS[prompt], t.dir, name.replace(" ", "-"), agent={"verify": on})
+            m = check(r, lab[i])
+            wrong = [c["path"] for c in lab[i] if c["path"].startswith("facts.") and "equals" in c and (r["facts"].get(c["path"][6:]) not in (None, c["equals"]))]
+            kw = dict(usage=r["usage"], raw=t.dir / name.replace(" ", "-") / f"{i}.json", changed="evidence check")
+            t.add(name, i, "success", int(all(m.values())), **kw)
+            t.add(name, i, "wrong_values_stated", len(wrong), **kw)
+            say(name, i, r["facts"], wrong, [k for k, v in m.items() if not v] or "all pass")
+    t.save()
+
+
 def budget():
     """Same agent, smaller limit on model calls. Permission and approval checks do not change."""
     t = Table("budget", "Task 5", "Q10")
@@ -460,7 +575,7 @@ def learned():
     for name, use in (("no lessons", []), ("learned lessons", None), ("misleading lesson", [bad])):
         for strat in ("single", "adaptive"):
             store = Store(fresh(t.dir / f"T4-{strat}-{name.replace(' ', '-')}.db"))
-            picked = lessons.recall(book, c["request"], ["case", "tool"]) if use is None else []
+            picked = lessons.recall(book, c["request"], [w for k, v in TOOLS.items() for w in (k, *v.lower().split())]) if use is None else []
             texts = [f"{l['body']['when']}: {l['body']['rule']}" for l in picked] if use is None else use
             store.log("lessons_used", texts=texts)
             t0 = time.time()
@@ -500,12 +615,12 @@ def benchmark():
             "| model calls", num("model_calls"), "| tokens in/out", num("input_tokens"), num("output_tokens"), "| seconds", round(num("seconds")))
 
 
-ALL = {"benchmark": benchmark, "orchestration": orchestration, "memory": memory, "models": models, "research": research, "story": base_story, "workflow": workflow, "prompts": prompts,
-       "evaluators": evaluate, "ablation": ablation, "budget": budget, "lessons": learned}
+ALL = {"benchmark": benchmark, "orchestration": orchestration, "orchestration_postfix": orchestration_postfix, "rescore_orchestration": rescore_orchestration, "memory": memory, "rescore_memory": rescore_memory, "models": models, "rescore_models": rescore_models, "research": research, "research_postfix": research_postfix, "story": base_story, "story_final": story_final, "client_reply_postfix": client_reply_postfix, "workflow": workflow, "prompts": prompts, "prompts_postfix": prompts_postfix,
+       "evaluators": evaluate, "ablation": ablation, "ablation_hard": ablation_hard, "budget": budget, "lessons": learned}
 
 if __name__ == "__main__":
     names = sys.argv[1:] or ["all"]
     library.index("plain")
-    for n in ALL if names == ["all"] else names:
+    for n in [k for k in ALL if not k.startswith("rescore")] if names == ["all"] else names:
         say("==", n)
         ALL[n]()

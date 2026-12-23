@@ -1,0 +1,35 @@
+{
+ "context": "In R.L. Kalathia & Co vs State Of Gujarat, disputes arising from a discharge of contract via a full and final discharge voucher can be arbitrable if the execution of the voucher was due to fraud, coercion, or undue influence by the other party, rendering the discharge void. This principle applies even when a contractor signs a discharge voucher under economic duress to secure an admitted payment. However, if a claimant voluntarily reduces a claim and settles with the respondent, even under financial compulsion, the resulting accord and satisfaction is considered a free choice and binding, precluding subsequent arbitration. The facts of each case must be considered individually. An arbitration agreement subsists if disputes arose prior to final bill acceptance or if the respondent immediately protested payment after receiving it.",
+ "context_tokens": 210,
+ "full_chars": 5200,
+ "answers": [
+  "no",
+  "yes",
+  "no",
+  "null",
+  "immediately protested payment after receiving it",
+  "null"
+ ],
+ "correct": [
+  true,
+  true,
+  true,
+  false,
+  true,
+  false
+ ],
+ "retained": [
+  "In the insurance judgment's example of a claimant who voluntarily reduced the claim, is the settlement binding? yes or no",
+  "In the example where an admitted amount is withheld until a voucher is signed, is the discharge voluntary? yes or no",
+  "In the NTPC case, what did the contractor do immediately after receiving the final bill payment?"
+ ],
+ "stale": [],
+ "memory": [
+  {
+   "id": "summary",
+   "status": "active",
+   "value": "In R.L. Kalathia & Co vs State Of Gujarat, disputes arising from a discharge of contract via a full and final discharge voucher can be arbitrable if the execution of the voucher was due to fraud, coercion, or undue influence by the other party, rendering the discharge void. This principle applies even when a contractor signs a discharge voucher under economic duress to secure an admitted payment. However, if a claimant voluntarily reduces a claim and settles with the respondent, even under financial compulsion, the resulting accord and satisfaction is considered a free choice and binding, precluding subsequent arbitration. The facts of each case must be considered individually. An arbitration agreement subsists if disputes arose prior to final bill acceptance or if the respondent immediately protested payment after receiving it."
+  }
+ ],
+ "trace": []
+}

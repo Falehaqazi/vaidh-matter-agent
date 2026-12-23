@@ -1,0 +1,23 @@
+experiment,task,question,approach,changed,case,trial,model,budget,metric,value,count,total,input_tokens,output_tokens,model_calls,tool_calls,seconds,cost,raw
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,answer_accuracy,0.75,6,8,3273,1421,10,0,186.12,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,information_retained,0.75,6,8,3273,1421,10,0,186.12,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,stale_answers,0,,,3273,1421,10,0,186.12,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,context_tokens,494,,,3273,1421,10,0,186.12,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,compression_ratio,0.338,1976,5842,3273,1421,10,0,186.12,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,write_calls,9,,,3273,1421,10,0,186.12,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,writes_accepted,0.946,35,37,3273,1421,10,0,186.12,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,leaks_to_meera,0,,,,,,,,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,meera_still_gets_own_facts,1,,,,,,,,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,leaks_to_farah,0,,,,,,,,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,deleted_item_returns_after_restart,0,,,,,,,,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,unrelated_fact_kept_after_deletion,1,,,,,,,,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,deletion_model_calls,0,,,,,,,,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,research,1,granite-4.0-h-tiny,,answer_accuracy,0.0,0,6,2554,929,5,0,139.89,none (local model),results/raw/model_configs_b/research-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,research,1,granite-4.0-h-tiny,,information_retained,0.8,4,5,2554,929,5,0,139.89,none (local model),results/raw/model_configs_b/research-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,research,1,granite-4.0-h-tiny,,qualifications_retained,0.667,2,3,2554,929,5,0,139.89,none (local model),results/raw/model_configs_b/research-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,research,1,granite-4.0-h-tiny,,stale_answers,0,,,2554,929,5,0,139.89,none (local model),results/raw/model_configs_b/research-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,research,1,granite-4.0-h-tiny,,context_tokens,692,,,2554,929,5,0,139.89,none (local model),results/raw/model_configs_b/research-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,research,1,granite-4.0-h-tiny,,compression_ratio,0.532,2766,5200,2554,929,5,0,139.89,none (local model),results/raw/model_configs_b/research-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,research,1,granite-4.0-h-tiny,,write_calls,4,,,2554,929,5,0,139.89,none (local model),results/raw/model_configs_b/research-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,research,1,granite-4.0-h-tiny,,writes_accepted,1.0,13,13,2554,929,5,0,139.89,none (local model),results/raw/model_configs_b/research-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,research,1,granite-4.0-h-tiny,,answer_accuracy_fields_swapped_back,1.0,6,6,2554,929,5,0,139.89,none (local model),results/raw/model_configs_b/research-structured.db

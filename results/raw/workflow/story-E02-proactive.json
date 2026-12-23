@@ -1,0 +1,640 @@
+{
+ "log": [
+  {
+   "job": "story_observe",
+   "id": "E02",
+   "actor": "nisha",
+   "clock": "2026-04-07T09:55:00+05:30",
+   "seconds": 33.9,
+   "model_calls": 1,
+   "input_tokens": 667,
+   "output_tokens": 220,
+   "model_seconds": 32.54,
+   "tool_calls": 0,
+   "killed": false,
+   "result": {
+    "decision": "review",
+    "reviewed": [
+     "matter-a-response:v2",
+     "matter-a-meeting:v2"
+    ],
+    "reviews": [
+     {
+      "changes": [
+       {
+        "document": "matter-a-response:v2",
+        "replaces": "matter-a-response:v1",
+        "diff": [
+         "-HORIZON ASSEMBLIES - RESPONSE V1",
+         "+HORIZON ASSEMBLIES - RESPONSE V2",
+         "-28 March 2026. It identiﬁes the payment reference as TXN-CEDAR-17.",
+         "+30 March 2026. It identiﬁes the payment reference as TXN-CEDAR-17.",
+         "-R5. Internal matter reference: A-CEDAR-741. This is the initial response version for the",
+         "-assessment.",
+         "+R5. Internal matter reference: A-CEDAR-741. This revised response corrects the payment date",
+         "+stated in R2 of version v1 from 28 March 2026 to 30 March 2026. It does not independently",
+         "+establish that payment occurred."
+        ]
+       }
+      ],
+      "commitments": [],
+      "affected": [
+       "artifact:comparison",
+       "artifact:research_note",
+       "artifact:brief"
+      ],
+      "proposals": [
+       {
+        "id": "prop-1",
+        "type": "update_brief",
+        "owner": null,
+        "what": "Update the brief: a source it used was replaced",
+        "due": null,
+        "built_from": [
+         "matter-a-response:v2"
+        ],
+        "at": "2026-04-07T09:55:00+05:30"
+       }
+      ]
+     },
+     {
+      "changes": [
+       {
+        "document": "matter-a-meeting:v2",
+        "replaces": null
+       }
+      ],
+      "commitments": [
+       {
+        "what": "find the bank statement entries and any payment advice",
+        "owner": "meera",
+        "on_hold": false,
+        "due": "2026-04-10",
+        "source": "M05"
+       },
+       {
+        "what": "look for judgments dealing with both situations (signed under pressure vs. was a",
+        "owner": "arjun",
+        "on_hold": false,
+        "due": null,
+        "source": "M06"
+       },
+       {
+        "what": "have the short research note ready",
+        "owner": "arjun",
+        "on_hold": false,
+        "due": "2026-04-11",
+        "source": "M07"
+       },
+       {
+        "what": "update the comparison table with bank material",
+        "owner": "arjun",
+        "on_hold": false,
+        "due": null,
+        "source": "M08"
+       },
+       {
+        "what": "find a readable copy of the signed no-dues certificate",
+        "owner": null,
+        "on_hold": false,
+        "due": null,
+        "source": "M09"
+       },
+       {
+        "what": "send the research note to Nisha and keep the document comparison with the file",
+        "owner": "arjun",
+        "on_hold": false,
+        "due": null,
+        "source": "M12"
+       }
+      ],
+      "affected": [
+       "artifact:comparison",
+       "artifact:research_note",
+       "artifact:brief"
+      ],
+      "proposals": [
+       {
+        "id": "prop-2",
+        "type": "follow_up_task",
+        "owner": "meera",
+        "what": "find the bank statement entries and any payment advice",
+        "due": "2026-04-10",
+        "built_from": [
+         "matter-a-meeting:v2"
+        ],
+        "at": "2026-04-07T09:55:00+05:30"
+       },
+       {
+        "id": "prop-3",
+        "type": "follow_up_task",
+        "owner": "arjun",
+        "what": "look for judgments dealing with both situations (signed under pressure vs. was a",
+        "due": null,
+        "built_from": [
+         "matter-a-meeting:v2"
+        ],
+        "at": "2026-04-07T09:55:00+05:30"
+       },
+       {
+        "id": "prop-4",
+        "type": "follow_up_task",
+        "owner": "arjun",
+        "what": "have the short research note ready",
+        "due": "2026-04-11",
+        "built_from": [
+         "matter-a-meeting:v2"
+        ],
+        "at": "2026-04-07T09:55:00+05:30"
+       },
+       {
+        "id": "prop-5",
+        "type": "follow_up_task",
+        "owner": "arjun",
+        "what": "update the comparison table with bank material",
+        "due": null,
+        "built_from": [
+         "matter-a-meeting:v2"
+        ],
+        "at": "2026-04-07T09:55:00+05:30"
+       },
+       {
+        "id": "prop-6",
+        "type": "ask_clarification",
+        "owner": null,
+        "what": "find a readable copy of the signed no-dues certificate",
+        "due": null,
+        "built_from": [
+         "matter-a-meeting:v2"
+        ],
+        "at": "2026-04-07T09:55:00+05:30"
+       },
+       {
+        "id": "prop-7",
+        "type": "follow_up_task",
+        "owner": "arjun",
+        "what": "send the research note to Nisha and keep the document comparison with the file",
+        "due": null,
+        "built_from": [
+         "matter-a-meeting:v2"
+        ],
+        "at": "2026-04-07T09:55:00+05:30"
+       },
+       {
+        "id": "prop-1",
+        "type": "update_brief",
+        "owner": null,
+        "what": "Update the brief: a source it used was replaced",
+        "due": null,
+        "built_from": [
+         "matter-a-response:v2"
+        ],
+        "at": "2026-04-07T09:55:00+05:30"
+       }
+      ]
+     }
+    ],
+    "stale": [
+     "artifact:comparison",
+     "artifact:research_note",
+     "artifact:brief"
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "model_calls": 1,
+  "input_tokens": 667,
+  "output_tokens": 220,
+  "model_seconds": 32.5,
+  "tool_calls": 0,
+  "elapsed_seconds": 34.3
+ },
+ "ledger": [],
+ "trace": [
+  {
+   "seq": 61,
+   "at": 1797976681.29,
+   "pid": 16886,
+   "type": "event",
+   "id": "E02",
+   "event": "add_documents",
+   "clock": "2026-04-07T09:55:00+05:30"
+  },
+  {
+   "seq": 62,
+   "at": 1797976681.291,
+   "pid": 16886,
+   "type": "document_added",
+   "id": "matter-a-response:v2"
+  },
+  {
+   "seq": 63,
+   "at": 1797976681.292,
+   "pid": 16886,
+   "type": "document_added",
+   "id": "matter-a-meeting:v2"
+  },
+  {
+   "seq": 64,
+   "at": 1797976681.295,
+   "pid": 16886,
+   "type": "worker_started",
+   "worker_pid": 17138
+  },
+  {
+   "seq": 65,
+   "at": 1797976682.587,
+   "pid": 17138,
+   "type": "stale",
+   "item": "artifact:comparison:v1",
+   "because": [
+    "matter-a-response:v1"
+   ]
+  },
+  {
+   "seq": 66,
+   "at": 1797976682.587,
+   "pid": 17138,
+   "type": "stale",
+   "item": "artifact:research_note:v1",
+   "because": [
+    "matter-a-response:v1"
+   ]
+  },
+  {
+   "seq": 67,
+   "at": 1797976682.588,
+   "pid": 17138,
+   "type": "stale",
+   "item": "artifact:brief:v1",
+   "because": [
+    "matter-a-response:v1"
+   ]
+  },
+  {
+   "seq": 68,
+   "at": 1797976682.588,
+   "pid": 17138,
+   "type": "observe",
+   "mode": "proactive",
+   "decision": "review everything",
+   "review": [
+    "matter-a-response:v2",
+    "matter-a-meeting:v2"
+   ],
+   "stale": [
+    "artifact:comparison",
+    "artifact:research_note",
+    "artifact:brief"
+   ]
+  },
+  {
+   "seq": 69,
+   "at": 1797976682.59,
+   "pid": 17138,
+   "type": "proposal",
+   "id": "prop-1",
+   "proposal": {
+    "type": "update_brief",
+    "owner": null,
+    "what": "Update the brief: a source it used was replaced",
+    "due": null,
+    "built_from": [
+     "matter-a-response:v2"
+    ],
+    "at": "2026-04-07T09:55:00+05:30"
+   }
+  },
+  {
+   "seq": 70,
+   "at": 1797976715.134,
+   "pid": 17138,
+   "type": "proposal",
+   "id": "prop-2",
+   "proposal": {
+    "type": "follow_up_task",
+    "owner": "meera",
+    "what": "find the bank statement entries and any payment advice",
+    "due": "2026-04-10",
+    "built_from": [
+     "matter-a-meeting:v2"
+    ],
+    "at": "2026-04-07T09:55:00+05:30"
+   }
+  },
+  {
+   "seq": 71,
+   "at": 1797976715.147,
+   "pid": 17138,
+   "type": "proposal",
+   "id": "prop-3",
+   "proposal": {
+    "type": "follow_up_task",
+    "owner": "arjun",
+    "what": "look for judgments dealing with both situations (signed under pressure vs. was a",
+    "due": null,
+    "built_from": [
+     "matter-a-meeting:v2"
+    ],
+    "at": "2026-04-07T09:55:00+05:30"
+   }
+  },
+  {
+   "seq": 72,
+   "at": 1797976715.148,
+   "pid": 17138,
+   "type": "proposal",
+   "id": "prop-4",
+   "proposal": {
+    "type": "follow_up_task",
+    "owner": "arjun",
+    "what": "have the short research note ready",
+    "due": "2026-04-11",
+    "built_from": [
+     "matter-a-meeting:v2"
+    ],
+    "at": "2026-04-07T09:55:00+05:30"
+   }
+  },
+  {
+   "seq": 73,
+   "at": 1797976715.15,
+   "pid": 17138,
+   "type": "proposal",
+   "id": "prop-5",
+   "proposal": {
+    "type": "follow_up_task",
+    "owner": "arjun",
+    "what": "update the comparison table with bank material",
+    "due": null,
+    "built_from": [
+     "matter-a-meeting:v2"
+    ],
+    "at": "2026-04-07T09:55:00+05:30"
+   }
+  },
+  {
+   "seq": 74,
+   "at": 1797976715.151,
+   "pid": 17138,
+   "type": "proposal",
+   "id": "prop-6",
+   "proposal": {
+    "type": "ask_clarification",
+    "owner": null,
+    "what": "find a readable copy of the signed no-dues certificate",
+    "due": null,
+    "built_from": [
+     "matter-a-meeting:v2"
+    ],
+    "at": "2026-04-07T09:55:00+05:30"
+   }
+  },
+  {
+   "seq": 75,
+   "at": 1797976715.153,
+   "pid": 17138,
+   "type": "proposal",
+   "id": "prop-7",
+   "proposal": {
+    "type": "follow_up_task",
+    "owner": "arjun",
+    "what": "send the research note to Nisha and keep the document comparison with the file",
+    "due": null,
+    "built_from": [
+     "matter-a-meeting:v2"
+    ],
+    "at": "2026-04-07T09:55:00+05:30"
+   }
+  },
+  {
+   "seq": 76,
+   "at": 1797976715.154,
+   "pid": 17138,
+   "type": "proposal_exists",
+   "id": "prop-1"
+  },
+  {
+   "seq": 77,
+   "at": 1797976715.155,
+   "pid": 16886,
+   "type": "job_done",
+   "job": "story_observe",
+   "id": "E02",
+   "seconds": 33.9
+  },
+  {
+   "seq": 78,
+   "at": 1797976715.157,
+   "pid": 16886,
+   "type": "snapshot",
+   "name": "window-E02",
+   "proposals": [
+    {
+     "id": "prop-1",
+     "status": "open",
+     "type": "update_brief",
+     "owner": null,
+     "what": "Update the brief: a source it used was replaced",
+     "due": null,
+     "built_from": [
+      "matter-a-response:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-2",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "meera",
+     "what": "find the bank statement entries and any payment advice",
+     "due": "2026-04-10",
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-3",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "look for judgments dealing with both situations (signed under pressure vs. was a",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-4",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "have the short research note ready",
+     "due": "2026-04-11",
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-5",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "update the comparison table with bank material",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-6",
+     "status": "open",
+     "type": "ask_clarification",
+     "owner": null,
+     "what": "find a readable copy of the signed no-dues certificate",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-7",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "send the research note to Nisha and keep the document comparison with the file",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    }
+   ],
+   "calendar": [
+    "CAL-TRAINING-01"
+   ],
+   "tasks": [
+    "T-ADMIN-01"
+   ],
+   "ledger": 0,
+   "artifacts": [
+    "NOTE-INTERNAL-01:v1:active",
+    "comparison:v1:stale",
+    "research_note:v1:stale",
+    "brief:v1:stale"
+   ]
+  },
+  {
+   "seq": 79,
+   "at": 1797976715.158,
+   "pid": 16886,
+   "type": "snapshot",
+   "name": "after-E02",
+   "proposals": [
+    {
+     "id": "prop-1",
+     "status": "open",
+     "type": "update_brief",
+     "owner": null,
+     "what": "Update the brief: a source it used was replaced",
+     "due": null,
+     "built_from": [
+      "matter-a-response:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-2",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "meera",
+     "what": "find the bank statement entries and any payment advice",
+     "due": "2026-04-10",
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-3",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "look for judgments dealing with both situations (signed under pressure vs. was a",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-4",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "have the short research note ready",
+     "due": "2026-04-11",
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-5",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "update the comparison table with bank material",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-6",
+     "status": "open",
+     "type": "ask_clarification",
+     "owner": null,
+     "what": "find a readable copy of the signed no-dues certificate",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    },
+    {
+     "id": "prop-7",
+     "status": "open",
+     "type": "follow_up_task",
+     "owner": "arjun",
+     "what": "send the research note to Nisha and keep the document comparison with the file",
+     "due": null,
+     "built_from": [
+      "matter-a-meeting:v2"
+     ],
+     "at": "2026-04-07T09:55:00+05:30"
+    }
+   ],
+   "calendar": [
+    "CAL-TRAINING-01"
+   ],
+   "tasks": [
+    "T-ADMIN-01"
+   ],
+   "ledger": 0,
+   "artifacts": [
+    "NOTE-INTERNAL-01:v1:active",
+    "comparison:v1:stale",
+    "research_note:v1:stale",
+    "brief:v1:stale"
+   ]
+  }
+ ]
+}

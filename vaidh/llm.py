@@ -33,9 +33,9 @@ def enum(*v):
 
 
 def tidy(v):
-    """Small models sometimes try to close the JSON from inside a string. Cut that tail off and drop items with no words in them."""
+    """Small models sometimes try to close the JSON, or start the next field, from inside a string. Cut that tail off and drop items with no words in them."""
     if isinstance(v, str):
-        cut = re.split(r"```|\]?\}\s*[\]}]|\}\s*\{", v)[0]
+        cut = re.split(r"```|\]?\}\s*[\]}]|\}\s*\{|\w+_\w+\"?\s*:\s*\"", v)[0]
         return cut if cut == v else cut.rstrip(" ,;\"'{}[]")
     if isinstance(v, list):
         return [t for t in map(tidy, v) if not (isinstance(t, str) and not re.search(r"\w", t))]

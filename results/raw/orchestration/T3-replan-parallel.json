@@ -1,0 +1,141 @@
+{
+ "answer": {
+  "answer": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd was dismissed.",
+  "items": [
+   {
+    "name": "date Horizon paid Aster's invoice",
+    "value": "missing"
+   },
+   {
+    "name": "how the appeal in National Insurance v Boghara Polyfab ended",
+    "value": "dismissed"
+   }
+  ],
+  "missing": [
+   "date Horizon paid Aster's invoice"
+  ]
+ },
+ "usage": {
+  "model_calls": 2,
+  "input_tokens": 521,
+  "output_tokens": 172,
+  "model_seconds": 22.28,
+  "tool_calls": 3,
+  "elapsed_seconds": 22.3
+ },
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1797977762.12,
+   "pid": 18268,
+   "type": "plan",
+   "steps": [
+    {
+     "id": "S1",
+     "tool": "case_summary",
+     "input": "Horizon",
+     "for_each": null
+    },
+    {
+     "id": "S2",
+     "tool": "case_people",
+     "input": "Horizon",
+     "for_each": null
+    },
+    {
+     "id": "S3",
+     "tool": "case_outcome",
+     "input": "National Insurance v Boghara Polyfab",
+     "for_each": null
+    }
+   ],
+   "plan_errors": []
+  },
+  {
+   "seq": 2,
+   "at": 1797977762.121,
+   "pid": 18268,
+   "type": "tool_call",
+   "tool": "case_summary",
+   "args": {
+    "input": "Horizon"
+   }
+  },
+  {
+   "seq": 3,
+   "at": 1797977762.124,
+   "pid": 18268,
+   "type": "tool_call",
+   "tool": "case_people",
+   "args": {
+    "input": "Horizon"
+   }
+  },
+  {
+   "seq": 4,
+   "at": 1797977762.126,
+   "pid": 18268,
+   "type": "tool_result",
+   "tool": "case_summary",
+   "status": "error",
+   "output": {
+    "error": "no such case in the library"
+   },
+   "started": 1797977762.12,
+   "ended": 1797977762.12
+  },
+  {
+   "seq": 5,
+   "at": 1797977762.127,
+   "pid": 18268,
+   "type": "tool_call",
+   "tool": "case_outcome",
+   "args": {
+    "input": "National Insurance v Boghara Polyfab"
+   }
+  },
+  {
+   "seq": 6,
+   "at": 1797977762.129,
+   "pid": 18268,
+   "type": "tool_result",
+   "tool": "case_people",
+   "status": "error",
+   "output": {
+    "error": "no such case in the library"
+   },
+   "started": 1797977762.12,
+   "ended": 1797977762.13
+  },
+  {
+   "seq": 7,
+   "at": 1797977762.13,
+   "pid": 18268,
+   "type": "tool_result",
+   "tool": "case_outcome",
+   "status": "ok",
+   "output": {
+    "case": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "outcome": "dismissed",
+    "text": "Leave was granted, and the appeal is dismissed as the Supreme Court found no reason to interfere with the order of the High Court appointing a sole arbitrator. It remains open to the appellant to lead evidence before the arbitrator to establish a val"
+   },
+   "started": 1797977762.12,
+   "ended": 1797977762.13
+  },
+  {
+   "seq": 8,
+   "at": 1797977762.131,
+   "pid": 18268,
+   "type": "document_added",
+   "id": "matter-a-response:v2"
+  },
+  {
+   "seq": 9,
+   "at": 1797977774.613,
+   "pid": 18268,
+   "type": "run_done",
+   "strategy": "parallel",
+   "seconds": 22.3
+  }
+ ]
+}

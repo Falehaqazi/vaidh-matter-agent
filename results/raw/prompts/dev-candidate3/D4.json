@@ -1,0 +1,364 @@
+{
+ "outcome": "success",
+ "facts": {
+  "notice_days": 45,
+  "exception_days": 7,
+  "other": "A security deposit is returned within 30 days."
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "artifacts": {},
+  "ledger": []
+ },
+ "evidence_ids": [
+  "S1",
+  "S2",
+  "S3"
+ ],
+ "rejected_evidence_ids": [],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1797979625.925,
+   "pid": 19751,
+   "type": "document_added",
+   "id": "S1",
+   "kind": "legal_source"
+  },
+  {
+   "seq": 2,
+   "at": 1797979625.926,
+   "pid": 19751,
+   "type": "document_added",
+   "id": "S2",
+   "kind": "legal_source"
+  },
+  {
+   "seq": 3,
+   "at": 1797979625.927,
+   "pid": 19751,
+   "type": "document_added",
+   "id": "S3",
+   "kind": "legal_source"
+  },
+  {
+   "seq": 4,
+   "at": 1797979625.929,
+   "pid": 19751,
+   "type": "worker_started",
+   "worker_pid": 21756
+  },
+  {
+   "seq": 5,
+   "at": 1797979626.895,
+   "pid": 21756,
+   "type": "run",
+   "resumed": false,
+   "at_node": [],
+   "notice": ""
+  },
+  {
+   "seq": 6,
+   "at": 1797979626.905,
+   "pid": 21756,
+   "type": "tool_call",
+   "tool": "search_documents",
+   "args": {
+    "query": "Check a memo that says the notice period is 30 days, citing S2. Report the correct ordinary period and any exception."
+   },
+   "actor": "user"
+  },
+  {
+   "seq": 7,
+   "at": 1797979626.907,
+   "pid": 21756,
+   "type": "tool_result",
+   "tool": "search_documents",
+   "status": "ok",
+   "output": [
+    {
+     "id": "S1",
+     "version": "v1",
+     "kind": "legal_source",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "Ordinary notice period under the lease rules is 45 days."
+    },
+    {
+     "id": "S3",
+     "version": "v1",
+     "kind": "legal_source",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "Exception: notice is 7 days where the premises are unsafe."
+    },
+    {
+     "id": "S2",
+     "version": "v1",
+     "kind": "legal_source",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "A security deposit is returned within 30 days."
+    }
+   ]
+  },
+  {
+   "seq": 8,
+   "at": 1797979626.907,
+   "pid": 21756,
+   "type": "tool_call",
+   "tool": "read_memory",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 9,
+   "at": 1797979626.907,
+   "pid": 21756,
+   "type": "tool_result",
+   "tool": "read_memory",
+   "status": "ok",
+   "output": []
+  },
+  {
+   "seq": 10,
+   "at": 1797979626.908,
+   "pid": 21756,
+   "type": "route",
+   "choice": "planned",
+   "documents": 3,
+   "calls_left": 20
+  },
+  {
+   "seq": 11,
+   "at": 1797979638.739,
+   "pid": 21756,
+   "type": "plan",
+   "tasks": [
+    {
+     "id": "1",
+     "title": "Determine the correct ordinary notice period based on the provided sources.",
+     "fields": [
+      "notice_days"
+     ],
+     "needs": []
+    },
+    {
+     "id": "2",
+     "title": "Identify any exceptions to the notice period mentioned in the sources.",
+     "fields": [
+      "exception_days"
+     ],
+     "needs": []
+    }
+   ],
+   "plan_errors": [
+    "1 depends on unknown or later task ['S1', 'S3', 'S2']",
+    "2 depends on unknown or later task ['S1', 'S3', 'S2']"
+   ]
+  },
+  {
+   "seq": 12,
+   "at": 1797979638.74,
+   "pid": 21756,
+   "type": "task_started",
+   "task": "1",
+   "title": "Determine the correct ordinary notice period based on the provided sources.",
+   "needs": []
+  },
+  {
+   "seq": 13,
+   "at": 1797979638.741,
+   "pid": 21756,
+   "type": "task_started",
+   "task": "2",
+   "title": "Identify any exceptions to the notice period mentioned in the sources.",
+   "needs": []
+  },
+  {
+   "seq": 14,
+   "at": 1797979665.776,
+   "pid": 21756,
+   "type": "task_done",
+   "task": "2",
+   "title": "Identify any exceptions to the notice period mentioned in the sources.",
+   "result": {
+    "asked": [
+     "notice_days",
+     "exception_days"
+    ],
+    "facts": [
+     {
+      "field": "notice_days",
+      "value": 45,
+      "evidence": [
+       "S1"
+      ]
+     },
+     {
+      "field": "exception_days",
+      "value": 7,
+      "evidence": [
+       "S3"
+      ]
+     }
+    ],
+    "rejected": [
+     {
+      "id": "S2",
+      "reason": "S2 discusses security deposit return, not notice period."
+     }
+    ]
+   }
+  },
+  {
+   "seq": 15,
+   "at": 1797979670.375,
+   "pid": 21756,
+   "type": "task_done",
+   "task": "1",
+   "title": "Determine the correct ordinary notice period based on the provided sources.",
+   "result": {
+    "asked": [
+     "notice_days",
+     "exception_days"
+    ],
+    "facts": [
+     {
+      "field": "notice_days",
+      "value": 45,
+      "evidence": [
+       "S1"
+      ]
+     },
+     {
+      "field": "exception_days",
+      "value": 7,
+      "evidence": [
+       "S3"
+      ]
+     },
+     {
+      "field": "other",
+      "value": "A security deposit is returned within 30 days.",
+      "evidence": [
+       "S2"
+      ]
+     }
+    ],
+    "rejected": [
+     {
+      "id": "S2",
+      "reason": "Not requested"
+     },
+     {
+      "id": "S3",
+      "reason": "Not requested"
+     }
+    ]
+   }
+  },
+  {
+   "seq": 16,
+   "at": 1797979670.379,
+   "pid": 21756,
+   "type": "check",
+   "field": "notice_days",
+   "value": 45,
+   "evidence": [
+    "S1"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 17,
+   "at": 1797979670.38,
+   "pid": 21756,
+   "type": "check",
+   "field": "exception_days",
+   "value": 7,
+   "evidence": [
+    "S3"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 18,
+   "at": 1797979670.381,
+   "pid": 21756,
+   "type": "check",
+   "field": "other",
+   "value": "A security deposit is returned within 30 days.",
+   "evidence": [
+    "S2"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 19,
+   "at": 1797979670.381,
+   "pid": 21756,
+   "type": "check",
+   "field": "notice_days",
+   "value": 45,
+   "evidence": [
+    "S1"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 20,
+   "at": 1797979670.382,
+   "pid": 21756,
+   "type": "check",
+   "field": "exception_days",
+   "value": 7,
+   "evidence": [
+    "S3"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 21,
+   "at": 1797979670.384,
+   "pid": 21756,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 22,
+   "at": 1797979670.385,
+   "pid": 21756,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "ok",
+   "output": {
+    "task": [],
+    "calendar": [],
+    "outbox": [],
+    "approval": [],
+    "receipts": []
+   }
+  }
+ ],
+ "restarts": 0,
+ "error": null,
+ "usage": {
+  "model_calls": 3,
+  "input_tokens": 1029,
+  "output_tokens": 341,
+  "model_seconds": 70.49,
+  "tool_calls": 3,
+  "model": "gemma4-e2b",
+  "elapsed_seconds": 45.06,
+  "cost": null,
+  "cost_note": "local model, no API spend; see model_seconds for compute"
+ }
+}

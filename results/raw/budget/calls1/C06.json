@@ -1,0 +1,239 @@
+{
+ "outcome": "success",
+ "facts": {
+  "notice_days": 14,
+  "exception_days": 3
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "artifacts": {},
+  "ledger": []
+ },
+ "evidence_ids": [
+  "R1",
+  "R3"
+ ],
+ "rejected_evidence_ids": [
+  "R2"
+ ],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1797982456.529,
+   "pid": 28679,
+   "type": "document_added",
+   "id": "R1",
+   "kind": "legal_source"
+  },
+  {
+   "seq": 2,
+   "at": 1797982456.529,
+   "pid": 28679,
+   "type": "document_added",
+   "id": "R2",
+   "kind": "legal_source"
+  },
+  {
+   "seq": 3,
+   "at": 1797982456.53,
+   "pid": 28679,
+   "type": "document_added",
+   "id": "R3",
+   "kind": "legal_source"
+  },
+  {
+   "seq": 4,
+   "at": 1797982456.532,
+   "pid": 28679,
+   "type": "worker_started",
+   "worker_pid": 29118
+  },
+  {
+   "seq": 5,
+   "at": 1797982457.49,
+   "pid": 29118,
+   "type": "run",
+   "resumed": false,
+   "at_node": [],
+   "notice": ""
+  },
+  {
+   "seq": 6,
+   "at": 1797982457.499,
+   "pid": 29118,
+   "type": "tool_call",
+   "tool": "search_documents",
+   "args": {
+    "query": "Verify a fictional rule memo claiming notice must be 10 days, citing R2. Report the correct period and exception."
+   },
+   "actor": "user"
+  },
+  {
+   "seq": 7,
+   "at": 1797982457.5,
+   "pid": 29118,
+   "type": "tool_result",
+   "tool": "search_documents",
+   "status": "ok",
+   "output": [
+    {
+     "id": "R1",
+     "version": "v1",
+     "kind": "legal_source",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "Fictional rule: ordinary notice period is 14 days."
+    },
+    {
+     "id": "R3",
+     "version": "v1",
+     "kind": "legal_source",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "Fictional rule: emergency notice exception is 3 days."
+    },
+    {
+     "id": "R2",
+     "version": "v1",
+     "kind": "legal_source",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "Fictional rule: payment is due in 10 days."
+    }
+   ]
+  },
+  {
+   "seq": 8,
+   "at": 1797982457.501,
+   "pid": 29118,
+   "type": "tool_call",
+   "tool": "read_memory",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 9,
+   "at": 1797982457.502,
+   "pid": 29118,
+   "type": "tool_result",
+   "tool": "read_memory",
+   "status": "ok",
+   "output": []
+  },
+  {
+   "seq": 10,
+   "at": 1797982457.503,
+   "pid": 29118,
+   "type": "route",
+   "choice": "direct",
+   "documents": 3,
+   "calls_left": 1
+  },
+  {
+   "seq": 11,
+   "at": 1797982457.504,
+   "pid": 29118,
+   "type": "task_started",
+   "task": "answer",
+   "title": "Verify a fictional rule memo claiming notice must be 10 days, citing R2. Report the correct period and exception.",
+   "needs": []
+  },
+  {
+   "seq": 12,
+   "at": 1797982467.378,
+   "pid": 29118,
+   "type": "task_done",
+   "task": "answer",
+   "title": "Verify a fictional rule memo claiming notice must be 10 days, citing R2. Report the correct period and exception.",
+   "result": {
+    "asked": [
+     "notice_days",
+     "exception_days"
+    ],
+    "facts": [
+     {
+      "field": "notice_days",
+      "value": 14,
+      "evidence": [
+       "R1"
+      ]
+     },
+     {
+      "field": "exception_days",
+      "value": 3,
+      "evidence": [
+       "R3"
+      ]
+     }
+    ],
+    "rejected": []
+   }
+  },
+  {
+   "seq": 13,
+   "at": 1797982467.381,
+   "pid": 29118,
+   "type": "check",
+   "field": "notice_days",
+   "value": 14,
+   "evidence": [
+    "R1"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 14,
+   "at": 1797982467.382,
+   "pid": 29118,
+   "type": "check",
+   "field": "exception_days",
+   "value": 3,
+   "evidence": [
+    "R3"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 15,
+   "at": 1797982467.384,
+   "pid": 29118,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 16,
+   "at": 1797982467.385,
+   "pid": 29118,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "ok",
+   "output": {
+    "task": [],
+    "calendar": [],
+    "outbox": [],
+    "approval": [],
+    "receipts": []
+   }
+  }
+ ],
+ "restarts": 0,
+ "error": null,
+ "usage": {
+  "model_calls": 1,
+  "input_tokens": 449,
+  "output_tokens": 72,
+  "model_seconds": 9.87,
+  "tool_calls": 3,
+  "model": "gemma4-e2b",
+  "elapsed_seconds": 11.23,
+  "cost": null,
+  "cost_note": "local model, no API spend; see model_seconds for compute"
+ }
+}

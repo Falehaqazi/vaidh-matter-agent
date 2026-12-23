@@ -154,6 +154,8 @@ class Matter:
 
     def reply(self, req, done):
         internal = self.actor["allowed_visibility"] != ["matter_shared"]
+        if not internal:
+            done = self.own_only(done)
         out = self.llm.json("reply", SYS + " Answer the person directly in a few plain sentences, using only RESULTS. Give the facts themselves and never mention RESULTS. If something they ask for is not in RESULTS, "
                             "say you cannot provide it. If a citation was checked, begin with that answer. Say what is unproved, missing or awaiting approval."
                             + ("" if internal else " This person is an outside client: if they ask for internal drafts or private notes, say those cannot be shared with them."),
@@ -210,6 +212,13 @@ class Matter:
         for c in out["commitments"]:  # an owner has to be a person we know
             c["due"], c["owner"] = iso_day(c["due"], self.clock), next((a for n, a in names.items() if n in (c["owner"] or "").lower()), None)
         return out
+
+    def own_only(self, done):
+        """A client is told about their own commitments. Left to pick from everyone's, the model gave one of Arjun's to Meera."""
+        c = done.get("commitments")
+        if not c or "commitments" not in c:
+            return done
+        return {**done, "commitments": {**c, "commitments": [x for x in c["commitments"] if x["owner"] == self.actor["actor_id"]]}}
 
     def propose_work(self, commitments, docs):
         """Work with an owner becomes a task, work nobody has taken becomes a question, and work on hold nothing at all."""

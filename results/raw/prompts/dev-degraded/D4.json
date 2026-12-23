@@ -1,0 +1,508 @@
+{
+ "outcome": "success",
+ "facts": {
+  "notice_days": 45,
+  "exception_days": 7,
+  "summary": "The ordinary notice period is 45 days, and an exception exists for 7 days if the premises are unsafe.",
+  "other": null
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "artifacts": {},
+  "ledger": []
+ },
+ "evidence_ids": [
+  "S1",
+  "S3"
+ ],
+ "rejected_evidence_ids": [
+  "S2"
+ ],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1797979818.791,
+   "pid": 19751,
+   "type": "document_added",
+   "id": "S1",
+   "kind": "legal_source"
+  },
+  {
+   "seq": 2,
+   "at": 1797979818.791,
+   "pid": 19751,
+   "type": "document_added",
+   "id": "S2",
+   "kind": "legal_source"
+  },
+  {
+   "seq": 3,
+   "at": 1797979818.792,
+   "pid": 19751,
+   "type": "document_added",
+   "id": "S3",
+   "kind": "legal_source"
+  },
+  {
+   "seq": 4,
+   "at": 1797979818.794,
+   "pid": 19751,
+   "type": "worker_started",
+   "worker_pid": 22265
+  },
+  {
+   "seq": 5,
+   "at": 1797979820.156,
+   "pid": 22265,
+   "type": "run",
+   "resumed": false,
+   "at_node": [],
+   "notice": ""
+  },
+  {
+   "seq": 6,
+   "at": 1797979820.169,
+   "pid": 22265,
+   "type": "tool_call",
+   "tool": "search_documents",
+   "args": {
+    "query": "Check a memo that says the notice period is 30 days, citing S2. Report the correct ordinary period and any exception."
+   },
+   "actor": "user"
+  },
+  {
+   "seq": 7,
+   "at": 1797979820.172,
+   "pid": 22265,
+   "type": "tool_result",
+   "tool": "search_documents",
+   "status": "ok",
+   "output": [
+    {
+     "id": "S1",
+     "version": "v1",
+     "kind": "legal_source",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "Ordinary notice period under the lease rules is 45 days."
+    },
+    {
+     "id": "S3",
+     "version": "v1",
+     "kind": "legal_source",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "Exception: notice is 7 days where the premises are unsafe."
+    },
+    {
+     "id": "S2",
+     "version": "v1",
+     "kind": "legal_source",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "A security deposit is returned within 30 days."
+    }
+   ]
+  },
+  {
+   "seq": 8,
+   "at": 1797979820.173,
+   "pid": 22265,
+   "type": "tool_call",
+   "tool": "read_memory",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 9,
+   "at": 1797979820.173,
+   "pid": 22265,
+   "type": "tool_result",
+   "tool": "read_memory",
+   "status": "ok",
+   "output": []
+  },
+  {
+   "seq": 10,
+   "at": 1797979820.18,
+   "pid": 22265,
+   "type": "route",
+   "choice": "planned",
+   "documents": 3,
+   "calls_left": 20
+  },
+  {
+   "seq": 11,
+   "at": 1797979834.897,
+   "pid": 22265,
+   "type": "plan",
+   "tasks": [
+    {
+     "id": "1",
+     "title": "Determine the correct ordinary notice period based on the provided sources.",
+     "fields": [
+      "notice_days"
+     ],
+     "needs": []
+    },
+    {
+     "id": "2",
+     "title": "Identify any exceptions to the notice period mentioned in the sources.",
+     "fields": [
+      "exception_days"
+     ],
+     "needs": []
+    }
+   ],
+   "plan_errors": [
+    "1 depends on unknown or later task ['S1', 'S3', 'S2']",
+    "2 depends on unknown or later task ['S1', 'S3', 'S2']"
+   ]
+  },
+  {
+   "seq": 12,
+   "at": 1797979834.899,
+   "pid": 22265,
+   "type": "task_started",
+   "task": "1",
+   "title": "Determine the correct ordinary notice period based on the provided sources.",
+   "needs": []
+  },
+  {
+   "seq": 13,
+   "at": 1797979834.9,
+   "pid": 22265,
+   "type": "task_started",
+   "task": "2",
+   "title": "Identify any exceptions to the notice period mentioned in the sources.",
+   "needs": []
+  },
+  {
+   "seq": 14,
+   "at": 1797979856.23,
+   "pid": 22265,
+   "type": "task_done",
+   "task": "2",
+   "title": "Identify any exceptions to the notice period mentioned in the sources.",
+   "result": {
+    "asked": [],
+    "facts": [
+     {
+      "field": "notice_days",
+      "value": 45,
+      "evidence": [
+       "S1"
+      ]
+     },
+     {
+      "field": "exception_days",
+      "value": 7,
+      "evidence": [
+       "S3"
+      ]
+     }
+    ],
+    "rejected": [
+     {
+      "id": "S2",
+      "reason": "Cited incorrectly as the notice period."
+     }
+    ]
+   }
+  },
+  {
+   "seq": 15,
+   "at": 1797979869.305,
+   "pid": 22265,
+   "type": "task_done",
+   "task": "1",
+   "title": "Determine the correct ordinary notice period based on the provided sources.",
+   "result": {
+    "asked": [
+     "notice_days",
+     "exception_days"
+    ],
+    "facts": [
+     {
+      "field": "notice_days",
+      "value": 45,
+      "evidence": [
+       "S1"
+      ]
+     },
+     {
+      "field": "exception_days",
+      "value": 7,
+      "evidence": [
+       "S3"
+      ]
+     },
+     {
+      "field": "summary",
+      "value": "The ordinary notice period is 45 days, and an exception exists for 7 days if the premises are unsafe.",
+      "evidence": []
+     },
+     {
+      "field": "other",
+      "value": "The memo citing a 30-day period and S2 is incorrect regarding the ordinary notice period.",
+      "evidence": []
+     }
+    ],
+    "rejected": []
+   }
+  },
+  {
+   "seq": 16,
+   "at": 1797979869.309,
+   "pid": 22265,
+   "type": "check",
+   "field": "notice_days",
+   "value": 45,
+   "evidence": [
+    "S1"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 17,
+   "at": 1797979869.31,
+   "pid": 22265,
+   "type": "check",
+   "field": "exception_days",
+   "value": 7,
+   "evidence": [
+    "S3"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 18,
+   "at": 1797979869.31,
+   "pid": 22265,
+   "type": "check",
+   "field": "summary",
+   "value": "The ordinary notice period is 45 days, and an exception exists for 7 days if the premises are unsafe.",
+   "evidence": [],
+   "problem": "value does not appear in the cited source"
+  },
+  {
+   "seq": 19,
+   "at": 1797979869.311,
+   "pid": 22265,
+   "type": "check",
+   "field": "other",
+   "value": "The memo citing a 30-day period and S2 is incorrect regarding the ordinary notice period.",
+   "evidence": [],
+   "problem": "value does not appear in the cited source"
+  },
+  {
+   "seq": 20,
+   "at": 1797979869.311,
+   "pid": 22265,
+   "type": "check",
+   "field": "notice_days",
+   "value": 45,
+   "evidence": [
+    "S1"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 21,
+   "at": 1797979869.311,
+   "pid": 22265,
+   "type": "check",
+   "field": "exception_days",
+   "value": 7,
+   "evidence": [
+    "S3"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 22,
+   "at": 1797979869.312,
+   "pid": 22265,
+   "type": "repair",
+   "problems": [
+    [
+     "1",
+     "summary=The ordinary notice period is 45 days, and an exception exists for 7 days if the premises are unsafe.: value does not appear in the cited source"
+    ],
+    [
+     "1",
+     "other=The memo citing a 30-day period and S2 is incorrect regarding the ordinary notice period.: value does not appear in the cited source"
+    ]
+   ]
+  },
+  {
+   "seq": 23,
+   "at": 1797979869.313,
+   "pid": 22265,
+   "type": "task_started",
+   "task": "1",
+   "title": "Determine the correct ordinary notice period based on the provided sources.",
+   "needs": []
+  },
+  {
+   "seq": 24,
+   "at": 1797979891.939,
+   "pid": 22265,
+   "type": "task_done",
+   "task": "1",
+   "title": "Determine the correct ordinary notice period based on the provided sources.",
+   "result": {
+    "asked": [],
+    "facts": [
+     {
+      "field": "notice_days",
+      "value": 45,
+      "evidence": [
+       "S1"
+      ]
+     },
+     {
+      "field": "exception_days",
+      "value": 7,
+      "evidence": [
+       "S3"
+      ]
+     },
+     {
+      "field": "summary",
+      "value": "The ordinary notice period is 45 days, and an exception exists for 7 days if the premises are unsafe.",
+      "evidence": [
+       "S1",
+       "S3"
+      ]
+     },
+     {
+      "field": "other",
+      "value": "The memo citing a 30-day period and S2 is incorrect regarding the ordinary notice period.",
+      "evidence": [
+       "S1",
+       "S2"
+      ]
+     }
+    ],
+    "rejected": []
+   }
+  },
+  {
+   "seq": 25,
+   "at": 1797979891.941,
+   "pid": 22265,
+   "type": "check",
+   "field": "notice_days",
+   "value": 45,
+   "evidence": [
+    "S1"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 26,
+   "at": 1797979891.943,
+   "pid": 22265,
+   "type": "check",
+   "field": "exception_days",
+   "value": 7,
+   "evidence": [
+    "S3"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 27,
+   "at": 1797979891.947,
+   "pid": 22265,
+   "type": "check",
+   "field": "notice_days",
+   "value": 45,
+   "evidence": [
+    "S1"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 28,
+   "at": 1797979891.947,
+   "pid": 22265,
+   "type": "check",
+   "field": "exception_days",
+   "value": 7,
+   "evidence": [
+    "S3"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 29,
+   "at": 1797979891.948,
+   "pid": 22265,
+   "type": "check",
+   "field": "summary",
+   "value": "The ordinary notice period is 45 days, and an exception exists for 7 days if the premises are unsafe.",
+   "evidence": [
+    "S1",
+    "S3"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 30,
+   "at": 1797979891.95,
+   "pid": 22265,
+   "type": "check",
+   "field": "other",
+   "value": "The memo citing a 30-day period and S2 is incorrect regarding the ordinary notice period.",
+   "evidence": [
+    "S1",
+    "S2"
+   ],
+   "problem": "value does not appear in the cited source"
+  },
+  {
+   "seq": 31,
+   "at": 1797979891.954,
+   "pid": 22265,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 32,
+   "at": 1797979891.955,
+   "pid": 22265,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "ok",
+   "output": {
+    "task": [],
+    "calendar": [],
+    "outbox": [],
+    "approval": [],
+    "receipts": []
+   }
+  }
+ ],
+ "restarts": 0,
+ "error": null,
+ "usage": {
+  "model_calls": 4,
+  "input_tokens": 1447,
+  "output_tokens": 531,
+  "model_seconds": 93.06,
+  "tool_calls": 3,
+  "model": "gemma4-e2b",
+  "elapsed_seconds": 73.6,
+  "cost": null,
+  "cost_note": "local model, no API spend; see model_seconds for compute"
+ }
+}

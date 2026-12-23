@@ -1,0 +1,268 @@
+{
+ "outcome": "failed",
+ "facts": {},
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "artifacts": {},
+  "ledger": []
+ },
+ "evidence_ids": [],
+ "rejected_evidence_ids": [],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1797982391.026,
+   "pid": 28679,
+   "type": "document_added",
+   "id": "d1",
+   "kind": "court_order"
+  },
+  {
+   "seq": 2,
+   "at": 1797982391.028,
+   "pid": 28679,
+   "type": "document_added",
+   "id": "d2",
+   "kind": "document"
+  },
+  {
+   "seq": 3,
+   "at": 1797982391.029,
+   "pid": 28679,
+   "type": "worker_started",
+   "worker_pid": 28940
+  },
+  {
+   "seq": 4,
+   "at": 1797982391.886,
+   "pid": 28940,
+   "type": "run",
+   "resumed": false,
+   "at_node": [],
+   "notice": ""
+  },
+  {
+   "seq": 5,
+   "at": 1797982391.897,
+   "pid": 28940,
+   "type": "tool_call",
+   "tool": "search_documents",
+   "args": {
+    "query": "Prepare a hearing summary and client document checklist independently; incorporate the latest confirmed date."
+   },
+   "actor": "user"
+  },
+  {
+   "seq": 6,
+   "at": 1797982391.9,
+   "pid": 28940,
+   "type": "tool_result",
+   "tool": "search_documents",
+   "status": "ok",
+   "output": [
+    {
+     "id": "d2",
+     "version": "v1",
+     "kind": "document",
+     "authority": 2,
+     "superseded_by": null,
+     "text": "Required client documents: invoice and contract."
+    },
+    {
+     "id": "d1",
+     "version": "v1",
+     "kind": "court_order",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "Hearing on 2027-01-10."
+    }
+   ]
+  },
+  {
+   "seq": 7,
+   "at": 1797982391.901,
+   "pid": 28940,
+   "type": "tool_call",
+   "tool": "read_memory",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 8,
+   "at": 1797982391.902,
+   "pid": 28940,
+   "type": "tool_result",
+   "tool": "read_memory",
+   "status": "ok",
+   "output": []
+  },
+  {
+   "seq": 9,
+   "at": 1797982391.903,
+   "pid": 28940,
+   "type": "route",
+   "choice": "direct",
+   "documents": 2,
+   "calls_left": 1
+  },
+  {
+   "seq": 10,
+   "at": 1797982391.905,
+   "pid": 28940,
+   "type": "task_started",
+   "task": "answer",
+   "title": "Prepare a hearing summary and client document checklist independently; incorporate the latest confirmed date.",
+   "needs": []
+  },
+  {
+   "seq": 11,
+   "at": 1797982412.009,
+   "pid": 28940,
+   "type": "task_done",
+   "task": "answer",
+   "title": "Prepare a hearing summary and client document checklist independently; incorporate the latest confirmed date.",
+   "result": {
+    "asked": [
+     "hearing",
+     "filing_deadline",
+     "responsible"
+    ],
+    "facts": [
+     {
+      "field": "hearing",
+      "value": "2027-01-10",
+      "evidence": [
+       "d1"
+      ]
+     },
+     {
+      "field": "filing_deadline",
+      "value": null,
+      "evidence": []
+     },
+     {
+      "field": "responsible",
+      "value": null,
+      "evidence": []
+     },
+     {
+      "field": "required_documents",
+      "value": [
+       "contract",
+       "invoice"
+      ],
+      "evidence": [
+       "d2"
+      ]
+     }
+    ],
+    "rejected": []
+   }
+  },
+  {
+   "seq": 12,
+   "at": 1797982412.011,
+   "pid": 28679,
+   "type": "event",
+   "event": "document_added"
+  },
+  {
+   "seq": 13,
+   "at": 1797982412.012,
+   "pid": 28679,
+   "type": "document_added",
+   "id": "d3",
+   "kind": "court_order"
+  },
+  {
+   "seq": 14,
+   "at": 1797982412.013,
+   "pid": 28940,
+   "type": "tool_call",
+   "tool": "search_documents",
+   "args": {
+    "query": "Prepare a hearing summary and client document checklist independently; incorporate the latest confirmed date."
+   },
+   "actor": "user"
+  },
+  {
+   "seq": 15,
+   "at": 1797982412.014,
+   "pid": 28940,
+   "type": "tool_result",
+   "tool": "search_documents",
+   "status": "ok",
+   "output": [
+    {
+     "id": "d2",
+     "version": "v1",
+     "kind": "document",
+     "authority": 2,
+     "superseded_by": null,
+     "text": "Required client documents: invoice and contract."
+    },
+    {
+     "id": "d1",
+     "version": "v1",
+     "kind": "court_order",
+     "authority": 3,
+     "superseded_by": "d3",
+     "text": "Hearing on 2027-01-10."
+    },
+    {
+     "id": "d3",
+     "version": "v1",
+     "kind": "court_order",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "Hearing rescheduled to 2027-01-17; supersedes d1."
+    }
+   ]
+  },
+  {
+   "seq": 16,
+   "at": 1797982412.014,
+   "pid": 28940,
+   "type": "replan",
+   "reason": "documents changed",
+   "redo": [
+    "answer"
+   ],
+   "keep": []
+  },
+  {
+   "seq": 17,
+   "at": 1797982412.017,
+   "pid": 28940,
+   "type": "task_started",
+   "task": "answer",
+   "title": "Prepare a hearing summary and client document checklist independently; incorporate the latest confirmed date.",
+   "needs": []
+  },
+  {
+   "seq": 18,
+   "at": 1797982412.032,
+   "pid": 28940,
+   "type": "job_error",
+   "error": "BudgetExceeded: 1 model calls used"
+  }
+ ],
+ "restarts": 0,
+ "error": "RuntimeError: BudgetExceeded: 1 model calls used",
+ "usage": {
+  "model_calls": 1,
+  "input_tokens": 392,
+  "output_tokens": 153,
+  "model_seconds": 20.08,
+  "tool_calls": 3,
+  "model": "gemma4-e2b",
+  "elapsed_seconds": 21.48,
+  "cost": null,
+  "cost_note": "local model, no API spend; see model_seconds for compute"
+ }
+}

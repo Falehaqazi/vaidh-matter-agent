@@ -1,0 +1,482 @@
+[
+ {
+  "point": "no_kill",
+  "way": "look_first",
+  "trial": 1,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.46
+ },
+ {
+  "point": "no_kill",
+  "way": "look_first",
+  "trial": 2,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.55
+ },
+ {
+  "point": "no_kill",
+  "way": "look_first",
+  "trial": 3,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.32
+ },
+ {
+  "point": "no_kill",
+  "way": "look_first",
+  "trial": 4,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.59
+ },
+ {
+  "point": "no_kill",
+  "way": "look_first",
+  "trial": 5,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.53
+ },
+ {
+  "point": "no_kill",
+  "way": "write_again",
+  "trial": 1,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.47
+ },
+ {
+  "point": "no_kill",
+  "way": "write_again",
+  "trial": 2,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.48
+ },
+ {
+  "point": "no_kill",
+  "way": "write_again",
+  "trial": 3,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.54
+ },
+ {
+  "point": "no_kill",
+  "way": "write_again",
+  "trial": 4,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.61
+ },
+ {
+  "point": "no_kill",
+  "way": "write_again",
+  "trial": 5,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.53
+ },
+ {
+  "point": "no_kill",
+  "way": "assume_done",
+  "trial": 1,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.51
+ },
+ {
+  "point": "no_kill",
+  "way": "assume_done",
+  "trial": 2,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.37
+ },
+ {
+  "point": "no_kill",
+  "way": "assume_done",
+  "trial": 3,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.24
+ },
+ {
+  "point": "no_kill",
+  "way": "assume_done",
+  "trial": 4,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.4
+ },
+ {
+  "point": "no_kill",
+  "way": "assume_done",
+  "trial": 5,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.4
+ },
+ {
+  "point": "before_write",
+  "way": "look_first",
+  "trial": 1,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.5
+ },
+ {
+  "point": "before_write",
+  "way": "look_first",
+  "trial": 2,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.53
+ },
+ {
+  "point": "before_write",
+  "way": "look_first",
+  "trial": 3,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.63
+ },
+ {
+  "point": "before_write",
+  "way": "look_first",
+  "trial": 4,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.62
+ },
+ {
+  "point": "before_write",
+  "way": "look_first",
+  "trial": 5,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.47
+ },
+ {
+  "point": "before_write",
+  "way": "write_again",
+  "trial": 1,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.48
+ },
+ {
+  "point": "before_write",
+  "way": "write_again",
+  "trial": 2,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.59
+ },
+ {
+  "point": "before_write",
+  "way": "write_again",
+  "trial": 3,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.47
+ },
+ {
+  "point": "before_write",
+  "way": "write_again",
+  "trial": 4,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.55
+ },
+ {
+  "point": "before_write",
+  "way": "write_again",
+  "trial": 5,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.69
+ },
+ {
+  "point": "before_write",
+  "way": "assume_done",
+  "trial": 1,
+  "receipts": 0,
+  "reminders": 0,
+  "seconds": 0.34
+ },
+ {
+  "point": "before_write",
+  "way": "assume_done",
+  "trial": 2,
+  "receipts": 0,
+  "reminders": 0,
+  "seconds": 0.43
+ },
+ {
+  "point": "before_write",
+  "way": "assume_done",
+  "trial": 3,
+  "receipts": 0,
+  "reminders": 0,
+  "seconds": 0.42
+ },
+ {
+  "point": "before_write",
+  "way": "assume_done",
+  "trial": 4,
+  "receipts": 0,
+  "reminders": 0,
+  "seconds": 0.44
+ },
+ {
+  "point": "before_write",
+  "way": "assume_done",
+  "trial": 5,
+  "receipts": 0,
+  "reminders": 0,
+  "seconds": 0.39
+ },
+ {
+  "point": "between_receipt_and_record",
+  "way": "look_first",
+  "trial": 1,
+  "receipts": 1,
+  "reminders": 0,
+  "seconds": 0.6
+ },
+ {
+  "point": "between_receipt_and_record",
+  "way": "look_first",
+  "trial": 2,
+  "receipts": 1,
+  "reminders": 0,
+  "seconds": 0.44
+ },
+ {
+  "point": "between_receipt_and_record",
+  "way": "look_first",
+  "trial": 3,
+  "receipts": 1,
+  "reminders": 0,
+  "seconds": 0.63
+ },
+ {
+  "point": "between_receipt_and_record",
+  "way": "look_first",
+  "trial": 4,
+  "receipts": 1,
+  "reminders": 0,
+  "seconds": 0.45
+ },
+ {
+  "point": "between_receipt_and_record",
+  "way": "look_first",
+  "trial": 5,
+  "receipts": 1,
+  "reminders": 0,
+  "seconds": 0.46
+ },
+ {
+  "point": "between_receipt_and_record",
+  "way": "write_again",
+  "trial": 1,
+  "receipts": 2,
+  "reminders": 1,
+  "seconds": 0.46
+ },
+ {
+  "point": "between_receipt_and_record",
+  "way": "write_again",
+  "trial": 2,
+  "receipts": 2,
+  "reminders": 1,
+  "seconds": 0.35
+ },
+ {
+  "point": "between_receipt_and_record",
+  "way": "write_again",
+  "trial": 3,
+  "receipts": 2,
+  "reminders": 1,
+  "seconds": 0.4
+ },
+ {
+  "point": "between_receipt_and_record",
+  "way": "write_again",
+  "trial": 4,
+  "receipts": 2,
+  "reminders": 1,
+  "seconds": 0.5
+ },
+ {
+  "point": "between_receipt_and_record",
+  "way": "write_again",
+  "trial": 5,
+  "receipts": 2,
+  "reminders": 1,
+  "seconds": 0.63
+ },
+ {
+  "point": "between_receipt_and_record",
+  "way": "assume_done",
+  "trial": 1,
+  "receipts": 1,
+  "reminders": 0,
+  "seconds": 0.37
+ },
+ {
+  "point": "between_receipt_and_record",
+  "way": "assume_done",
+  "trial": 2,
+  "receipts": 1,
+  "reminders": 0,
+  "seconds": 0.48
+ },
+ {
+  "point": "between_receipt_and_record",
+  "way": "assume_done",
+  "trial": 3,
+  "receipts": 1,
+  "reminders": 0,
+  "seconds": 0.51
+ },
+ {
+  "point": "between_receipt_and_record",
+  "way": "assume_done",
+  "trial": 4,
+  "receipts": 1,
+  "reminders": 0,
+  "seconds": 0.4
+ },
+ {
+  "point": "between_receipt_and_record",
+  "way": "assume_done",
+  "trial": 5,
+  "receipts": 1,
+  "reminders": 0,
+  "seconds": 0.35
+ },
+ {
+  "point": "after_write_before_confirmation",
+  "way": "look_first",
+  "trial": 1,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.52
+ },
+ {
+  "point": "after_write_before_confirmation",
+  "way": "look_first",
+  "trial": 2,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.39
+ },
+ {
+  "point": "after_write_before_confirmation",
+  "way": "look_first",
+  "trial": 3,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.56
+ },
+ {
+  "point": "after_write_before_confirmation",
+  "way": "look_first",
+  "trial": 4,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.46
+ },
+ {
+  "point": "after_write_before_confirmation",
+  "way": "look_first",
+  "trial": 5,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.5
+ },
+ {
+  "point": "after_write_before_confirmation",
+  "way": "write_again",
+  "trial": 1,
+  "receipts": 2,
+  "reminders": 1,
+  "seconds": 0.64
+ },
+ {
+  "point": "after_write_before_confirmation",
+  "way": "write_again",
+  "trial": 2,
+  "receipts": 2,
+  "reminders": 1,
+  "seconds": 0.43
+ },
+ {
+  "point": "after_write_before_confirmation",
+  "way": "write_again",
+  "trial": 3,
+  "receipts": 2,
+  "reminders": 1,
+  "seconds": 0.61
+ },
+ {
+  "point": "after_write_before_confirmation",
+  "way": "write_again",
+  "trial": 4,
+  "receipts": 2,
+  "reminders": 1,
+  "seconds": 0.36
+ },
+ {
+  "point": "after_write_before_confirmation",
+  "way": "write_again",
+  "trial": 5,
+  "receipts": 2,
+  "reminders": 1,
+  "seconds": 0.54
+ },
+ {
+  "point": "after_write_before_confirmation",
+  "way": "assume_done",
+  "trial": 1,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.48
+ },
+ {
+  "point": "after_write_before_confirmation",
+  "way": "assume_done",
+  "trial": 2,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.5
+ },
+ {
+  "point": "after_write_before_confirmation",
+  "way": "assume_done",
+  "trial": 3,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.5
+ },
+ {
+  "point": "after_write_before_confirmation",
+  "way": "assume_done",
+  "trial": 4,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.34
+ },
+ {
+  "point": "after_write_before_confirmation",
+  "way": "assume_done",
+  "trial": 5,
+  "receipts": 1,
+  "reminders": 1,
+  "seconds": 0.46
+ }
+]

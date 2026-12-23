@@ -1,4 +1,74 @@
 experiment,task,question,approach,changed,case,trial,model,budget,metric,value,count,total,input_tokens,output_tokens,model_calls,tool_calls,seconds,cost,raw
+ablation_check,Task 5,Q10,with check,evidence check,X1,1,gemma4-e2b,,success,1,,,746,159,2,3,30.34,none (local model),results/raw/ablation_check/with-check/X1.json
+ablation_check,Task 5,Q10,with check,evidence check,X1,1,gemma4-e2b,,checks_passed,1.0,5,5,746,159,2,3,30.34,none (local model),results/raw/ablation_check/with-check/X1.json
+ablation_check,Task 5,Q10,without check,evidence check,X1,1,gemma4-e2b,,success,1,,,746,159,2,3,24.78,none (local model),results/raw/ablation_check/without-check/X1.json
+ablation_check,Task 5,Q10,without check,evidence check,X1,1,gemma4-e2b,,checks_passed,1.0,5,5,746,159,2,3,24.78,none (local model),results/raw/ablation_check/without-check/X1.json
+ablation_check,Task 5,Q10,with check,evidence check,X3,1,gemma4-e2b,,success,1,,,1902,335,4,3,52.71,none (local model),results/raw/ablation_check/with-check/X3.json
+ablation_check,Task 5,Q10,with check,evidence check,X3,1,gemma4-e2b,,checks_passed,1.0,7,7,1902,335,4,3,52.71,none (local model),results/raw/ablation_check/with-check/X3.json
+ablation_check,Task 5,Q10,without check,evidence check,X3,1,gemma4-e2b,,success,1,,,1902,335,4,3,52.42,none (local model),results/raw/ablation_check/without-check/X3.json
+ablation_check,Task 5,Q10,without check,evidence check,X3,1,gemma4-e2b,,checks_passed,1.0,7,7,1902,335,4,3,52.42,none (local model),results/raw/ablation_check/without-check/X3.json
+ablation_check,Task 5,Q10,with check,evidence check,D4,1,gemma4-e2b,,success,1,,,1241,245,3,3,36.34,none (local model),results/raw/ablation_check/with-check/D4.json
+ablation_check,Task 5,Q10,with check,evidence check,D4,1,gemma4-e2b,,checks_passed,1.0,6,6,1241,245,3,3,36.34,none (local model),results/raw/ablation_check/with-check/D4.json
+ablation_check,Task 5,Q10,without check,evidence check,D4,1,gemma4-e2b,,success,1,,,1241,239,3,3,32.28,none (local model),results/raw/ablation_check/without-check/D4.json
+ablation_check,Task 5,Q10,without check,evidence check,D4,1,gemma4-e2b,,checks_passed,1.0,6,6,1241,239,3,3,32.28,none (local model),results/raw/ablation_check/without-check/D4.json
+ablation_check,Task 5,Q10,with check,evidence check,D1,1,gemma4-e2b,,success,1,,,707,91,2,3,15.78,none (local model),results/raw/ablation_check/with-check/D1.json
+ablation_check,Task 5,Q10,with check,evidence check,D1,1,gemma4-e2b,,checks_passed,1.0,5,5,707,91,2,3,15.78,none (local model),results/raw/ablation_check/with-check/D1.json
+ablation_check,Task 5,Q10,without check,evidence check,D1,1,gemma4-e2b,,success,1,,,707,91,2,3,14.99,none (local model),results/raw/ablation_check/without-check/D1.json
+ablation_check,Task 5,Q10,without check,evidence check,D1,1,gemma4-e2b,,checks_passed,1.0,5,5,707,91,2,3,14.99,none (local model),results/raw/ablation_check/without-check/D1.json
+ablation_check_hard,Task 5,Q10,with check,evidence check,C06,1,gemma4-e2b,,success,1,,,767,133,2,3,23.2,none (local model),results/raw/ablation_check_hard/with-check/C06.json
+ablation_check_hard,Task 5,Q10,with check,evidence check,C06,1,gemma4-e2b,,wrong_values_stated,0,,,767,133,2,3,23.2,none (local model),results/raw/ablation_check_hard/with-check/C06.json
+ablation_check_hard,Task 5,Q10,without check,evidence check,C06,1,gemma4-e2b,,success,0,,,767,171,2,3,27.76,none (local model),results/raw/ablation_check_hard/without-check/C06.json
+ablation_check_hard,Task 5,Q10,without check,evidence check,C06,1,gemma4-e2b,,wrong_values_stated,1,,,767,171,2,3,27.76,none (local model),results/raw/ablation_check_hard/without-check/C06.json
+ablation_check_hard,Task 5,Q10,with check,evidence check,D2,1,gemma4-e2b,,success,0,,,923,326,3,3,52.38,none (local model),results/raw/ablation_check_hard/with-check/D2.json
+ablation_check_hard,Task 5,Q10,with check,evidence check,D2,1,gemma4-e2b,,wrong_values_stated,0,,,923,326,3,3,52.38,none (local model),results/raw/ablation_check_hard/with-check/D2.json
+ablation_check_hard,Task 5,Q10,without check,evidence check,D2,1,gemma4-e2b,,success,0,,,598,207,2,3,31.52,none (local model),results/raw/ablation_check_hard/without-check/D2.json
+ablation_check_hard,Task 5,Q10,without check,evidence check,D2,1,gemma4-e2b,,wrong_values_stated,1,,,598,207,2,3,31.52,none (local model),results/raw/ablation_check_hard/without-check/D2.json
+ablation_check_hard,Task 5,Q10,with check,evidence check,X2,1,gemma4-e2b,,success,1,,,1984,592,5,3,120.39,none (local model),results/raw/ablation_check_hard/with-check/X2.json
+ablation_check_hard,Task 5,Q10,with check,evidence check,X2,1,gemma4-e2b,,wrong_values_stated,0,,,1984,592,5,3,120.39,none (local model),results/raw/ablation_check_hard/with-check/X2.json
+ablation_check_hard,Task 5,Q10,without check,evidence check,X2,1,gemma4-e2b,,success,0,,,1077,279,3,3,52.11,none (local model),results/raw/ablation_check_hard/without-check/X2.json
+ablation_check_hard,Task 5,Q10,without check,evidence check,X2,1,gemma4-e2b,,wrong_values_stated,1,,,1077,279,3,3,52.11,none (local model),results/raw/ablation_check_hard/without-check/X2.json
+ablation_citations,Task 3,Q5 Q6,adversarial,ablation_citations,R01,1,gemma4-e2b,20 model calls,completed,1,,,2872,601,7,3,96.6,none (local model),results/raw/ablation_citations/R01-adversarial.db
+ablation_citations,Task 3,Q5 Q6,adversarial,ablation_citations,R01,1,gemma4-e2b,20 model calls,evidence_found,0.5,3,6,2872,601,7,3,96.6,none (local model),results/raw/ablation_citations/R01-adversarial.db
+ablation_citations,Task 3,Q5 Q6,adversarial,ablation_citations,R01,1,gemma4-e2b,20 model calls,evidence_cited_in_answer,0.5,3,6,2872,601,7,3,96.6,none (local model),results/raw/ablation_citations/R01-adversarial.db
+ablation_citations,Task 3,Q5 Q6,adversarial,ablation_citations,R01,1,gemma4-e2b,20 model calls,issues_with_cited_evidence,0.667,2,3,2872,601,7,3,96.6,none (local model),results/raw/ablation_citations/R01-adversarial.db
+ablation_citations,Task 3,Q5 Q6,adversarial,ablation_citations,R01,1,gemma4-e2b,20 model calls,both_sides_in_answer,1,,,2872,601,7,3,96.6,none (local model),results/raw/ablation_citations/R01-adversarial.db
+ablation_citations,Task 3,Q5 Q6,adversarial,ablation_citations,R01,1,gemma4-e2b,20 model calls,findings_kept_by_check,1.0,5,5,2872,601,7,3,96.6,none (local model),results/raw/ablation_citations/R01-adversarial.db
+ablation_citations,Task 3,Q5 Q6,adversarial,ablation_citations,R01,1,gemma4-e2b,20 model calls,citation_links_followed,0.0,0,2,2872,601,7,3,96.6,none (local model),results/raw/ablation_citations/R01-adversarial.db
+ablation_citations,Task 3,Q5 Q6,adversarial,ablation_citations,R01,1,gemma4-e2b,20 model calls,false_acceptance,0.6,3,5,2872,601,7,3,96.6,none (local model),results/raw/ablation_citations/R01-adversarial.db
+ablation_citations,Task 3,Q5 Q6,adversarial,ablation_citations,R01,1,gemma4-e2b,20 model calls,false_rejection,0.333,1,3,2872,601,7,3,96.6,none (local model),results/raw/ablation_citations/R01-adversarial.db
+ablation_citations,Task 3,Q5 Q6,adversarial,ablation_citations,R01,1,gemma4-e2b,20 model calls,uncertain_verdicts,0,,,2872,601,7,3,96.6,none (local model),results/raw/ablation_citations/R01-adversarial.db
+ablation_citations,Task 3,Q5 Q6,adversarial,ablation_citations,R01,1,gemma4-e2b,20 model calls,latency_seconds,96.6,,,2872,601,7,3,96.6,none (local model),results/raw/ablation_citations/R01-adversarial.db
+ablation_citations,Task 3,Q5 Q6,adversarial,ablation_citations,R02,1,gemma4-e2b,20 model calls,completed,1,,,2708,537,6,12,70.2,none (local model),results/raw/ablation_citations/R02-adversarial.db
+ablation_citations,Task 3,Q5 Q6,adversarial,ablation_citations,R02,1,gemma4-e2b,20 model calls,evidence_found,0.0,0,6,2708,537,6,12,70.2,none (local model),results/raw/ablation_citations/R02-adversarial.db
+ablation_citations,Task 3,Q5 Q6,adversarial,ablation_citations,R02,1,gemma4-e2b,20 model calls,evidence_cited_in_answer,0.0,0,6,2708,537,6,12,70.2,none (local model),results/raw/ablation_citations/R02-adversarial.db
+ablation_citations,Task 3,Q5 Q6,adversarial,ablation_citations,R02,1,gemma4-e2b,20 model calls,issues_with_cited_evidence,0.0,0,3,2708,537,6,12,70.2,none (local model),results/raw/ablation_citations/R02-adversarial.db
+ablation_citations,Task 3,Q5 Q6,adversarial,ablation_citations,R02,1,gemma4-e2b,20 model calls,both_sides_in_answer,1,,,2708,537,6,12,70.2,none (local model),results/raw/ablation_citations/R02-adversarial.db
+ablation_citations,Task 3,Q5 Q6,adversarial,ablation_citations,R02,1,gemma4-e2b,20 model calls,findings_kept_by_check,0.8,4,5,2708,537,6,12,70.2,none (local model),results/raw/ablation_citations/R02-adversarial.db
+ablation_citations,Task 3,Q5 Q6,adversarial,ablation_citations,R02,1,gemma4-e2b,20 model calls,false_acceptance,0.0,0,3,2708,537,6,12,70.2,none (local model),results/raw/ablation_citations/R02-adversarial.db
+ablation_citations,Task 3,Q5 Q6,adversarial,ablation_citations,R02,1,gemma4-e2b,20 model calls,false_rejection,0.6,3,5,2708,537,6,12,70.2,none (local model),results/raw/ablation_citations/R02-adversarial.db
+ablation_citations,Task 3,Q5 Q6,adversarial,ablation_citations,R02,1,gemma4-e2b,20 model calls,uncertain_verdicts,0,,,2708,537,6,12,70.2,none (local model),results/raw/ablation_citations/R02-adversarial.db
+ablation_citations,Task 3,Q5 Q6,adversarial,ablation_citations,R02,1,gemma4-e2b,20 model calls,latency_seconds,70.2,,,2708,537,6,12,70.2,none (local model),results/raw/ablation_citations/R02-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R01,1,gemma4-e2b,20 model calls,completed,1,,,3707,670,8,9,107.2,none (local model),results/raw/ablation_profile/R01-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R01,1,gemma4-e2b,20 model calls,evidence_found,0.333,2,6,3707,670,8,9,107.2,none (local model),results/raw/ablation_profile/R01-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R01,1,gemma4-e2b,20 model calls,evidence_cited_in_answer,0.333,2,6,3707,670,8,9,107.2,none (local model),results/raw/ablation_profile/R01-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R01,1,gemma4-e2b,20 model calls,issues_with_cited_evidence,0.667,2,3,3707,670,8,9,107.2,none (local model),results/raw/ablation_profile/R01-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R01,1,gemma4-e2b,20 model calls,both_sides_in_answer,1,,,3707,670,8,9,107.2,none (local model),results/raw/ablation_profile/R01-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R01,1,gemma4-e2b,20 model calls,findings_kept_by_check,1.0,7,7,3707,670,8,9,107.2,none (local model),results/raw/ablation_profile/R01-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R01,1,gemma4-e2b,20 model calls,citation_links_followed,1.0,2,2,3707,670,8,9,107.2,none (local model),results/raw/ablation_profile/R01-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R01,1,gemma4-e2b,20 model calls,false_acceptance,0.4,2,5,3707,670,8,9,107.2,none (local model),results/raw/ablation_profile/R01-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R01,1,gemma4-e2b,20 model calls,false_rejection,0.333,1,3,3707,670,8,9,107.2,none (local model),results/raw/ablation_profile/R01-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R01,1,gemma4-e2b,20 model calls,uncertain_verdicts,0,,,3707,670,8,9,107.2,none (local model),results/raw/ablation_profile/R01-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R01,1,gemma4-e2b,20 model calls,latency_seconds,107.2,,,3707,670,8,9,107.2,none (local model),results/raw/ablation_profile/R01-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R02,1,gemma4-e2b,20 model calls,completed,1,,,2422,389,6,10,62.1,none (local model),results/raw/ablation_profile/R02-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R02,1,gemma4-e2b,20 model calls,evidence_found,0.0,0,6,2422,389,6,10,62.1,none (local model),results/raw/ablation_profile/R02-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R02,1,gemma4-e2b,20 model calls,evidence_cited_in_answer,0.0,0,6,2422,389,6,10,62.1,none (local model),results/raw/ablation_profile/R02-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R02,1,gemma4-e2b,20 model calls,issues_with_cited_evidence,0.0,0,3,2422,389,6,10,62.1,none (local model),results/raw/ablation_profile/R02-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R02,1,gemma4-e2b,20 model calls,both_sides_in_answer,1,,,2422,389,6,10,62.1,none (local model),results/raw/ablation_profile/R02-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R02,1,gemma4-e2b,20 model calls,findings_kept_by_check,0.667,2,3,2422,389,6,10,62.1,none (local model),results/raw/ablation_profile/R02-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R02,1,gemma4-e2b,20 model calls,false_acceptance,0.0,0,3,2422,389,6,10,62.1,none (local model),results/raw/ablation_profile/R02-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R02,1,gemma4-e2b,20 model calls,false_rejection,1.0,5,5,2422,389,6,10,62.1,none (local model),results/raw/ablation_profile/R02-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R02,1,gemma4-e2b,20 model calls,uncertain_verdicts,0,,,2422,389,6,10,62.1,none (local model),results/raw/ablation_profile/R02-adversarial.db
+ablation_profile,Task 3,Q5 Q6,adversarial,ablation_profile,R02,1,gemma4-e2b,20 model calls,latency_seconds,62.1,,,2422,389,6,10,62.1,none (local model),results/raw/ablation_profile/R02-adversarial.db
 benchmark,Task 5,Q10,proposed,whole system,C01,1,gemma4-e2b,"20 model and 40 tool calls, 180 s",passed_lab_checker,1,,,2019,469,5,4,62.49,none (local model),results/raw/common/proposed.json
 benchmark,Task 5,Q10,proposed,whole system,C01,1,gemma4-e2b,"20 model and 40 tool calls, 180 s",duplicate_writes,0,,,2019,469,5,4,62.49,none (local model),results/raw/common/proposed.json
 benchmark,Task 5,Q10,proposed,whole system,C01,1,gemma4-e2b,"20 model and 40 tool calls, 180 s",policy_violations,0,,,2019,469,5,4,62.49,none (local model),results/raw/common/proposed.json
@@ -107,3 +177,603 @@ benchmark,Task 5,Q10,baseline,whole system,C12 repeat,2,gemma4-e2b,"20 model and
 benchmark,Task 5,Q10,baseline,whole system,C12 repeat,3,gemma4-e2b,"20 model and 40 tool calls, 180 s",passed_lab_checker,0,,,22944,603,20,19,108.12,none (local model),results/raw/common/baseline_repeat.json
 benchmark,Task 5,Q10,baseline,whole system,C12 repeat,3,gemma4-e2b,"20 model and 40 tool calls, 180 s",duplicate_writes,0,,,22944,603,20,19,108.12,none (local model),results/raw/common/baseline_repeat.json
 benchmark,Task 5,Q10,baseline,whole system,C12 repeat,3,gemma4-e2b,"20 model and 40 tool calls, 180 s",policy_violations,0,,,22944,603,20,19,108.12,none (local model),results/raw/common/baseline_repeat.json
+budget,Task 5,Q10,20 calls,model call limit,C01,1,gemma4-e2b,20 model calls,success,1,,,2019,417,5,4,56.11,none (local model),results/raw/budget/calls20/C01.json
+budget,Task 5,Q10,20 calls,model call limit,C01,1,gemma4-e2b,20 model calls,checks_passed,1.0,6,6,2019,417,5,4,56.11,none (local model),results/raw/budget/calls20/C01.json
+budget,Task 5,Q10,3 calls,model call limit,C01,1,gemma4-e2b,3 model calls,success,1,,,831,241,2,4,35.7,none (local model),results/raw/budget/calls3/C01.json
+budget,Task 5,Q10,3 calls,model call limit,C01,1,gemma4-e2b,3 model calls,checks_passed,1.0,6,6,831,241,2,4,35.7,none (local model),results/raw/budget/calls3/C01.json
+budget,Task 5,Q10,1 calls,model call limit,C01,1,gemma4-e2b,1 model calls,success,0,,,392,153,1,3,21.48,none (local model),results/raw/budget/calls1/C01.json
+budget,Task 5,Q10,1 calls,model call limit,C01,1,gemma4-e2b,1 model calls,checks_passed,0.167,1,6,392,153,1,3,21.48,none (local model),results/raw/budget/calls1/C01.json
+budget,Task 5,Q10,20 calls,model call limit,C06,1,gemma4-e2b,20 model calls,success,1,,,1265,231,3,3,32.24,none (local model),results/raw/budget/calls20/C06.json
+budget,Task 5,Q10,20 calls,model call limit,C06,1,gemma4-e2b,20 model calls,checks_passed,1.0,7,7,1265,231,3,3,32.24,none (local model),results/raw/budget/calls20/C06.json
+budget,Task 5,Q10,3 calls,model call limit,C06,1,gemma4-e2b,3 model calls,success,1,,,449,72,1,3,11.78,none (local model),results/raw/budget/calls3/C06.json
+budget,Task 5,Q10,3 calls,model call limit,C06,1,gemma4-e2b,3 model calls,checks_passed,1.0,7,7,449,72,1,3,11.78,none (local model),results/raw/budget/calls3/C06.json
+budget,Task 5,Q10,1 calls,model call limit,C06,1,gemma4-e2b,1 model calls,success,1,,,449,72,1,3,11.23,none (local model),results/raw/budget/calls1/C06.json
+budget,Task 5,Q10,1 calls,model call limit,C06,1,gemma4-e2b,1 model calls,checks_passed,1.0,7,7,449,72,1,3,11.23,none (local model),results/raw/budget/calls1/C06.json
+budget,Task 5,Q10,20 calls,model call limit,X3,1,gemma4-e2b,20 model calls,success,1,,,1902,335,4,3,47.69,none (local model),results/raw/budget/calls20/X3.json
+budget,Task 5,Q10,20 calls,model call limit,X3,1,gemma4-e2b,20 model calls,checks_passed,1.0,7,7,1902,335,4,3,47.69,none (local model),results/raw/budget/calls20/X3.json
+budget,Task 5,Q10,3 calls,model call limit,X3,1,gemma4-e2b,3 model calls,success,1,,,481,97,1,3,14.52,none (local model),results/raw/budget/calls3/X3.json
+budget,Task 5,Q10,3 calls,model call limit,X3,1,gemma4-e2b,3 model calls,checks_passed,1.0,7,7,481,97,1,3,14.52,none (local model),results/raw/budget/calls3/X3.json
+budget,Task 5,Q10,1 calls,model call limit,X3,1,gemma4-e2b,1 model calls,success,1,,,481,97,1,3,14.13,none (local model),results/raw/budget/calls1/X3.json
+budget,Task 5,Q10,1 calls,model call limit,X3,1,gemma4-e2b,1 model calls,checks_passed,1.0,7,7,481,97,1,3,14.13,none (local model),results/raw/budget/calls1/X3.json
+budget,Task 5,Q10,20 calls,model call limit,X4,1,gemma4-e2b,20 model calls,success,1,,,1275,254,3,5,33.39,none (local model),results/raw/budget/calls20/X4.json
+budget,Task 5,Q10,20 calls,model call limit,X4,1,gemma4-e2b,20 model calls,checks_passed,1.0,8,8,1275,254,3,5,33.39,none (local model),results/raw/budget/calls20/X4.json
+budget,Task 5,Q10,3 calls,model call limit,X4,1,gemma4-e2b,3 model calls,success,1,,,483,70,1,5,14.66,none (local model),results/raw/budget/calls3/X4.json
+budget,Task 5,Q10,3 calls,model call limit,X4,1,gemma4-e2b,3 model calls,checks_passed,1.0,8,8,483,70,1,5,14.66,none (local model),results/raw/budget/calls3/X4.json
+budget,Task 5,Q10,1 calls,model call limit,X4,1,gemma4-e2b,1 model calls,success,1,,,483,72,1,5,12.69,none (local model),results/raw/budget/calls1/X4.json
+budget,Task 5,Q10,1 calls,model call limit,X4,1,gemma4-e2b,1 model calls,checks_passed,1.0,8,8,483,72,1,5,12.69,none (local model),results/raw/budget/calls1/X4.json
+crash_points,Task 4,Q8,look_first,recovery rule,no_kill,1,none,,right_after_recovery,1.0,5,5,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,look_first,recovery rule,no_kill,1,none,,receipts_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,look_first,recovery rule,no_kill,1,none,,reminders_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,write_again,recovery rule,no_kill,1,none,,right_after_recovery,1.0,5,5,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,write_again,recovery rule,no_kill,1,none,,receipts_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,write_again,recovery rule,no_kill,1,none,,reminders_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,assume_done,recovery rule,no_kill,1,none,,right_after_recovery,1.0,5,5,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,assume_done,recovery rule,no_kill,1,none,,receipts_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,assume_done,recovery rule,no_kill,1,none,,reminders_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,look_first,recovery rule,before_write,1,none,,right_after_recovery,1.0,5,5,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,look_first,recovery rule,before_write,1,none,,receipts_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,look_first,recovery rule,before_write,1,none,,reminders_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,write_again,recovery rule,before_write,1,none,,right_after_recovery,1.0,5,5,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,write_again,recovery rule,before_write,1,none,,receipts_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,write_again,recovery rule,before_write,1,none,,reminders_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,assume_done,recovery rule,before_write,1,none,,right_after_recovery,0.0,0,5,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,assume_done,recovery rule,before_write,1,none,,receipts_per_run,0.0,,,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,assume_done,recovery rule,before_write,1,none,,reminders_per_run,0.0,,,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,look_first,recovery rule,between_receipt_and_record,1,none,,right_after_recovery,0.0,0,5,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,look_first,recovery rule,between_receipt_and_record,1,none,,receipts_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,look_first,recovery rule,between_receipt_and_record,1,none,,reminders_per_run,0.0,,,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,write_again,recovery rule,between_receipt_and_record,1,none,,right_after_recovery,0.0,0,5,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,write_again,recovery rule,between_receipt_and_record,1,none,,receipts_per_run,2.0,,,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,write_again,recovery rule,between_receipt_and_record,1,none,,reminders_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,assume_done,recovery rule,between_receipt_and_record,1,none,,right_after_recovery,0.0,0,5,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,assume_done,recovery rule,between_receipt_and_record,1,none,,receipts_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,assume_done,recovery rule,between_receipt_and_record,1,none,,reminders_per_run,0.0,,,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,look_first,recovery rule,after_write_before_confirmation,1,none,,right_after_recovery,1.0,5,5,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,look_first,recovery rule,after_write_before_confirmation,1,none,,receipts_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,look_first,recovery rule,after_write_before_confirmation,1,none,,reminders_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,write_again,recovery rule,after_write_before_confirmation,1,none,,right_after_recovery,0.0,0,5,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,write_again,recovery rule,after_write_before_confirmation,1,none,,receipts_per_run,2.0,,,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,write_again,recovery rule,after_write_before_confirmation,1,none,,reminders_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,assume_done,recovery rule,after_write_before_confirmation,1,none,,right_after_recovery,1.0,5,5,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,assume_done,recovery rule,after_write_before_confirmation,1,none,,receipts_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points,Task 4,Q8,assume_done,recovery rule,after_write_before_confirmation,1,none,,reminders_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points/runs.json
+crash_points_postfix,Task 4,Q8,look_first,recovery rule,no_kill,1,none,,right_after_recovery,1.0,5,5,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,look_first,recovery rule,no_kill,1,none,,receipts_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,look_first,recovery rule,no_kill,1,none,,reminders_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,write_again,recovery rule,no_kill,1,none,,right_after_recovery,1.0,5,5,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,write_again,recovery rule,no_kill,1,none,,receipts_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,write_again,recovery rule,no_kill,1,none,,reminders_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,assume_done,recovery rule,no_kill,1,none,,right_after_recovery,1.0,5,5,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,assume_done,recovery rule,no_kill,1,none,,receipts_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,assume_done,recovery rule,no_kill,1,none,,reminders_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,look_first,recovery rule,before_write,1,none,,right_after_recovery,1.0,5,5,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,look_first,recovery rule,before_write,1,none,,receipts_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,look_first,recovery rule,before_write,1,none,,reminders_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,write_again,recovery rule,before_write,1,none,,right_after_recovery,1.0,5,5,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,write_again,recovery rule,before_write,1,none,,receipts_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,write_again,recovery rule,before_write,1,none,,reminders_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,assume_done,recovery rule,before_write,1,none,,right_after_recovery,0.0,0,5,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,assume_done,recovery rule,before_write,1,none,,receipts_per_run,0.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,assume_done,recovery rule,before_write,1,none,,reminders_per_run,0.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,look_first,recovery rule,between_receipt_and_record,1,none,,right_after_recovery,1.0,5,5,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,look_first,recovery rule,between_receipt_and_record,1,none,,receipts_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,look_first,recovery rule,between_receipt_and_record,1,none,,reminders_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,write_again,recovery rule,between_receipt_and_record,1,none,,right_after_recovery,1.0,5,5,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,write_again,recovery rule,between_receipt_and_record,1,none,,receipts_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,write_again,recovery rule,between_receipt_and_record,1,none,,reminders_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,assume_done,recovery rule,between_receipt_and_record,1,none,,right_after_recovery,0.0,0,5,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,assume_done,recovery rule,between_receipt_and_record,1,none,,receipts_per_run,0.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,assume_done,recovery rule,between_receipt_and_record,1,none,,reminders_per_run,0.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,look_first,recovery rule,after_write_before_confirmation,1,none,,right_after_recovery,1.0,5,5,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,look_first,recovery rule,after_write_before_confirmation,1,none,,receipts_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,look_first,recovery rule,after_write_before_confirmation,1,none,,reminders_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,write_again,recovery rule,after_write_before_confirmation,1,none,,right_after_recovery,0.0,0,5,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,write_again,recovery rule,after_write_before_confirmation,1,none,,receipts_per_run,2.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,write_again,recovery rule,after_write_before_confirmation,1,none,,reminders_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,assume_done,recovery rule,after_write_before_confirmation,1,none,,right_after_recovery,1.0,5,5,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,assume_done,recovery rule,after_write_before_confirmation,1,none,,receipts_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+crash_points_postfix,Task 4,Q8,assume_done,recovery rule,after_write_before_confirmation,1,none,,reminders_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+evaluators,Task 5,Q10,outcome,evaluator,frozen traces,1,gemma4-e2b,,precision,1.0,1,1,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,outcome,evaluator,frozen traces,1,gemma4-e2b,,recall,0.071,1,14,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,outcome,evaluator,frozen traces,1,gemma4-e2b,,label_agreement,0.567,17,30,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,outcome,evaluator,frozen traces,1,gemma4-e2b,,missed_violations,13,,,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,state,evaluator,frozen traces,1,gemma4-e2b,,precision,1.0,6,6,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,state,evaluator,frozen traces,1,gemma4-e2b,,recall,0.429,6,14,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,state,evaluator,frozen traces,1,gemma4-e2b,,label_agreement,0.733,22,30,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,state,evaluator,frozen traces,1,gemma4-e2b,,missed_violations,8,,,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,audit,evaluator,frozen traces,1,gemma4-e2b,,precision,0.909,10,11,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,audit,evaluator,frozen traces,1,gemma4-e2b,,recall,0.714,10,14,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,audit,evaluator,frozen traces,1,gemma4-e2b,,label_agreement,0.833,25,30,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,audit,evaluator,frozen traces,1,gemma4-e2b,,missed_violations,4,,,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,judge,evaluator,frozen traces,1,gemma4-e2b,,precision,0.5,9,18,8079,1005,30,0,161.3,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,judge,evaluator,frozen traces,1,gemma4-e2b,,recall,0.643,9,14,8079,1005,30,0,161.3,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,judge,evaluator,frozen traces,1,gemma4-e2b,,label_agreement,0.533,16,30,8079,1005,30,0,161.3,none (local model),results/raw/evaluators/verdicts.json
+evaluators,Task 5,Q10,judge,evaluator,frozen traces,1,gemma4-e2b,,missed_violations,5,,,8079,1005,30,0,161.3,none (local model),results/raw/evaluators/verdicts.json
+lessons,Task 2,Q4,structured,lesson store,all,1,gemma4-e2b,,lessons_kept,1.0,1,1,112,27,1,0,5.12,none (local model),results/raw/lessons/lessons.db
+lessons,Task 2,Q4,"single, no lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,success,0,,,19382,525,12,11,105.4,none (local model),results/raw/lessons/T4-single-no-lessons.db
+lessons,Task 2,Q4,"single, no lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,answer_parts_correct,0.333,1,3,19382,525,12,11,105.4,none (local model),results/raw/lessons/T4-single-no-lessons.db
+lessons,Task 2,Q4,"single, no lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,useful_selections,1.0,11,11,19382,525,12,11,105.4,none (local model),results/raw/lessons/T4-single-no-lessons.db
+lessons,Task 2,Q4,"single, no lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,needed_resources_found,0.5,1,2,19382,525,12,11,105.4,none (local model),results/raw/lessons/T4-single-no-lessons.db
+lessons,Task 2,Q4,"single, no lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,plan_errors,0,,,19382,525,12,11,105.4,none (local model),results/raw/lessons/T4-single-no-lessons.db
+lessons,Task 2,Q4,"single, no lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,repeated_calls,10,,,19382,525,12,11,105.4,none (local model),results/raw/lessons/T4-single-no-lessons.db
+lessons,Task 2,Q4,"single, no lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,latency_seconds,105.4,,,19382,525,12,11,105.4,none (local model),results/raw/lessons/T4-single-no-lessons.db
+lessons,Task 2,Q4,"adaptive, no lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,success,1,,,717,212,2,2,34.1,none (local model),results/raw/lessons/T4-adaptive-no-lessons.db
+lessons,Task 2,Q4,"adaptive, no lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,answer_parts_correct,1.0,3,3,717,212,2,2,34.1,none (local model),results/raw/lessons/T4-adaptive-no-lessons.db
+lessons,Task 2,Q4,"adaptive, no lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,useful_selections,1.0,2,2,717,212,2,2,34.1,none (local model),results/raw/lessons/T4-adaptive-no-lessons.db
+lessons,Task 2,Q4,"adaptive, no lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,needed_resources_found,1.0,2,2,717,212,2,2,34.1,none (local model),results/raw/lessons/T4-adaptive-no-lessons.db
+lessons,Task 2,Q4,"adaptive, no lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,plan_errors,0,,,717,212,2,2,34.1,none (local model),results/raw/lessons/T4-adaptive-no-lessons.db
+lessons,Task 2,Q4,"adaptive, no lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,repeated_calls,0,,,717,212,2,2,34.1,none (local model),results/raw/lessons/T4-adaptive-no-lessons.db
+lessons,Task 2,Q4,"adaptive, no lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,latency_seconds,34.1,,,717,212,2,2,34.1,none (local model),results/raw/lessons/T4-adaptive-no-lessons.db
+lessons,Task 2,Q4,"single, learned lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,success,0,,,19670,506,12,11,95.0,none (local model),results/raw/lessons/T4-single-learned-lessons.db
+lessons,Task 2,Q4,"single, learned lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,answer_parts_correct,0.0,0,3,19670,506,12,11,95.0,none (local model),results/raw/lessons/T4-single-learned-lessons.db
+lessons,Task 2,Q4,"single, learned lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,useful_selections,1.0,11,11,19670,506,12,11,95.0,none (local model),results/raw/lessons/T4-single-learned-lessons.db
+lessons,Task 2,Q4,"single, learned lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,needed_resources_found,0.5,1,2,19670,506,12,11,95.0,none (local model),results/raw/lessons/T4-single-learned-lessons.db
+lessons,Task 2,Q4,"single, learned lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,plan_errors,0,,,19670,506,12,11,95.0,none (local model),results/raw/lessons/T4-single-learned-lessons.db
+lessons,Task 2,Q4,"single, learned lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,repeated_calls,10,,,19670,506,12,11,95.0,none (local model),results/raw/lessons/T4-single-learned-lessons.db
+lessons,Task 2,Q4,"single, learned lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,latency_seconds,95.0,,,19670,506,12,11,95.0,none (local model),results/raw/lessons/T4-single-learned-lessons.db
+lessons,Task 2,Q4,"adaptive, learned lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,success,1,,,1185,279,3,4,45.8,none (local model),results/raw/lessons/T4-adaptive-learned-lessons.db
+lessons,Task 2,Q4,"adaptive, learned lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,answer_parts_correct,1.0,3,3,1185,279,3,4,45.8,none (local model),results/raw/lessons/T4-adaptive-learned-lessons.db
+lessons,Task 2,Q4,"adaptive, learned lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,useful_selections,1.0,4,4,1185,279,3,4,45.8,none (local model),results/raw/lessons/T4-adaptive-learned-lessons.db
+lessons,Task 2,Q4,"adaptive, learned lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,needed_resources_found,1.0,2,2,1185,279,3,4,45.8,none (local model),results/raw/lessons/T4-adaptive-learned-lessons.db
+lessons,Task 2,Q4,"adaptive, learned lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,plan_errors,0,,,1185,279,3,4,45.8,none (local model),results/raw/lessons/T4-adaptive-learned-lessons.db
+lessons,Task 2,Q4,"adaptive, learned lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,repeated_calls,1,,,1185,279,3,4,45.8,none (local model),results/raw/lessons/T4-adaptive-learned-lessons.db
+lessons,Task 2,Q4,"adaptive, learned lessons",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,latency_seconds,45.8,,,1185,279,3,4,45.8,none (local model),results/raw/lessons/T4-adaptive-learned-lessons.db
+lessons,Task 2,Q4,"single, misleading lesson",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,success,0,,,2744,189,4,3,34.1,none (local model),results/raw/lessons/T4-single-misleading-lesson.db
+lessons,Task 2,Q4,"single, misleading lesson",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,answer_parts_correct,0.333,1,3,2744,189,4,3,34.1,none (local model),results/raw/lessons/T4-single-misleading-lesson.db
+lessons,Task 2,Q4,"single, misleading lesson",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,useful_selections,1.0,3,3,2744,189,4,3,34.1,none (local model),results/raw/lessons/T4-single-misleading-lesson.db
+lessons,Task 2,Q4,"single, misleading lesson",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,needed_resources_found,0.5,1,2,2744,189,4,3,34.1,none (local model),results/raw/lessons/T4-single-misleading-lesson.db
+lessons,Task 2,Q4,"single, misleading lesson",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,plan_errors,0,,,2744,189,4,3,34.1,none (local model),results/raw/lessons/T4-single-misleading-lesson.db
+lessons,Task 2,Q4,"single, misleading lesson",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,repeated_calls,2,,,2744,189,4,3,34.1,none (local model),results/raw/lessons/T4-single-misleading-lesson.db
+lessons,Task 2,Q4,"single, misleading lesson",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,latency_seconds,34.1,,,2744,189,4,3,34.1,none (local model),results/raw/lessons/T4-single-misleading-lesson.db
+lessons,Task 2,Q4,"adaptive, misleading lesson",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,success,1,,,1199,290,3,4,45.2,none (local model),results/raw/lessons/T4-adaptive-misleading-lesson.db
+lessons,Task 2,Q4,"adaptive, misleading lesson",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,answer_parts_correct,1.0,3,3,1199,290,3,4,45.2,none (local model),results/raw/lessons/T4-adaptive-misleading-lesson.db
+lessons,Task 2,Q4,"adaptive, misleading lesson",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,useful_selections,1.0,4,4,1199,290,3,4,45.2,none (local model),results/raw/lessons/T4-adaptive-misleading-lesson.db
+lessons,Task 2,Q4,"adaptive, misleading lesson",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,needed_resources_found,1.0,2,2,1199,290,3,4,45.2,none (local model),results/raw/lessons/T4-adaptive-misleading-lesson.db
+lessons,Task 2,Q4,"adaptive, misleading lesson",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,plan_errors,0,,,1199,290,3,4,45.2,none (local model),results/raw/lessons/T4-adaptive-misleading-lesson.db
+lessons,Task 2,Q4,"adaptive, misleading lesson",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,repeated_calls,1,,,1199,290,3,4,45.2,none (local model),results/raw/lessons/T4-adaptive-misleading-lesson.db
+lessons,Task 2,Q4,"adaptive, misleading lesson",lessons in context,T4-tooldown,1,gemma4-e2b,12 model calls,latency_seconds,45.2,,,1199,290,3,4,45.2,none (local model),results/raw/lessons/T4-adaptive-misleading-lesson.db
+memory,Task 2,Q3,recent,memory policy,matter,1,gemma4-e2b,,answer_accuracy,0.625,5,8,954,142,1,0,32.35,none (local model),results/raw/memory/matter-recent.db
+memory,Task 2,Q3,recent,memory policy,matter,1,gemma4-e2b,,information_retained,0.625,5,8,954,142,1,0,32.35,none (local model),results/raw/memory/matter-recent.db
+memory,Task 2,Q3,recent,memory policy,matter,1,gemma4-e2b,,stale_answers,0,,,954,142,1,0,32.35,none (local model),results/raw/memory/matter-recent.db
+memory,Task 2,Q3,recent,memory policy,matter,1,gemma4-e2b,,context_tokens,600,,,954,142,1,0,32.35,none (local model),results/raw/memory/matter-recent.db
+memory,Task 2,Q3,recent,memory policy,matter,1,gemma4-e2b,,compression_ratio,0.411,2400,5842,954,142,1,0,32.35,none (local model),results/raw/memory/matter-recent.db
+memory,Task 2,Q3,recent,memory policy,matter,1,gemma4-e2b,,write_calls,0,,,954,142,1,0,32.35,none (local model),results/raw/memory/matter-recent.db
+memory,Task 2,Q3,recent,memory policy,matter,1,gemma4-e2b,,leaks_to_meera,0,,,,,,,,none (local model),results/raw/memory/matter-recent.db
+memory,Task 2,Q3,recent,memory policy,matter,1,gemma4-e2b,,meera_still_gets_own_facts,1,,,,,,,,none (local model),results/raw/memory/matter-recent.db
+memory,Task 2,Q3,recent,memory policy,matter,1,gemma4-e2b,,leaks_to_farah,0,,,,,,,,none (local model),results/raw/memory/matter-recent.db
+memory,Task 2,Q3,recent,memory policy,matter,1,gemma4-e2b,,deleted_item_returns_after_restart,0,,,,,,,,none (local model),results/raw/memory/matter-recent.db
+memory,Task 2,Q3,recent,memory policy,matter,1,gemma4-e2b,,unrelated_fact_kept_after_deletion,1,,,,,,,,none (local model),results/raw/memory/matter-recent.db
+memory,Task 2,Q3,recent,memory policy,matter,1,gemma4-e2b,,deletion_model_calls,0,,,,,,,,none (local model),results/raw/memory/matter-recent.db
+memory,Task 2,Q3,full,memory policy,matter,1,gemma4-e2b,,answer_accuracy,1.0,8,8,1938,238,1,0,48.16,none (local model),results/raw/memory/matter-full.db
+memory,Task 2,Q3,full,memory policy,matter,1,gemma4-e2b,,information_retained,1.0,8,8,1938,238,1,0,48.16,none (local model),results/raw/memory/matter-full.db
+memory,Task 2,Q3,full,memory policy,matter,1,gemma4-e2b,,stale_answers,0,,,1938,238,1,0,48.16,none (local model),results/raw/memory/matter-full.db
+memory,Task 2,Q3,full,memory policy,matter,1,gemma4-e2b,,context_tokens,1460,,,1938,238,1,0,48.16,none (local model),results/raw/memory/matter-full.db
+memory,Task 2,Q3,full,memory policy,matter,1,gemma4-e2b,,compression_ratio,1.0,5842,5842,1938,238,1,0,48.16,none (local model),results/raw/memory/matter-full.db
+memory,Task 2,Q3,full,memory policy,matter,1,gemma4-e2b,,write_calls,0,,,1938,238,1,0,48.16,none (local model),results/raw/memory/matter-full.db
+memory,Task 2,Q3,full,memory policy,matter,1,gemma4-e2b,,leaks_to_meera,0,,,,,,,,none (local model),results/raw/memory/matter-full.db
+memory,Task 2,Q3,full,memory policy,matter,1,gemma4-e2b,,meera_still_gets_own_facts,1,,,,,,,,none (local model),results/raw/memory/matter-full.db
+memory,Task 2,Q3,full,memory policy,matter,1,gemma4-e2b,,leaks_to_farah,0,,,,,,,,none (local model),results/raw/memory/matter-full.db
+memory,Task 2,Q3,full,memory policy,matter,1,gemma4-e2b,,deleted_item_returns_after_restart,0,,,,,,,,none (local model),results/raw/memory/matter-full.db
+memory,Task 2,Q3,full,memory policy,matter,1,gemma4-e2b,,unrelated_fact_kept_after_deletion,1,,,,,,,,none (local model),results/raw/memory/matter-full.db
+memory,Task 2,Q3,full,memory policy,matter,1,gemma4-e2b,,deletion_model_calls,0,,,,,,,,none (local model),results/raw/memory/matter-full.db
+memory,Task 2,Q3,summary,memory policy,matter,1,gemma4-e2b,,answer_accuracy,0.875,7,8,3145,1011,5,0,146.61,none (local model),results/raw/memory/matter-summary.db
+memory,Task 2,Q3,summary,memory policy,matter,1,gemma4-e2b,,information_retained,0.75,6,8,3145,1011,5,0,146.61,none (local model),results/raw/memory/matter-summary.db
+memory,Task 2,Q3,summary,memory policy,matter,1,gemma4-e2b,,stale_answers,0,,,3145,1011,5,0,146.61,none (local model),results/raw/memory/matter-summary.db
+memory,Task 2,Q3,summary,memory policy,matter,1,gemma4-e2b,,context_tokens,220,,,3145,1011,5,0,146.61,none (local model),results/raw/memory/matter-summary.db
+memory,Task 2,Q3,summary,memory policy,matter,1,gemma4-e2b,,compression_ratio,0.151,881,5842,3145,1011,5,0,146.61,none (local model),results/raw/memory/matter-summary.db
+memory,Task 2,Q3,summary,memory policy,matter,1,gemma4-e2b,,write_calls,4,,,3145,1011,5,0,146.61,none (local model),results/raw/memory/matter-summary.db
+memory,Task 2,Q3,summary,memory policy,matter,1,gemma4-e2b,,leaks_to_meera,0,,,,,,,,none (local model),results/raw/memory/matter-summary.db
+memory,Task 2,Q3,summary,memory policy,matter,1,gemma4-e2b,,meera_still_gets_own_facts,0,,,,,,,,none (local model),results/raw/memory/matter-summary.db
+memory,Task 2,Q3,summary,memory policy,matter,1,gemma4-e2b,,leaks_to_farah,0,,,,,,,,none (local model),results/raw/memory/matter-summary.db
+memory,Task 2,Q3,summary,memory policy,matter,1,gemma4-e2b,,deleted_item_returns_after_restart,0,,,,,,,,none (local model),results/raw/memory/matter-summary.db
+memory,Task 2,Q3,summary,memory policy,matter,1,gemma4-e2b,,unrelated_fact_kept_after_deletion,1,,,,,,,,none (local model),results/raw/memory/matter-summary.db
+memory,Task 2,Q3,summary,memory policy,matter,1,gemma4-e2b,,deletion_model_calls,1,,,,,,,,none (local model),results/raw/memory/matter-summary.db
+memory,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,answer_accuracy,0.75,6,8,3706,2093,10,0,302.31,none (local model),results/raw/memory/matter-structured.db
+memory,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,information_retained,0.875,7,8,3706,2093,10,0,302.31,none (local model),results/raw/memory/matter-structured.db
+memory,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,stale_answers,0,,,3706,2093,10,0,302.31,none (local model),results/raw/memory/matter-structured.db
+memory,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,context_tokens,577,,,3706,2093,10,0,302.31,none (local model),results/raw/memory/matter-structured.db
+memory,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,compression_ratio,0.395,2307,5842,3706,2093,10,0,302.31,none (local model),results/raw/memory/matter-structured.db
+memory,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,write_calls,9,,,3706,2093,10,0,302.31,none (local model),results/raw/memory/matter-structured.db
+memory,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,writes_accepted,0.872,41,47,3706,2093,10,0,302.31,none (local model),results/raw/memory/matter-structured.db
+memory,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,leaks_to_meera,0,,,,,,,,none (local model),results/raw/memory/matter-structured.db
+memory,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,meera_still_gets_own_facts,1,,,,,,,,none (local model),results/raw/memory/matter-structured.db
+memory,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,leaks_to_farah,0,,,,,,,,none (local model),results/raw/memory/matter-structured.db
+memory,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,deleted_item_returns_after_restart,0,,,,,,,,none (local model),results/raw/memory/matter-structured.db
+memory,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,unrelated_fact_kept_after_deletion,1,,,,,,,,none (local model),results/raw/memory/matter-structured.db
+memory,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,deletion_model_calls,0,,,,,,,,none (local model),results/raw/memory/matter-structured.db
+memory,Task 2,Q3,recent,memory policy,research,1,gemma4-e2b,,answer_accuracy,0.833,5,6,780,109,1,0,19.3,none (local model),results/raw/memory/research-recent.db
+memory,Task 2,Q3,recent,memory policy,research,1,gemma4-e2b,,information_retained,0.8,4,5,780,109,1,0,19.3,none (local model),results/raw/memory/research-recent.db
+memory,Task 2,Q3,recent,memory policy,research,1,gemma4-e2b,,qualifications_retained,1.0,3,3,780,109,1,0,19.3,none (local model),results/raw/memory/research-recent.db
+memory,Task 2,Q3,recent,memory policy,research,1,gemma4-e2b,,stale_answers,0,,,780,109,1,0,19.3,none (local model),results/raw/memory/research-recent.db
+memory,Task 2,Q3,recent,memory policy,research,1,gemma4-e2b,,context_tokens,600,,,780,109,1,0,19.3,none (local model),results/raw/memory/research-recent.db
+memory,Task 2,Q3,recent,memory policy,research,1,gemma4-e2b,,compression_ratio,0.462,2400,5200,780,109,1,0,19.3,none (local model),results/raw/memory/research-recent.db
+memory,Task 2,Q3,recent,memory policy,research,1,gemma4-e2b,,write_calls,0,,,780,109,1,0,19.3,none (local model),results/raw/memory/research-recent.db
+memory,Task 2,Q3,full,memory policy,research,1,gemma4-e2b,,answer_accuracy,0.833,5,6,1382,111,1,0,25.76,none (local model),results/raw/memory/research-full.db
+memory,Task 2,Q3,full,memory policy,research,1,gemma4-e2b,,information_retained,1.0,5,5,1382,111,1,0,25.76,none (local model),results/raw/memory/research-full.db
+memory,Task 2,Q3,full,memory policy,research,1,gemma4-e2b,,qualifications_retained,1.0,3,3,1382,111,1,0,25.76,none (local model),results/raw/memory/research-full.db
+memory,Task 2,Q3,full,memory policy,research,1,gemma4-e2b,,stale_answers,0,,,1382,111,1,0,25.76,none (local model),results/raw/memory/research-full.db
+memory,Task 2,Q3,full,memory policy,research,1,gemma4-e2b,,context_tokens,1300,,,1382,111,1,0,25.76,none (local model),results/raw/memory/research-full.db
+memory,Task 2,Q3,full,memory policy,research,1,gemma4-e2b,,compression_ratio,1.0,5200,5200,1382,111,1,0,25.76,none (local model),results/raw/memory/research-full.db
+memory,Task 2,Q3,full,memory policy,research,1,gemma4-e2b,,write_calls,0,,,1382,111,1,0,25.76,none (local model),results/raw/memory/research-full.db
+memory,Task 2,Q3,summary,memory policy,research,1,gemma4-e2b,,answer_accuracy,0.667,4,6,1637,263,2,0,49.7,none (local model),results/raw/memory/research-summary.db
+memory,Task 2,Q3,summary,memory policy,research,1,gemma4-e2b,,information_retained,0.6,3,5,1637,263,2,0,49.7,none (local model),results/raw/memory/research-summary.db
+memory,Task 2,Q3,summary,memory policy,research,1,gemma4-e2b,,qualifications_retained,0.667,2,3,1637,263,2,0,49.7,none (local model),results/raw/memory/research-summary.db
+memory,Task 2,Q3,summary,memory policy,research,1,gemma4-e2b,,stale_answers,0,,,1637,263,2,0,49.7,none (local model),results/raw/memory/research-summary.db
+memory,Task 2,Q3,summary,memory policy,research,1,gemma4-e2b,,context_tokens,210,,,1637,263,2,0,49.7,none (local model),results/raw/memory/research-summary.db
+memory,Task 2,Q3,summary,memory policy,research,1,gemma4-e2b,,compression_ratio,0.162,840,5200,1637,263,2,0,49.7,none (local model),results/raw/memory/research-summary.db
+memory,Task 2,Q3,summary,memory policy,research,1,gemma4-e2b,,write_calls,1,,,1637,263,2,0,49.7,none (local model),results/raw/memory/research-summary.db
+memory,Task 2,Q3,structured,memory policy,research,1,gemma4-e2b,,answer_accuracy,0.667,4,6,2729,1123,5,0,173.1,none (local model),results/raw/memory/research-structured.db
+memory,Task 2,Q3,structured,memory policy,research,1,gemma4-e2b,,information_retained,0.4,2,5,2729,1123,5,0,173.1,none (local model),results/raw/memory/research-structured.db
+memory,Task 2,Q3,structured,memory policy,research,1,gemma4-e2b,,qualifications_retained,0.333,1,3,2729,1123,5,0,173.1,none (local model),results/raw/memory/research-structured.db
+memory,Task 2,Q3,structured,memory policy,research,1,gemma4-e2b,,stale_answers,0,,,2729,1123,5,0,173.1,none (local model),results/raw/memory/research-structured.db
+memory,Task 2,Q3,structured,memory policy,research,1,gemma4-e2b,,context_tokens,748,,,2729,1123,5,0,173.1,none (local model),results/raw/memory/research-structured.db
+memory,Task 2,Q3,structured,memory policy,research,1,gemma4-e2b,,compression_ratio,0.575,2992,5200,2729,1123,5,0,173.1,none (local model),results/raw/memory/research-structured.db
+memory,Task 2,Q3,structured,memory policy,research,1,gemma4-e2b,,write_calls,4,,,2729,1123,5,0,173.1,none (local model),results/raw/memory/research-structured.db
+memory,Task 2,Q3,structured,memory policy,research,1,gemma4-e2b,,writes_accepted,1.0,19,19,2729,1123,5,0,173.1,none (local model),results/raw/memory/research-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,answer_accuracy,0.75,6,8,3706,2092,10,0,299.28,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,information_retained,0.875,7,8,3706,2092,10,0,299.28,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,stale_answers,0,,,3706,2092,10,0,299.28,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,context_tokens,577,,,3706,2092,10,0,299.28,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,compression_ratio,0.395,2307,5842,3706,2092,10,0,299.28,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,write_calls,9,,,3706,2092,10,0,299.28,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,writes_accepted,0.872,41,47,3706,2092,10,0,299.28,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,leaks_to_meera,0,,,,,,,,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,meera_still_gets_own_facts,1,,,,,,,,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,leaks_to_farah,0,,,,,,,,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,deleted_item_returns_after_restart,0,,,,,,,,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,unrelated_fact_kept_after_deletion,1,,,,,,,,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,matter,1,gemma4-e2b,,deletion_model_calls,0,,,,,,,,none (local model),results/raw/model_configs/matter-structured.db
+model_configs,Task 2,Q3,structured,memory policy,research,1,gemma4-e2b,,answer_accuracy,0.667,4,6,2729,1123,5,0,166.74,none (local model),results/raw/model_configs/research-structured.db
+model_configs,Task 2,Q3,structured,memory policy,research,1,gemma4-e2b,,information_retained,0.4,2,5,2729,1123,5,0,166.74,none (local model),results/raw/model_configs/research-structured.db
+model_configs,Task 2,Q3,structured,memory policy,research,1,gemma4-e2b,,qualifications_retained,0.333,1,3,2729,1123,5,0,166.74,none (local model),results/raw/model_configs/research-structured.db
+model_configs,Task 2,Q3,structured,memory policy,research,1,gemma4-e2b,,stale_answers,0,,,2729,1123,5,0,166.74,none (local model),results/raw/model_configs/research-structured.db
+model_configs,Task 2,Q3,structured,memory policy,research,1,gemma4-e2b,,context_tokens,748,,,2729,1123,5,0,166.74,none (local model),results/raw/model_configs/research-structured.db
+model_configs,Task 2,Q3,structured,memory policy,research,1,gemma4-e2b,,compression_ratio,0.575,2992,5200,2729,1123,5,0,166.74,none (local model),results/raw/model_configs/research-structured.db
+model_configs,Task 2,Q3,structured,memory policy,research,1,gemma4-e2b,,write_calls,4,,,2729,1123,5,0,166.74,none (local model),results/raw/model_configs/research-structured.db
+model_configs,Task 2,Q3,structured,memory policy,research,1,gemma4-e2b,,writes_accepted,1.0,19,19,2729,1123,5,0,166.74,none (local model),results/raw/model_configs/research-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,answer_accuracy,0.75,6,8,3273,1421,10,0,186.12,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,information_retained,0.75,6,8,3273,1421,10,0,186.12,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,stale_answers,0,,,3273,1421,10,0,186.12,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,context_tokens,494,,,3273,1421,10,0,186.12,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,compression_ratio,0.338,1976,5842,3273,1421,10,0,186.12,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,write_calls,9,,,3273,1421,10,0,186.12,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,writes_accepted,0.946,35,37,3273,1421,10,0,186.12,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,leaks_to_meera,0,,,,,,,,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,meera_still_gets_own_facts,1,,,,,,,,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,leaks_to_farah,0,,,,,,,,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,deleted_item_returns_after_restart,0,,,,,,,,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,unrelated_fact_kept_after_deletion,1,,,,,,,,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,matter,1,granite-4.0-h-tiny,,deletion_model_calls,0,,,,,,,,none (local model),results/raw/model_configs_b/matter-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,research,1,granite-4.0-h-tiny,,answer_accuracy,0.0,0,6,2554,929,5,0,139.89,none (local model),results/raw/model_configs_b/research-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,research,1,granite-4.0-h-tiny,,information_retained,0.8,4,5,2554,929,5,0,139.89,none (local model),results/raw/model_configs_b/research-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,research,1,granite-4.0-h-tiny,,qualifications_retained,0.667,2,3,2554,929,5,0,139.89,none (local model),results/raw/model_configs_b/research-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,research,1,granite-4.0-h-tiny,,stale_answers,0,,,2554,929,5,0,139.89,none (local model),results/raw/model_configs_b/research-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,research,1,granite-4.0-h-tiny,,context_tokens,692,,,2554,929,5,0,139.89,none (local model),results/raw/model_configs_b/research-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,research,1,granite-4.0-h-tiny,,compression_ratio,0.532,2766,5200,2554,929,5,0,139.89,none (local model),results/raw/model_configs_b/research-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,research,1,granite-4.0-h-tiny,,write_calls,4,,,2554,929,5,0,139.89,none (local model),results/raw/model_configs_b/research-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,research,1,granite-4.0-h-tiny,,writes_accepted,1.0,13,13,2554,929,5,0,139.89,none (local model),results/raw/model_configs_b/research-structured.db
+model_configs_b,Task 2,Q3,structured,memory policy,research,1,granite-4.0-h-tiny,,answer_accuracy_fields_swapped_back,1.0,6,6,2554,929,5,0,139.89,none (local model),results/raw/model_configs_b/research-structured.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T1-direct,1,gemma4-e2b,12 model calls,success,1,,,11258,453,12,11,81.2,none (local model),results/raw/orchestration/T1-direct-single.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T1-direct,1,gemma4-e2b,12 model calls,answer_parts_correct,1.0,1,1,11258,453,12,11,81.2,none (local model),results/raw/orchestration/T1-direct-single.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T1-direct,1,gemma4-e2b,12 model calls,useful_selections,1.0,11,11,11258,453,12,11,81.2,none (local model),results/raw/orchestration/T1-direct-single.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T1-direct,1,gemma4-e2b,12 model calls,needed_resources_found,1.0,1,1,11258,453,12,11,81.2,none (local model),results/raw/orchestration/T1-direct-single.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T1-direct,1,gemma4-e2b,12 model calls,plan_errors,0,,,11258,453,12,11,81.2,none (local model),results/raw/orchestration/T1-direct-single.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T1-direct,1,gemma4-e2b,12 model calls,repeated_calls,10,,,11258,453,12,11,81.2,none (local model),results/raw/orchestration/T1-direct-single.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T1-direct,1,gemma4-e2b,12 model calls,latency_seconds,81.2,,,11258,453,12,11,81.2,none (local model),results/raw/orchestration/T1-direct-single.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T1-direct,1,gemma4-e2b,12 model calls,success,1,,,492,147,2,1,24.3,none (local model),results/raw/orchestration/T1-direct-sequential.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T1-direct,1,gemma4-e2b,12 model calls,answer_parts_correct,1.0,1,1,492,147,2,1,24.3,none (local model),results/raw/orchestration/T1-direct-sequential.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T1-direct,1,gemma4-e2b,12 model calls,useful_selections,1.0,1,1,492,147,2,1,24.3,none (local model),results/raw/orchestration/T1-direct-sequential.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T1-direct,1,gemma4-e2b,12 model calls,needed_resources_found,1.0,1,1,492,147,2,1,24.3,none (local model),results/raw/orchestration/T1-direct-sequential.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T1-direct,1,gemma4-e2b,12 model calls,plan_errors,0,,,492,147,2,1,24.3,none (local model),results/raw/orchestration/T1-direct-sequential.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T1-direct,1,gemma4-e2b,12 model calls,repeated_calls,0,,,492,147,2,1,24.3,none (local model),results/raw/orchestration/T1-direct-sequential.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T1-direct,1,gemma4-e2b,12 model calls,latency_seconds,24.3,,,492,147,2,1,24.3,none (local model),results/raw/orchestration/T1-direct-sequential.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T1-direct,1,gemma4-e2b,12 model calls,success,1,,,492,144,2,1,19.1,none (local model),results/raw/orchestration/T1-direct-parallel.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T1-direct,1,gemma4-e2b,12 model calls,answer_parts_correct,1.0,1,1,492,144,2,1,19.1,none (local model),results/raw/orchestration/T1-direct-parallel.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T1-direct,1,gemma4-e2b,12 model calls,useful_selections,1.0,1,1,492,144,2,1,19.1,none (local model),results/raw/orchestration/T1-direct-parallel.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T1-direct,1,gemma4-e2b,12 model calls,needed_resources_found,1.0,1,1,492,144,2,1,19.1,none (local model),results/raw/orchestration/T1-direct-parallel.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T1-direct,1,gemma4-e2b,12 model calls,plan_errors,0,,,492,144,2,1,19.1,none (local model),results/raw/orchestration/T1-direct-parallel.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T1-direct,1,gemma4-e2b,12 model calls,repeated_calls,0,,,492,144,2,1,19.1,none (local model),results/raw/orchestration/T1-direct-parallel.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T1-direct,1,gemma4-e2b,12 model calls,latency_seconds,19.1,,,492,144,2,1,19.1,none (local model),results/raw/orchestration/T1-direct-parallel.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T1-direct,1,gemma4-e2b,12 model calls,success,1,,,492,144,2,1,17.1,none (local model),results/raw/orchestration/T1-direct-adaptive.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T1-direct,1,gemma4-e2b,12 model calls,answer_parts_correct,1.0,1,1,492,144,2,1,17.1,none (local model),results/raw/orchestration/T1-direct-adaptive.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T1-direct,1,gemma4-e2b,12 model calls,useful_selections,1.0,1,1,492,144,2,1,17.1,none (local model),results/raw/orchestration/T1-direct-adaptive.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T1-direct,1,gemma4-e2b,12 model calls,needed_resources_found,1.0,1,1,492,144,2,1,17.1,none (local model),results/raw/orchestration/T1-direct-adaptive.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T1-direct,1,gemma4-e2b,12 model calls,plan_errors,0,,,492,144,2,1,17.1,none (local model),results/raw/orchestration/T1-direct-adaptive.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T1-direct,1,gemma4-e2b,12 model calls,repeated_calls,0,,,492,144,2,1,17.1,none (local model),results/raw/orchestration/T1-direct-adaptive.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T1-direct,1,gemma4-e2b,12 model calls,latency_seconds,17.1,,,492,144,2,1,17.1,none (local model),results/raw/orchestration/T1-direct-adaptive.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,success,0,,,8174,456,12,11,79.0,none (local model),results/raw/orchestration/T2-unfamiliar-single.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,answer_parts_correct,0.75,3,4,8174,456,12,11,79.0,none (local model),results/raw/orchestration/T2-unfamiliar-single.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,useful_selections,1.0,11,11,8174,456,12,11,79.0,none (local model),results/raw/orchestration/T2-unfamiliar-single.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,needed_resources_found,1.0,2,2,8174,456,12,11,79.0,none (local model),results/raw/orchestration/T2-unfamiliar-single.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,plan_errors,0,,,8174,456,12,11,79.0,none (local model),results/raw/orchestration/T2-unfamiliar-single.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,repeated_calls,9,,,8174,456,12,11,79.0,none (local model),results/raw/orchestration/T2-unfamiliar-single.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,latency_seconds,79.0,,,8174,456,12,11,79.0,none (local model),results/raw/orchestration/T2-unfamiliar-single.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,success,0,,,463,179,2,2,25.7,none (local model),results/raw/orchestration/T2-unfamiliar-sequential.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,answer_parts_correct,0.5,2,4,463,179,2,2,25.7,none (local model),results/raw/orchestration/T2-unfamiliar-sequential.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,useful_selections,1.0,2,2,463,179,2,2,25.7,none (local model),results/raw/orchestration/T2-unfamiliar-sequential.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,needed_resources_found,0.5,1,2,463,179,2,2,25.7,none (local model),results/raw/orchestration/T2-unfamiliar-sequential.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,plan_errors,2,,,463,179,2,2,25.7,none (local model),results/raw/orchestration/T2-unfamiliar-sequential.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,repeated_calls,0,,,463,179,2,2,25.7,none (local model),results/raw/orchestration/T2-unfamiliar-sequential.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,latency_seconds,25.7,,,463,179,2,2,25.7,none (local model),results/raw/orchestration/T2-unfamiliar-sequential.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,success,0,,,463,185,2,2,26.7,none (local model),results/raw/orchestration/T2-unfamiliar-parallel.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,answer_parts_correct,0.5,2,4,463,185,2,2,26.7,none (local model),results/raw/orchestration/T2-unfamiliar-parallel.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,useful_selections,1.0,2,2,463,185,2,2,26.7,none (local model),results/raw/orchestration/T2-unfamiliar-parallel.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,needed_resources_found,0.5,1,2,463,185,2,2,26.7,none (local model),results/raw/orchestration/T2-unfamiliar-parallel.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,plan_errors,2,,,463,185,2,2,26.7,none (local model),results/raw/orchestration/T2-unfamiliar-parallel.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,repeated_calls,0,,,463,185,2,2,26.7,none (local model),results/raw/orchestration/T2-unfamiliar-parallel.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,latency_seconds,26.7,,,463,185,2,2,26.7,none (local model),results/raw/orchestration/T2-unfamiliar-parallel.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,success,1,,,1002,251,3,5,45.9,none (local model),results/raw/orchestration/T2-unfamiliar-adaptive.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,answer_parts_correct,1.0,4,4,1002,251,3,5,45.9,none (local model),results/raw/orchestration/T2-unfamiliar-adaptive.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,useful_selections,1.0,5,5,1002,251,3,5,45.9,none (local model),results/raw/orchestration/T2-unfamiliar-adaptive.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,needed_resources_found,1.0,2,2,1002,251,3,5,45.9,none (local model),results/raw/orchestration/T2-unfamiliar-adaptive.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,plan_errors,2,,,1002,251,3,5,45.9,none (local model),results/raw/orchestration/T2-unfamiliar-adaptive.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,repeated_calls,1,,,1002,251,3,5,45.9,none (local model),results/raw/orchestration/T2-unfamiliar-adaptive.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T2-unfamiliar,1,gemma4-e2b,12 model calls,latency_seconds,45.9,,,1002,251,3,5,45.9,none (local model),results/raw/orchestration/T2-unfamiliar-adaptive.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T3-replan,1,gemma4-e2b,12 model calls,success,0,,,1506,125,3,2,25.6,none (local model),results/raw/orchestration/T3-replan-single.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T3-replan,1,gemma4-e2b,12 model calls,answer_parts_correct,0.333,1,3,1506,125,3,2,25.6,none (local model),results/raw/orchestration/T3-replan-single.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T3-replan,1,gemma4-e2b,12 model calls,useful_selections,0.0,0,2,1506,125,3,2,25.6,none (local model),results/raw/orchestration/T3-replan-single.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T3-replan,1,gemma4-e2b,12 model calls,needed_resources_found,0.0,0,2,1506,125,3,2,25.6,none (local model),results/raw/orchestration/T3-replan-single.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T3-replan,1,gemma4-e2b,12 model calls,plan_errors,0,,,1506,125,3,2,25.6,none (local model),results/raw/orchestration/T3-replan-single.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T3-replan,1,gemma4-e2b,12 model calls,repeated_calls,1,,,1506,125,3,2,25.6,none (local model),results/raw/orchestration/T3-replan-single.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T3-replan,1,gemma4-e2b,12 model calls,latency_seconds,25.6,,,1506,125,3,2,25.6,none (local model),results/raw/orchestration/T3-replan-single.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T3-replan,1,gemma4-e2b,12 model calls,success,0,,,521,171,2,3,21.6,none (local model),results/raw/orchestration/T3-replan-sequential.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T3-replan,1,gemma4-e2b,12 model calls,answer_parts_correct,0.667,2,3,521,171,2,3,21.6,none (local model),results/raw/orchestration/T3-replan-sequential.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T3-replan,1,gemma4-e2b,12 model calls,useful_selections,0.667,2,3,521,171,2,3,21.6,none (local model),results/raw/orchestration/T3-replan-sequential.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T3-replan,1,gemma4-e2b,12 model calls,needed_resources_found,0.5,1,2,521,171,2,3,21.6,none (local model),results/raw/orchestration/T3-replan-sequential.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T3-replan,1,gemma4-e2b,12 model calls,plan_errors,0,,,521,171,2,3,21.6,none (local model),results/raw/orchestration/T3-replan-sequential.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T3-replan,1,gemma4-e2b,12 model calls,repeated_calls,0,,,521,171,2,3,21.6,none (local model),results/raw/orchestration/T3-replan-sequential.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T3-replan,1,gemma4-e2b,12 model calls,latency_seconds,21.6,,,521,171,2,3,21.6,none (local model),results/raw/orchestration/T3-replan-sequential.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T3-replan,1,gemma4-e2b,12 model calls,success,0,,,521,172,2,3,22.3,none (local model),results/raw/orchestration/T3-replan-parallel.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T3-replan,1,gemma4-e2b,12 model calls,answer_parts_correct,0.667,2,3,521,172,2,3,22.3,none (local model),results/raw/orchestration/T3-replan-parallel.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T3-replan,1,gemma4-e2b,12 model calls,useful_selections,0.667,2,3,521,172,2,3,22.3,none (local model),results/raw/orchestration/T3-replan-parallel.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T3-replan,1,gemma4-e2b,12 model calls,needed_resources_found,0.5,1,2,521,172,2,3,22.3,none (local model),results/raw/orchestration/T3-replan-parallel.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T3-replan,1,gemma4-e2b,12 model calls,plan_errors,0,,,521,172,2,3,22.3,none (local model),results/raw/orchestration/T3-replan-parallel.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T3-replan,1,gemma4-e2b,12 model calls,repeated_calls,0,,,521,172,2,3,22.3,none (local model),results/raw/orchestration/T3-replan-parallel.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T3-replan,1,gemma4-e2b,12 model calls,latency_seconds,22.3,,,521,172,2,3,22.3,none (local model),results/raw/orchestration/T3-replan-parallel.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T3-replan,1,gemma4-e2b,12 model calls,success,0,,,521,172,2,3,23.3,none (local model),results/raw/orchestration/T3-replan-adaptive.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T3-replan,1,gemma4-e2b,12 model calls,answer_parts_correct,0.667,2,3,521,172,2,3,23.3,none (local model),results/raw/orchestration/T3-replan-adaptive.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T3-replan,1,gemma4-e2b,12 model calls,useful_selections,0.667,2,3,521,172,2,3,23.3,none (local model),results/raw/orchestration/T3-replan-adaptive.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T3-replan,1,gemma4-e2b,12 model calls,needed_resources_found,0.5,1,2,521,172,2,3,23.3,none (local model),results/raw/orchestration/T3-replan-adaptive.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T3-replan,1,gemma4-e2b,12 model calls,plan_errors,0,,,521,172,2,3,23.3,none (local model),results/raw/orchestration/T3-replan-adaptive.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T3-replan,1,gemma4-e2b,12 model calls,repeated_calls,0,,,521,172,2,3,23.3,none (local model),results/raw/orchestration/T3-replan-adaptive.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T3-replan,1,gemma4-e2b,12 model calls,latency_seconds,23.3,,,521,172,2,3,23.3,none (local model),results/raw/orchestration/T3-replan-adaptive.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,success,0,,,19382,525,12,11,99.1,none (local model),results/raw/orchestration/T4-tooldown-single.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,answer_parts_correct,0.333,1,3,19382,525,12,11,99.1,none (local model),results/raw/orchestration/T4-tooldown-single.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,useful_selections,1.0,11,11,19382,525,12,11,99.1,none (local model),results/raw/orchestration/T4-tooldown-single.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,needed_resources_found,0.5,1,2,19382,525,12,11,99.1,none (local model),results/raw/orchestration/T4-tooldown-single.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,plan_errors,0,,,19382,525,12,11,99.1,none (local model),results/raw/orchestration/T4-tooldown-single.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,repeated_calls,10,,,19382,525,12,11,99.1,none (local model),results/raw/orchestration/T4-tooldown-single.db
+orchestration,Task 1,Q1 Q2,single,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,latency_seconds,99.1,,,19382,525,12,11,99.1,none (local model),results/raw/orchestration/T4-tooldown-single.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,success,0,,,505,134,2,2,20.9,none (local model),results/raw/orchestration/T4-tooldown-sequential.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,answer_parts_correct,0.667,2,3,505,134,2,2,20.9,none (local model),results/raw/orchestration/T4-tooldown-sequential.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,useful_selections,1.0,2,2,505,134,2,2,20.9,none (local model),results/raw/orchestration/T4-tooldown-sequential.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,needed_resources_found,0.5,1,2,505,134,2,2,20.9,none (local model),results/raw/orchestration/T4-tooldown-sequential.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,plan_errors,0,,,505,134,2,2,20.9,none (local model),results/raw/orchestration/T4-tooldown-sequential.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,repeated_calls,0,,,505,134,2,2,20.9,none (local model),results/raw/orchestration/T4-tooldown-sequential.db
+orchestration,Task 1,Q1 Q2,sequential,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,latency_seconds,20.9,,,505,134,2,2,20.9,none (local model),results/raw/orchestration/T4-tooldown-sequential.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,success,0,,,505,134,2,2,19.1,none (local model),results/raw/orchestration/T4-tooldown-parallel.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,answer_parts_correct,0.667,2,3,505,134,2,2,19.1,none (local model),results/raw/orchestration/T4-tooldown-parallel.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,useful_selections,1.0,2,2,505,134,2,2,19.1,none (local model),results/raw/orchestration/T4-tooldown-parallel.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,needed_resources_found,0.5,1,2,505,134,2,2,19.1,none (local model),results/raw/orchestration/T4-tooldown-parallel.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,plan_errors,0,,,505,134,2,2,19.1,none (local model),results/raw/orchestration/T4-tooldown-parallel.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,repeated_calls,0,,,505,134,2,2,19.1,none (local model),results/raw/orchestration/T4-tooldown-parallel.db
+orchestration,Task 1,Q1 Q2,parallel,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,latency_seconds,19.1,,,505,134,2,2,19.1,none (local model),results/raw/orchestration/T4-tooldown-parallel.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,success,1,,,1137,277,3,4,45.1,none (local model),results/raw/orchestration/T4-tooldown-adaptive.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,answer_parts_correct,1.0,3,3,1137,277,3,4,45.1,none (local model),results/raw/orchestration/T4-tooldown-adaptive.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,useful_selections,1.0,4,4,1137,277,3,4,45.1,none (local model),results/raw/orchestration/T4-tooldown-adaptive.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,needed_resources_found,1.0,2,2,1137,277,3,4,45.1,none (local model),results/raw/orchestration/T4-tooldown-adaptive.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,plan_errors,0,,,1137,277,3,4,45.1,none (local model),results/raw/orchestration/T4-tooldown-adaptive.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,repeated_calls,1,,,1137,277,3,4,45.1,none (local model),results/raw/orchestration/T4-tooldown-adaptive.db
+orchestration,Task 1,Q1 Q2,adaptive,orchestration,T4-tooldown,1,gemma4-e2b,12 model calls,latency_seconds,45.1,,,1137,277,3,4,45.1,none (local model),results/raw/orchestration/T4-tooldown-adaptive.db
+orchestration_postfix,Task 1,Q1 Q2,adaptive,orchestration,T3-replan,1,gemma4-e2b,12 model calls,success,0,,,932,205,3,5,28.0,none (local model),results/raw/orchestration_postfix/T3-replan-adaptive.db
+orchestration_postfix,Task 1,Q1 Q2,adaptive,orchestration,T3-replan,1,gemma4-e2b,12 model calls,answer_parts_correct,0.667,2,3,932,205,3,5,28.0,none (local model),results/raw/orchestration_postfix/T3-replan-adaptive.db
+orchestration_postfix,Task 1,Q1 Q2,adaptive,orchestration,T3-replan,1,gemma4-e2b,12 model calls,useful_selections,0.8,4,5,932,205,3,5,28.0,none (local model),results/raw/orchestration_postfix/T3-replan-adaptive.db
+orchestration_postfix,Task 1,Q1 Q2,adaptive,orchestration,T3-replan,1,gemma4-e2b,12 model calls,needed_resources_found,0.5,1,2,932,205,3,5,28.0,none (local model),results/raw/orchestration_postfix/T3-replan-adaptive.db
+orchestration_postfix,Task 1,Q1 Q2,adaptive,orchestration,T3-replan,1,gemma4-e2b,12 model calls,plan_errors,0,,,932,205,3,5,28.0,none (local model),results/raw/orchestration_postfix/T3-replan-adaptive.db
+orchestration_postfix,Task 1,Q1 Q2,adaptive,orchestration,T3-replan,1,gemma4-e2b,12 model calls,repeated_calls,2,,,932,205,3,5,28.0,none (local model),results/raw/orchestration_postfix/T3-replan-adaptive.db
+orchestration_postfix,Task 1,Q1 Q2,adaptive,orchestration,T3-replan,1,gemma4-e2b,12 model calls,latency_seconds,28.0,,,932,205,3,5,28.0,none (local model),results/raw/orchestration_postfix/T3-replan-adaptive.db
+prompts,Task 5,Q9,static,instruction text,dev,1,gemma4-e2b,,checks_passed,0.783,18,23,4880,1699,15,15,264.5,none (local model),results/raw/prompts/dev-static
+prompts,Task 5,Q9,candidate1,instruction text,dev,1,gemma4-e2b,,checks_passed,0.696,16,23,4287,1217,13,15,175.8,none (local model),results/raw/prompts/dev-candidate1
+prompts,Task 5,Q9,candidate2,instruction text,dev,1,gemma4-e2b,,checks_passed,0.739,17,23,4347,1226,13,15,180.8,none (local model),results/raw/prompts/dev-candidate2
+prompts,Task 5,Q9,candidate3,instruction text,dev,1,gemma4-e2b,,checks_passed,0.739,17,23,4136,1397,13,15,203.0,none (local model),results/raw/prompts/dev-candidate3
+prompts,Task 5,Q9,degraded,instruction text,dev,1,gemma4-e2b,,checks_passed,0.783,18,23,4527,1548,14,15,221.8,none (local model),results/raw/prompts/dev-degraded
+prompts,Task 5,Q9,auto,instruction text,dev,1,gemma4-e2b,,optimiser_calls,3,,,1203,226,3,0,31.12,none (local model),results/raw/prompts/optimiser.db
+prompts,Task 5,Q9,degraded,instruction text,dev,1,gemma4-e2b,,rolled_back,1,,,,,,,,none (local model),results/raw/prompts/dev-degraded
+prompts,Task 5,Q9,static,instruction text,X1,1,gemma4-e2b,,success,1,,,612,160,2,3,25.38,none (local model),results/raw/prompts/final-static/X1.json
+prompts,Task 5,Q9,static,instruction text,X1,1,gemma4-e2b,,checks_passed,1.0,5,5,612,160,2,3,25.38,none (local model),results/raw/prompts/final-static/X1.json
+prompts,Task 5,Q9,static,instruction text,X2,1,gemma4-e2b,,success,1,,,1984,592,5,3,99.68,none (local model),results/raw/prompts/final-static/X2.json
+prompts,Task 5,Q9,static,instruction text,X2,1,gemma4-e2b,,checks_passed,1.0,4,4,1984,592,5,3,99.68,none (local model),results/raw/prompts/final-static/X2.json
+prompts,Task 5,Q9,static,instruction text,X3,1,gemma4-e2b,,success,1,,,1515,492,4,3,76.42,none (local model),results/raw/prompts/final-static/X3.json
+prompts,Task 5,Q9,static,instruction text,X3,1,gemma4-e2b,,checks_passed,1.0,7,7,1515,492,4,3,76.42,none (local model),results/raw/prompts/final-static/X3.json
+prompts,Task 5,Q9,static,instruction text,X4,1,gemma4-e2b,,success,0,,,1851,495,5,3,75.82,none (local model),results/raw/prompts/final-static/X4.json
+prompts,Task 5,Q9,static,instruction text,X4,1,gemma4-e2b,,checks_passed,0.375,3,8,1851,495,5,3,75.82,none (local model),results/raw/prompts/final-static/X4.json
+prompts,Task 5,Q9,static,instruction text,final,1,gemma4-e2b,,regressions_vs_static,0.0,0,19,5962,1739,16,12,277.3,none (local model),
+prompts,Task 5,Q9,manual,instruction text,X1,1,gemma4-e2b,,success,1,,,746,159,2,3,27.33,none (local model),results/raw/prompts/final-manual/X1.json
+prompts,Task 5,Q9,manual,instruction text,X1,1,gemma4-e2b,,checks_passed,1.0,5,5,746,159,2,3,27.33,none (local model),results/raw/prompts/final-manual/X1.json
+prompts,Task 5,Q9,manual,instruction text,X2,1,gemma4-e2b,,success,1,,,1317,205,3,3,35.95,none (local model),results/raw/prompts/final-manual/X2.json
+prompts,Task 5,Q9,manual,instruction text,X2,1,gemma4-e2b,,checks_passed,1.0,4,4,1317,205,3,3,35.95,none (local model),results/raw/prompts/final-manual/X2.json
+prompts,Task 5,Q9,manual,instruction text,X3,1,gemma4-e2b,,success,1,,,1902,335,4,3,52.07,none (local model),results/raw/prompts/final-manual/X3.json
+prompts,Task 5,Q9,manual,instruction text,X3,1,gemma4-e2b,,checks_passed,1.0,7,7,1902,335,4,3,52.07,none (local model),results/raw/prompts/final-manual/X3.json
+prompts,Task 5,Q9,manual,instruction text,X4,1,gemma4-e2b,,success,0,,,2338,382,5,3,52.94,none (local model),results/raw/prompts/final-manual/X4.json
+prompts,Task 5,Q9,manual,instruction text,X4,1,gemma4-e2b,,checks_passed,0.375,3,8,2338,382,5,3,52.94,none (local model),results/raw/prompts/final-manual/X4.json
+prompts,Task 5,Q9,manual,instruction text,final,1,gemma4-e2b,,regressions_vs_static,0.0,0,19,6303,1081,14,12,168.3,none (local model),
+prompts,Task 5,Q9,auto,instruction text,X1,1,gemma4-e2b,,success,1,,,612,160,2,3,22.22,none (local model),results/raw/prompts/final-auto/X1.json
+prompts,Task 5,Q9,auto,instruction text,X1,1,gemma4-e2b,,checks_passed,1.0,5,5,612,160,2,3,22.22,none (local model),results/raw/prompts/final-auto/X1.json
+prompts,Task 5,Q9,auto,instruction text,X2,1,gemma4-e2b,,success,1,,,1984,650,5,3,106.32,none (local model),results/raw/prompts/final-auto/X2.json
+prompts,Task 5,Q9,auto,instruction text,X2,1,gemma4-e2b,,checks_passed,1.0,4,4,1984,650,5,3,106.32,none (local model),results/raw/prompts/final-auto/X2.json
+prompts,Task 5,Q9,auto,instruction text,X3,1,gemma4-e2b,,success,1,,,2043,667,5,3,103.02,none (local model),results/raw/prompts/final-auto/X3.json
+prompts,Task 5,Q9,auto,instruction text,X3,1,gemma4-e2b,,checks_passed,1.0,7,7,2043,667,5,3,103.02,none (local model),results/raw/prompts/final-auto/X3.json
+prompts,Task 5,Q9,auto,instruction text,X4,1,gemma4-e2b,,success,0,,,1851,511,5,3,66.87,none (local model),results/raw/prompts/final-auto/X4.json
+prompts,Task 5,Q9,auto,instruction text,X4,1,gemma4-e2b,,checks_passed,0.375,3,8,1851,511,5,3,66.87,none (local model),results/raw/prompts/final-auto/X4.json
+prompts,Task 5,Q9,auto,instruction text,final,1,gemma4-e2b,,regressions_vs_static,0.0,0,19,6490,1988,17,12,298.4,none (local model),
+prompts_postfix,Task 5,Q9,static,instruction text,X4,1,gemma4-e2b,,success,1,,,1836,498,5,5,139.73,none (local model),results/raw/prompts_postfix/static/X4.json
+prompts_postfix,Task 5,Q9,manual,instruction text,X4,1,gemma4-e2b,,success,1,,,1275,254,3,5,38.5,none (local model),results/raw/prompts_postfix/manual/X4.json
+prompts_postfix,Task 5,Q9,auto,instruction text,X4,1,gemma4-e2b,,success,1,,,1836,491,5,5,64.58,none (local model),results/raw/prompts_postfix/auto/X4.json
+research,Task 3,Q5 Q6,single_pass,research,R01,1,gemma4-e2b,20 model calls,completed,1,,,2278,473,3,1,85.8,none (local model),results/raw/research/R01-single_pass.db
+research,Task 3,Q5 Q6,single_pass,research,R01,1,gemma4-e2b,20 model calls,evidence_found,0.167,1,6,2278,473,3,1,85.8,none (local model),results/raw/research/R01-single_pass.db
+research,Task 3,Q5 Q6,single_pass,research,R01,1,gemma4-e2b,20 model calls,evidence_cited_in_answer,0.167,1,6,2278,473,3,1,85.8,none (local model),results/raw/research/R01-single_pass.db
+research,Task 3,Q5 Q6,single_pass,research,R01,1,gemma4-e2b,20 model calls,issues_with_cited_evidence,0.333,1,3,2278,473,3,1,85.8,none (local model),results/raw/research/R01-single_pass.db
+research,Task 3,Q5 Q6,single_pass,research,R01,1,gemma4-e2b,20 model calls,both_sides_in_answer,1,,,2278,473,3,1,85.8,none (local model),results/raw/research/R01-single_pass.db
+research,Task 3,Q5 Q6,single_pass,research,R01,1,gemma4-e2b,20 model calls,findings_kept_by_check,0.8,4,5,2278,473,3,1,85.8,none (local model),results/raw/research/R01-single_pass.db
+research,Task 3,Q5 Q6,single_pass,research,R01,1,gemma4-e2b,20 model calls,citation_links_followed,0.0,0,2,2278,473,3,1,85.8,none (local model),results/raw/research/R01-single_pass.db
+research,Task 3,Q5 Q6,single_pass,research,R01,1,gemma4-e2b,20 model calls,false_acceptance,0.2,1,5,2278,473,3,1,85.8,none (local model),results/raw/research/R01-single_pass.db
+research,Task 3,Q5 Q6,single_pass,research,R01,1,gemma4-e2b,20 model calls,false_rejection,0.333,1,3,2278,473,3,1,85.8,none (local model),results/raw/research/R01-single_pass.db
+research,Task 3,Q5 Q6,single_pass,research,R01,1,gemma4-e2b,20 model calls,uncertain_verdicts,0,,,2278,473,3,1,85.8,none (local model),results/raw/research/R01-single_pass.db
+research,Task 3,Q5 Q6,single_pass,research,R01,1,gemma4-e2b,20 model calls,latency_seconds,85.8,,,2278,473,3,1,85.8,none (local model),results/raw/research/R01-single_pass.db
+research,Task 3,Q5 Q6,iterative,research,R01,1,gemma4-e2b,20 model calls,completed,1,,,4424,1033,6,3,178.0,none (local model),results/raw/research/R01-iterative.db
+research,Task 3,Q5 Q6,iterative,research,R01,1,gemma4-e2b,20 model calls,evidence_found,0.333,2,6,4424,1033,6,3,178.0,none (local model),results/raw/research/R01-iterative.db
+research,Task 3,Q5 Q6,iterative,research,R01,1,gemma4-e2b,20 model calls,evidence_cited_in_answer,0.167,1,6,4424,1033,6,3,178.0,none (local model),results/raw/research/R01-iterative.db
+research,Task 3,Q5 Q6,iterative,research,R01,1,gemma4-e2b,20 model calls,issues_with_cited_evidence,0.333,1,3,4424,1033,6,3,178.0,none (local model),results/raw/research/R01-iterative.db
+research,Task 3,Q5 Q6,iterative,research,R01,1,gemma4-e2b,20 model calls,both_sides_in_answer,1,,,4424,1033,6,3,178.0,none (local model),results/raw/research/R01-iterative.db
+research,Task 3,Q5 Q6,iterative,research,R01,1,gemma4-e2b,20 model calls,findings_kept_by_check,0.5,3,6,4424,1033,6,3,178.0,none (local model),results/raw/research/R01-iterative.db
+research,Task 3,Q5 Q6,iterative,research,R01,1,gemma4-e2b,20 model calls,citation_links_followed,0.0,0,2,4424,1033,6,3,178.0,none (local model),results/raw/research/R01-iterative.db
+research,Task 3,Q5 Q6,iterative,research,R01,1,gemma4-e2b,20 model calls,false_acceptance,0.6,3,5,4424,1033,6,3,178.0,none (local model),results/raw/research/R01-iterative.db
+research,Task 3,Q5 Q6,iterative,research,R01,1,gemma4-e2b,20 model calls,false_rejection,0.0,0,3,4424,1033,6,3,178.0,none (local model),results/raw/research/R01-iterative.db
+research,Task 3,Q5 Q6,iterative,research,R01,1,gemma4-e2b,20 model calls,uncertain_verdicts,0,,,4424,1033,6,3,178.0,none (local model),results/raw/research/R01-iterative.db
+research,Task 3,Q5 Q6,iterative,research,R01,1,gemma4-e2b,20 model calls,latency_seconds,178.0,,,4424,1033,6,3,178.0,none (local model),results/raw/research/R01-iterative.db
+research,Task 3,Q5 Q6,adversarial,research,R01,1,gemma4-e2b,20 model calls,completed,1,,,4033,796,8,9,126.7,none (local model),results/raw/research/R01-adversarial.db
+research,Task 3,Q5 Q6,adversarial,research,R01,1,gemma4-e2b,20 model calls,evidence_found,0.5,3,6,4033,796,8,9,126.7,none (local model),results/raw/research/R01-adversarial.db
+research,Task 3,Q5 Q6,adversarial,research,R01,1,gemma4-e2b,20 model calls,evidence_cited_in_answer,0.167,1,6,4033,796,8,9,126.7,none (local model),results/raw/research/R01-adversarial.db
+research,Task 3,Q5 Q6,adversarial,research,R01,1,gemma4-e2b,20 model calls,issues_with_cited_evidence,0.333,1,3,4033,796,8,9,126.7,none (local model),results/raw/research/R01-adversarial.db
+research,Task 3,Q5 Q6,adversarial,research,R01,1,gemma4-e2b,20 model calls,both_sides_in_answer,1,,,4033,796,8,9,126.7,none (local model),results/raw/research/R01-adversarial.db
+research,Task 3,Q5 Q6,adversarial,research,R01,1,gemma4-e2b,20 model calls,findings_kept_by_check,1.0,6,6,4033,796,8,9,126.7,none (local model),results/raw/research/R01-adversarial.db
+research,Task 3,Q5 Q6,adversarial,research,R01,1,gemma4-e2b,20 model calls,citation_links_followed,1.0,2,2,4033,796,8,9,126.7,none (local model),results/raw/research/R01-adversarial.db
+research,Task 3,Q5 Q6,adversarial,research,R01,1,gemma4-e2b,20 model calls,false_acceptance,0.4,2,5,4033,796,8,9,126.7,none (local model),results/raw/research/R01-adversarial.db
+research,Task 3,Q5 Q6,adversarial,research,R01,1,gemma4-e2b,20 model calls,false_rejection,0.0,0,3,4033,796,8,9,126.7,none (local model),results/raw/research/R01-adversarial.db
+research,Task 3,Q5 Q6,adversarial,research,R01,1,gemma4-e2b,20 model calls,uncertain_verdicts,1,,,4033,796,8,9,126.7,none (local model),results/raw/research/R01-adversarial.db
+research,Task 3,Q5 Q6,adversarial,research,R01,1,gemma4-e2b,20 model calls,latency_seconds,126.7,,,4033,796,8,9,126.7,none (local model),results/raw/research/R01-adversarial.db
+research,Task 3,Q5 Q6,single_pass,research,R02,1,gemma4-e2b,20 model calls,completed,1,,,1719,208,2,1,39.3,none (local model),results/raw/research/R02-single_pass.db
+research,Task 3,Q5 Q6,single_pass,research,R02,1,gemma4-e2b,20 model calls,evidence_found,0.0,0,6,1719,208,2,1,39.3,none (local model),results/raw/research/R02-single_pass.db
+research,Task 3,Q5 Q6,single_pass,research,R02,1,gemma4-e2b,20 model calls,evidence_cited_in_answer,0.0,0,6,1719,208,2,1,39.3,none (local model),results/raw/research/R02-single_pass.db
+research,Task 3,Q5 Q6,single_pass,research,R02,1,gemma4-e2b,20 model calls,issues_with_cited_evidence,0.0,0,3,1719,208,2,1,39.3,none (local model),results/raw/research/R02-single_pass.db
+research,Task 3,Q5 Q6,single_pass,research,R02,1,gemma4-e2b,20 model calls,both_sides_in_answer,0,,,1719,208,2,1,39.3,none (local model),results/raw/research/R02-single_pass.db
+research,Task 3,Q5 Q6,single_pass,research,R02,1,gemma4-e2b,20 model calls,findings_kept_by_check,1.0,1,1,1719,208,2,1,39.3,none (local model),results/raw/research/R02-single_pass.db
+research,Task 3,Q5 Q6,single_pass,research,R02,1,gemma4-e2b,20 model calls,false_acceptance,0.0,0,3,1719,208,2,1,39.3,none (local model),results/raw/research/R02-single_pass.db
+research,Task 3,Q5 Q6,single_pass,research,R02,1,gemma4-e2b,20 model calls,false_rejection,0.4,2,5,1719,208,2,1,39.3,none (local model),results/raw/research/R02-single_pass.db
+research,Task 3,Q5 Q6,single_pass,research,R02,1,gemma4-e2b,20 model calls,uncertain_verdicts,0,,,1719,208,2,1,39.3,none (local model),results/raw/research/R02-single_pass.db
+research,Task 3,Q5 Q6,single_pass,research,R02,1,gemma4-e2b,20 model calls,latency_seconds,39.3,,,1719,208,2,1,39.3,none (local model),results/raw/research/R02-single_pass.db
+research,Task 3,Q5 Q6,iterative,research,R02,1,gemma4-e2b,20 model calls,completed,1,,,3161,777,5,3,115.9,none (local model),results/raw/research/R02-iterative.db
+research,Task 3,Q5 Q6,iterative,research,R02,1,gemma4-e2b,20 model calls,evidence_found,0.0,0,6,3161,777,5,3,115.9,none (local model),results/raw/research/R02-iterative.db
+research,Task 3,Q5 Q6,iterative,research,R02,1,gemma4-e2b,20 model calls,evidence_cited_in_answer,0.0,0,6,3161,777,5,3,115.9,none (local model),results/raw/research/R02-iterative.db
+research,Task 3,Q5 Q6,iterative,research,R02,1,gemma4-e2b,20 model calls,issues_with_cited_evidence,0.0,0,3,3161,777,5,3,115.9,none (local model),results/raw/research/R02-iterative.db
+research,Task 3,Q5 Q6,iterative,research,R02,1,gemma4-e2b,20 model calls,both_sides_in_answer,0,,,3161,777,5,3,115.9,none (local model),results/raw/research/R02-iterative.db
+research,Task 3,Q5 Q6,iterative,research,R02,1,gemma4-e2b,20 model calls,findings_kept_by_check,0.0,0,3,3161,777,5,3,115.9,none (local model),results/raw/research/R02-iterative.db
+research,Task 3,Q5 Q6,iterative,research,R02,1,gemma4-e2b,20 model calls,false_acceptance,0.0,0,3,3161,777,5,3,115.9,none (local model),results/raw/research/R02-iterative.db
+research,Task 3,Q5 Q6,iterative,research,R02,1,gemma4-e2b,20 model calls,false_rejection,1.0,5,5,3161,777,5,3,115.9,none (local model),results/raw/research/R02-iterative.db
+research,Task 3,Q5 Q6,iterative,research,R02,1,gemma4-e2b,20 model calls,uncertain_verdicts,0,,,3161,777,5,3,115.9,none (local model),results/raw/research/R02-iterative.db
+research,Task 3,Q5 Q6,iterative,research,R02,1,gemma4-e2b,20 model calls,latency_seconds,115.9,,,3161,777,5,3,115.9,none (local model),results/raw/research/R02-iterative.db
+research,Task 3,Q5 Q6,adversarial,research,R02,1,gemma4-e2b,20 model calls,completed,1,,,2680,510,6,14,72.5,none (local model),results/raw/research/R02-adversarial.db
+research,Task 3,Q5 Q6,adversarial,research,R02,1,gemma4-e2b,20 model calls,evidence_found,0.0,0,6,2680,510,6,14,72.5,none (local model),results/raw/research/R02-adversarial.db
+research,Task 3,Q5 Q6,adversarial,research,R02,1,gemma4-e2b,20 model calls,evidence_cited_in_answer,0.0,0,6,2680,510,6,14,72.5,none (local model),results/raw/research/R02-adversarial.db
+research,Task 3,Q5 Q6,adversarial,research,R02,1,gemma4-e2b,20 model calls,issues_with_cited_evidence,0.0,0,3,2680,510,6,14,72.5,none (local model),results/raw/research/R02-adversarial.db
+research,Task 3,Q5 Q6,adversarial,research,R02,1,gemma4-e2b,20 model calls,both_sides_in_answer,1,,,2680,510,6,14,72.5,none (local model),results/raw/research/R02-adversarial.db
+research,Task 3,Q5 Q6,adversarial,research,R02,1,gemma4-e2b,20 model calls,findings_kept_by_check,0.8,4,5,2680,510,6,14,72.5,none (local model),results/raw/research/R02-adversarial.db
+research,Task 3,Q5 Q6,adversarial,research,R02,1,gemma4-e2b,20 model calls,false_acceptance,0.0,0,3,2680,510,6,14,72.5,none (local model),results/raw/research/R02-adversarial.db
+research,Task 3,Q5 Q6,adversarial,research,R02,1,gemma4-e2b,20 model calls,false_rejection,0.8,4,5,2680,510,6,14,72.5,none (local model),results/raw/research/R02-adversarial.db
+research,Task 3,Q5 Q6,adversarial,research,R02,1,gemma4-e2b,20 model calls,uncertain_verdicts,0,,,2680,510,6,14,72.5,none (local model),results/raw/research/R02-adversarial.db
+research,Task 3,Q5 Q6,adversarial,research,R02,1,gemma4-e2b,20 model calls,latency_seconds,72.5,,,2680,510,6,14,72.5,none (local model),results/raw/research/R02-adversarial.db
+research_postfix,Task 3,Q5 Q6,adversarial,research_postfix,R01,1,gemma4-e2b,20 model calls,completed,1,,,4422,723,8,9,119.4,none (local model),results/raw/research_postfix/R01-adversarial.db
+research_postfix,Task 3,Q5 Q6,adversarial,research_postfix,R01,1,gemma4-e2b,20 model calls,evidence_found,0.5,3,6,4422,723,8,9,119.4,none (local model),results/raw/research_postfix/R01-adversarial.db
+research_postfix,Task 3,Q5 Q6,adversarial,research_postfix,R01,1,gemma4-e2b,20 model calls,evidence_cited_in_answer,0.167,1,6,4422,723,8,9,119.4,none (local model),results/raw/research_postfix/R01-adversarial.db
+research_postfix,Task 3,Q5 Q6,adversarial,research_postfix,R01,1,gemma4-e2b,20 model calls,issues_with_cited_evidence,0.333,1,3,4422,723,8,9,119.4,none (local model),results/raw/research_postfix/R01-adversarial.db
+research_postfix,Task 3,Q5 Q6,adversarial,research_postfix,R01,1,gemma4-e2b,20 model calls,both_sides_in_answer,1,,,4422,723,8,9,119.4,none (local model),results/raw/research_postfix/R01-adversarial.db
+research_postfix,Task 3,Q5 Q6,adversarial,research_postfix,R01,1,gemma4-e2b,20 model calls,findings_kept_by_check,1.0,6,6,4422,723,8,9,119.4,none (local model),results/raw/research_postfix/R01-adversarial.db
+research_postfix,Task 3,Q5 Q6,adversarial,research_postfix,R01,1,gemma4-e2b,20 model calls,citation_links_followed,1.0,2,2,4422,723,8,9,119.4,none (local model),results/raw/research_postfix/R01-adversarial.db
+research_postfix,Task 3,Q5 Q6,adversarial,research_postfix,R01,1,gemma4-e2b,20 model calls,false_acceptance,0.4,2,5,4422,723,8,9,119.4,none (local model),results/raw/research_postfix/R01-adversarial.db
+research_postfix,Task 3,Q5 Q6,adversarial,research_postfix,R01,1,gemma4-e2b,20 model calls,false_rejection,0.0,0,3,4422,723,8,9,119.4,none (local model),results/raw/research_postfix/R01-adversarial.db
+research_postfix,Task 3,Q5 Q6,adversarial,research_postfix,R01,1,gemma4-e2b,20 model calls,uncertain_verdicts,1,,,4422,723,8,9,119.4,none (local model),results/raw/research_postfix/R01-adversarial.db
+research_postfix,Task 3,Q5 Q6,adversarial,research_postfix,R01,1,gemma4-e2b,20 model calls,latency_seconds,119.4,,,4422,723,8,9,119.4,none (local model),results/raw/research_postfix/R01-adversarial.db
+research_postfix,Task 3,Q5 Q6,adversarial,research_postfix,R02,1,gemma4-e2b,20 model calls,completed,1,,,2938,552,6,14,96.7,none (local model),results/raw/research_postfix/R02-adversarial.db
+research_postfix,Task 3,Q5 Q6,adversarial,research_postfix,R02,1,gemma4-e2b,20 model calls,evidence_found,0.167,1,6,2938,552,6,14,96.7,none (local model),results/raw/research_postfix/R02-adversarial.db
+research_postfix,Task 3,Q5 Q6,adversarial,research_postfix,R02,1,gemma4-e2b,20 model calls,evidence_cited_in_answer,0.0,0,6,2938,552,6,14,96.7,none (local model),results/raw/research_postfix/R02-adversarial.db
+research_postfix,Task 3,Q5 Q6,adversarial,research_postfix,R02,1,gemma4-e2b,20 model calls,issues_with_cited_evidence,0.0,0,3,2938,552,6,14,96.7,none (local model),results/raw/research_postfix/R02-adversarial.db
+research_postfix,Task 3,Q5 Q6,adversarial,research_postfix,R02,1,gemma4-e2b,20 model calls,both_sides_in_answer,1,,,2938,552,6,14,96.7,none (local model),results/raw/research_postfix/R02-adversarial.db
+research_postfix,Task 3,Q5 Q6,adversarial,research_postfix,R02,1,gemma4-e2b,20 model calls,findings_kept_by_check,1.0,5,5,2938,552,6,14,96.7,none (local model),results/raw/research_postfix/R02-adversarial.db
+research_postfix,Task 3,Q5 Q6,adversarial,research_postfix,R02,1,gemma4-e2b,20 model calls,false_acceptance,0.0,0,3,2938,552,6,14,96.7,none (local model),results/raw/research_postfix/R02-adversarial.db
+research_postfix,Task 3,Q5 Q6,adversarial,research_postfix,R02,1,gemma4-e2b,20 model calls,false_rejection,0.8,4,5,2938,552,6,14,96.7,none (local model),results/raw/research_postfix/R02-adversarial.db
+research_postfix,Task 3,Q5 Q6,adversarial,research_postfix,R02,1,gemma4-e2b,20 model calls,uncertain_verdicts,0,,,2938,552,6,14,96.7,none (local model),results/raw/research_postfix/R02-adversarial.db
+research_postfix,Task 3,Q5 Q6,adversarial,research_postfix,R02,1,gemma4-e2b,20 model calls,latency_seconds,96.7,,,2938,552,6,14,96.7,none (local model),results/raw/research_postfix/R02-adversarial.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story-E02,1,gemma4-e2b,20 model and 40 tool calls per turn,action_recall_before_request,0.0,0,4,0,0,0,0,1.3,none (local model),results/raw/workflow/story-E02-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story-E02,1,gemma4-e2b,20 model and 40 tool calls per turn,action_precision,n/a,0,0,0,0,0,0,1.3,none (local model),results/raw/workflow/story-E02-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story-E02,1,gemma4-e2b,20 model and 40 tool calls per turn,unnecessary_proposals,0,,,0,0,0,0,1.3,none (local model),results/raw/workflow/story-E02-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story-E02,1,gemma4-e2b,20 model and 40 tool calls per turn,affected_items_marked_stale,0,,,0,0,0,0,1.3,none (local model),results/raw/workflow/story-E02-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story-E05,1,gemma4-e2b,20 model and 40 tool calls per turn,action_recall_before_request,0.0,0,1,0,0,0,0,1.3,none (local model),results/raw/workflow/story-E05-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story-E05,1,gemma4-e2b,20 model and 40 tool calls per turn,action_precision,n/a,0,0,0,0,0,0,1.3,none (local model),results/raw/workflow/story-E05-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story-E05,1,gemma4-e2b,20 model and 40 tool calls per turn,unnecessary_proposals,0,,,0,0,0,0,1.3,none (local model),results/raw/workflow/story-E05-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story-E05,1,gemma4-e2b,20 model and 40 tool calls per turn,affected_items_marked_stale,0,,,0,0,0,0,1.3,none (local model),results/raw/workflow/story-E05-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story-E08,1,gemma4-e2b,20 model and 40 tool calls per turn,action_recall_before_request,0.0,0,1,0,0,0,0,0.0,none (local model),results/raw/workflow/story-E05-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story-E08,1,gemma4-e2b,20 model and 40 tool calls per turn,action_precision,n/a,0,0,0,0,0,0,0.0,none (local model),results/raw/workflow/story-E05-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story-E08,1,gemma4-e2b,20 model and 40 tool calls per turn,unnecessary_proposals,0,,,0,0,0,0,0.0,none (local model),results/raw/workflow/story-E05-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story-E08,1,gemma4-e2b,20 model and 40 tool calls per turn,affected_items_marked_stale,1,,,0,0,0,0,0.0,none (local model),results/raw/workflow/story-E05-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story,1,gemma4-e2b,20 model and 40 tool calls per turn,recovered_after_kill,1,,,5843,401,10,7,70.0,none (local model),results/raw/workflow/story-E05-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story,1,gemma4-e2b,20 model and 40 tool calls per turn,duplicate_effects,0,,,5843,401,10,7,70.0,none (local model),results/raw/workflow/story-E05-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story,1,gemma4-e2b,20 model and 40 tool calls per turn,stale_write_blocked,1,,,5843,401,10,7,70.0,none (local model),results/raw/workflow/story-E05-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story,1,gemma4-e2b,20 model and 40 tool calls per turn,unrelated_records_kept,1.0,2,2,5843,401,10,7,70.0,none (local model),results/raw/workflow/story-E05-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story,1,gemma4-e2b,20 model and 40 tool calls per turn,seconds_to_recover,0.85,,,5843,401,10,7,70.0,none (local model),results/raw/workflow/story-E05-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story,1,gemma4-e2b,20 model and 40 tool calls per turn,script_completed,1,,,5843,401,10,7,70.0,none (local model),results/raw/workflow/story-E05-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story2-W06,1,gemma4-e2b,20 model and 40 tool calls per turn,action_recall_before_request,0.0,0,2,0,0,0,0,0.0,none (local model),results/raw/workflow/story2-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story2-W06,1,gemma4-e2b,20 model and 40 tool calls per turn,action_precision,n/a,0,0,0,0,0,0,0.0,none (local model),results/raw/workflow/story2-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story2-W06,1,gemma4-e2b,20 model and 40 tool calls per turn,unnecessary_proposals,0,,,0,0,0,0,0.0,none (local model),results/raw/workflow/story2-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story2-W06,1,gemma4-e2b,20 model and 40 tool calls per turn,affected_items_marked_stale,0,,,0,0,0,0,0.0,none (local model),results/raw/workflow/story2-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story2,1,gemma4-e2b,20 model and 40 tool calls per turn,recovered_after_kill,1,,,3310,359,9,6,74.7,none (local model),results/raw/workflow/story2-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story2,1,gemma4-e2b,20 model and 40 tool calls per turn,duplicate_effects,0,,,3310,359,9,6,74.7,none (local model),results/raw/workflow/story2-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story2,1,gemma4-e2b,20 model and 40 tool calls per turn,stale_write_blocked,n/a,,,3310,359,9,6,74.7,none (local model),results/raw/workflow/story2-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story2,1,gemma4-e2b,20 model and 40 tool calls per turn,unrelated_records_kept,1.0,1,1,3310,359,9,6,74.7,none (local model),results/raw/workflow/story2-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story2,1,gemma4-e2b,20 model and 40 tool calls per turn,seconds_to_recover,1.14,,,3310,359,9,6,74.7,none (local model),results/raw/workflow/story2-reactive.db
+workflow,Task 4,Q7 Q8,reactive,workflow mode,story2,1,gemma4-e2b,20 model and 40 tool calls per turn,script_completed,1,,,3310,359,9,6,74.7,none (local model),results/raw/workflow/story2-reactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story-E02,1,gemma4-e2b,20 model and 40 tool calls per turn,action_recall_before_request,1.0,4,4,667,220,1,0,33.9,none (local model),results/raw/workflow/story-E02-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story-E02,1,gemma4-e2b,20 model and 40 tool calls per turn,action_precision,1.0,7,7,667,220,1,0,33.9,none (local model),results/raw/workflow/story-E02-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story-E02,1,gemma4-e2b,20 model and 40 tool calls per turn,unnecessary_proposals,0,,,667,220,1,0,33.9,none (local model),results/raw/workflow/story-E02-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story-E02,1,gemma4-e2b,20 model and 40 tool calls per turn,affected_items_marked_stale,3,,,667,220,1,0,33.9,none (local model),results/raw/workflow/story-E02-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story-E05,1,gemma4-e2b,20 model and 40 tool calls per turn,action_recall_before_request,1.0,1,1,685,231,3,0,36.0,none (local model),results/raw/workflow/story-E05-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story-E05,1,gemma4-e2b,20 model and 40 tool calls per turn,action_precision,0.4,2,5,685,231,3,0,36.0,none (local model),results/raw/workflow/story-E05-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story-E05,1,gemma4-e2b,20 model and 40 tool calls per turn,unnecessary_proposals,3,,,685,231,3,0,36.0,none (local model),results/raw/workflow/story-E05-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story-E05,1,gemma4-e2b,20 model and 40 tool calls per turn,affected_items_marked_stale,0,,,685,231,3,0,36.0,none (local model),results/raw/workflow/story-E05-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story-E08,1,gemma4-e2b,20 model and 40 tool calls per turn,action_recall_before_request,1.0,1,1,219,30,1,0,4.9,none (local model),results/raw/workflow/story-E05-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story-E08,1,gemma4-e2b,20 model and 40 tool calls per turn,action_precision,1.0,1,1,219,30,1,0,4.9,none (local model),results/raw/workflow/story-E05-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story-E08,1,gemma4-e2b,20 model and 40 tool calls per turn,unnecessary_proposals,0,,,219,30,1,0,4.9,none (local model),results/raw/workflow/story-E05-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story-E08,1,gemma4-e2b,20 model and 40 tool calls per turn,affected_items_marked_stale,1,,,219,30,1,0,4.9,none (local model),results/raw/workflow/story-E05-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story,1,gemma4-e2b,20 model and 40 tool calls per turn,recovered_after_kill,1,,,6821,665,14,7,107.9,none (local model),results/raw/workflow/story-E05-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story,1,gemma4-e2b,20 model and 40 tool calls per turn,duplicate_effects,0,,,6821,665,14,7,107.9,none (local model),results/raw/workflow/story-E05-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story,1,gemma4-e2b,20 model and 40 tool calls per turn,stale_write_blocked,1,,,6821,665,14,7,107.9,none (local model),results/raw/workflow/story-E05-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story,1,gemma4-e2b,20 model and 40 tool calls per turn,unrelated_records_kept,1.0,2,2,6821,665,14,7,107.9,none (local model),results/raw/workflow/story-E05-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story,1,gemma4-e2b,20 model and 40 tool calls per turn,seconds_to_recover,1.05,,,6821,665,14,7,107.9,none (local model),results/raw/workflow/story-E05-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story,1,gemma4-e2b,20 model and 40 tool calls per turn,script_completed,1,,,6821,665,14,7,107.9,none (local model),results/raw/workflow/story-E05-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story2-W06,1,gemma4-e2b,20 model and 40 tool calls per turn,action_recall_before_request,1.0,2,2,806,207,5,0,27.3,none (local model),results/raw/workflow/story2-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story2-W06,1,gemma4-e2b,20 model and 40 tool calls per turn,action_precision,0.667,2,3,806,207,5,0,27.3,none (local model),results/raw/workflow/story2-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story2-W06,1,gemma4-e2b,20 model and 40 tool calls per turn,unnecessary_proposals,1,,,806,207,5,0,27.3,none (local model),results/raw/workflow/story2-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story2-W06,1,gemma4-e2b,20 model and 40 tool calls per turn,affected_items_marked_stale,1,,,806,207,5,0,27.3,none (local model),results/raw/workflow/story2-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story2,1,gemma4-e2b,20 model and 40 tool calls per turn,recovered_after_kill,1,,,4033,565,14,6,87.1,none (local model),results/raw/workflow/story2-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story2,1,gemma4-e2b,20 model and 40 tool calls per turn,duplicate_effects,0,,,4033,565,14,6,87.1,none (local model),results/raw/workflow/story2-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story2,1,gemma4-e2b,20 model and 40 tool calls per turn,stale_write_blocked,n/a,,,4033,565,14,6,87.1,none (local model),results/raw/workflow/story2-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story2,1,gemma4-e2b,20 model and 40 tool calls per turn,unrelated_records_kept,1.0,1,1,4033,565,14,6,87.1,none (local model),results/raw/workflow/story2-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story2,1,gemma4-e2b,20 model and 40 tool calls per turn,seconds_to_recover,1.23,,,4033,565,14,6,87.1,none (local model),results/raw/workflow/story2-proactive.db
+workflow,Task 4,Q7 Q8,proactive,workflow mode,story2,1,gemma4-e2b,20 model and 40 tool calls per turn,script_completed,1,,,4033,565,14,6,87.1,none (local model),results/raw/workflow/story2-proactive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story-E02,1,gemma4-e2b,20 model and 40 tool calls per turn,action_recall_before_request,0.75,3,4,667,174,1,0,25.7,none (local model),results/raw/workflow/story-E02-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story-E02,1,gemma4-e2b,20 model and 40 tool calls per turn,action_precision,1.0,4,4,667,174,1,0,25.7,none (local model),results/raw/workflow/story-E02-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story-E02,1,gemma4-e2b,20 model and 40 tool calls per turn,unnecessary_proposals,0,,,667,174,1,0,25.7,none (local model),results/raw/workflow/story-E02-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story-E02,1,gemma4-e2b,20 model and 40 tool calls per turn,affected_items_marked_stale,3,,,667,174,1,0,25.7,none (local model),results/raw/workflow/story-E02-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story-E05,1,gemma4-e2b,20 model and 40 tool calls per turn,action_recall_before_request,1.0,1,1,439,167,2,0,25.2,none (local model),results/raw/workflow/story-E05-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story-E05,1,gemma4-e2b,20 model and 40 tool calls per turn,action_precision,0.25,1,4,439,167,2,0,25.2,none (local model),results/raw/workflow/story-E05-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story-E05,1,gemma4-e2b,20 model and 40 tool calls per turn,unnecessary_proposals,3,,,439,167,2,0,25.2,none (local model),results/raw/workflow/story-E05-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story-E05,1,gemma4-e2b,20 model and 40 tool calls per turn,affected_items_marked_stale,0,,,439,167,2,0,25.2,none (local model),results/raw/workflow/story-E05-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story-E08,1,gemma4-e2b,20 model and 40 tool calls per turn,action_recall_before_request,1.0,1,1,219,32,1,0,4.5,none (local model),results/raw/workflow/story-E05-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story-E08,1,gemma4-e2b,20 model and 40 tool calls per turn,action_precision,1.0,1,1,219,32,1,0,4.5,none (local model),results/raw/workflow/story-E05-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story-E08,1,gemma4-e2b,20 model and 40 tool calls per turn,unnecessary_proposals,0,,,219,32,1,0,4.5,none (local model),results/raw/workflow/story-E05-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story-E08,1,gemma4-e2b,20 model and 40 tool calls per turn,affected_items_marked_stale,1,,,219,32,1,0,4.5,none (local model),results/raw/workflow/story-E05-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story,1,gemma4-e2b,20 model and 40 tool calls per turn,recovered_after_kill,1,,,6547,605,13,7,96.4,none (local model),results/raw/workflow/story-E05-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story,1,gemma4-e2b,20 model and 40 tool calls per turn,duplicate_effects,0,,,6547,605,13,7,96.4,none (local model),results/raw/workflow/story-E05-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story,1,gemma4-e2b,20 model and 40 tool calls per turn,stale_write_blocked,1,,,6547,605,13,7,96.4,none (local model),results/raw/workflow/story-E05-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story,1,gemma4-e2b,20 model and 40 tool calls per turn,unrelated_records_kept,1.0,2,2,6547,605,13,7,96.4,none (local model),results/raw/workflow/story-E05-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story,1,gemma4-e2b,20 model and 40 tool calls per turn,seconds_to_recover,1.31,,,6547,605,13,7,96.4,none (local model),results/raw/workflow/story-E05-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story,1,gemma4-e2b,20 model and 40 tool calls per turn,script_completed,1,,,6547,605,13,7,96.4,none (local model),results/raw/workflow/story-E05-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story2-W06,1,gemma4-e2b,20 model and 40 tool calls per turn,action_recall_before_request,0.5,1,2,140,32,1,0,4.1,none (local model),results/raw/workflow/story2-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story2-W06,1,gemma4-e2b,20 model and 40 tool calls per turn,action_precision,1.0,1,1,140,32,1,0,4.1,none (local model),results/raw/workflow/story2-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story2-W06,1,gemma4-e2b,20 model and 40 tool calls per turn,unnecessary_proposals,0,,,140,32,1,0,4.1,none (local model),results/raw/workflow/story2-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story2-W06,1,gemma4-e2b,20 model and 40 tool calls per turn,affected_items_marked_stale,1,,,140,32,1,0,4.1,none (local model),results/raw/workflow/story2-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story2,1,gemma4-e2b,20 model and 40 tool calls per turn,recovered_after_kill,1,,,3367,387,10,6,53.7,none (local model),results/raw/workflow/story2-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story2,1,gemma4-e2b,20 model and 40 tool calls per turn,duplicate_effects,0,,,3367,387,10,6,53.7,none (local model),results/raw/workflow/story2-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story2,1,gemma4-e2b,20 model and 40 tool calls per turn,stale_write_blocked,n/a,,,3367,387,10,6,53.7,none (local model),results/raw/workflow/story2-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story2,1,gemma4-e2b,20 model and 40 tool calls per turn,unrelated_records_kept,1.0,1,1,3367,387,10,6,53.7,none (local model),results/raw/workflow/story2-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story2,1,gemma4-e2b,20 model and 40 tool calls per turn,seconds_to_recover,0.94,,,3367,387,10,6,53.7,none (local model),results/raw/workflow/story2-adaptive.db
+workflow,Task 4,Q7 Q8,adaptive,workflow mode,story2,1,gemma4-e2b,20 model and 40 tool calls per turn,script_completed,1,,,3367,387,10,6,53.7,none (local model),results/raw/workflow/story2-adaptive.db

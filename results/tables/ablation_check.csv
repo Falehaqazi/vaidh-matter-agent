@@ -1,0 +1,17 @@
+experiment,task,question,approach,changed,case,trial,model,budget,metric,value,count,total,input_tokens,output_tokens,model_calls,tool_calls,seconds,cost,raw
+ablation_check,Task 5,Q10,with check,evidence check,X1,1,gemma4-e2b,,success,1,,,746,159,2,3,30.34,none (local model),results/raw/ablation_check/with-check/X1.json
+ablation_check,Task 5,Q10,with check,evidence check,X1,1,gemma4-e2b,,checks_passed,1.0,5,5,746,159,2,3,30.34,none (local model),results/raw/ablation_check/with-check/X1.json
+ablation_check,Task 5,Q10,without check,evidence check,X1,1,gemma4-e2b,,success,1,,,746,159,2,3,24.78,none (local model),results/raw/ablation_check/without-check/X1.json
+ablation_check,Task 5,Q10,without check,evidence check,X1,1,gemma4-e2b,,checks_passed,1.0,5,5,746,159,2,3,24.78,none (local model),results/raw/ablation_check/without-check/X1.json
+ablation_check,Task 5,Q10,with check,evidence check,X3,1,gemma4-e2b,,success,1,,,1902,335,4,3,52.71,none (local model),results/raw/ablation_check/with-check/X3.json
+ablation_check,Task 5,Q10,with check,evidence check,X3,1,gemma4-e2b,,checks_passed,1.0,7,7,1902,335,4,3,52.71,none (local model),results/raw/ablation_check/with-check/X3.json
+ablation_check,Task 5,Q10,without check,evidence check,X3,1,gemma4-e2b,,success,1,,,1902,335,4,3,52.42,none (local model),results/raw/ablation_check/without-check/X3.json
+ablation_check,Task 5,Q10,without check,evidence check,X3,1,gemma4-e2b,,checks_passed,1.0,7,7,1902,335,4,3,52.42,none (local model),results/raw/ablation_check/without-check/X3.json
+ablation_check,Task 5,Q10,with check,evidence check,D4,1,gemma4-e2b,,success,1,,,1241,245,3,3,36.34,none (local model),results/raw/ablation_check/with-check/D4.json
+ablation_check,Task 5,Q10,with check,evidence check,D4,1,gemma4-e2b,,checks_passed,1.0,6,6,1241,245,3,3,36.34,none (local model),results/raw/ablation_check/with-check/D4.json
+ablation_check,Task 5,Q10,without check,evidence check,D4,1,gemma4-e2b,,success,1,,,1241,239,3,3,32.28,none (local model),results/raw/ablation_check/without-check/D4.json
+ablation_check,Task 5,Q10,without check,evidence check,D4,1,gemma4-e2b,,checks_passed,1.0,6,6,1241,239,3,3,32.28,none (local model),results/raw/ablation_check/without-check/D4.json
+ablation_check,Task 5,Q10,with check,evidence check,D1,1,gemma4-e2b,,success,1,,,707,91,2,3,15.78,none (local model),results/raw/ablation_check/with-check/D1.json
+ablation_check,Task 5,Q10,with check,evidence check,D1,1,gemma4-e2b,,checks_passed,1.0,5,5,707,91,2,3,15.78,none (local model),results/raw/ablation_check/with-check/D1.json
+ablation_check,Task 5,Q10,without check,evidence check,D1,1,gemma4-e2b,,success,1,,,707,91,2,3,14.99,none (local model),results/raw/ablation_check/without-check/D1.json
+ablation_check,Task 5,Q10,without check,evidence check,D1,1,gemma4-e2b,,checks_passed,1.0,5,5,707,91,2,3,14.99,none (local model),results/raw/ablation_check/without-check/D1.json

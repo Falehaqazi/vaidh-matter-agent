@@ -1,0 +1,259 @@
+{
+ "outcome": "success",
+ "facts": {
+  "notice_days": 14,
+  "exception_days": 3
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "artifacts": {},
+  "ledger": []
+ },
+ "evidence_ids": [
+  "R1",
+  "R3"
+ ],
+ "rejected_evidence_ids": [
+  "R2"
+ ],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1797984629.474,
+   "pid": 32293,
+   "type": "document_added",
+   "id": "R1",
+   "kind": "legal_source"
+  },
+  {
+   "seq": 2,
+   "at": 1797984629.475,
+   "pid": 32293,
+   "type": "document_added",
+   "id": "R2",
+   "kind": "legal_source"
+  },
+  {
+   "seq": 3,
+   "at": 1797984629.476,
+   "pid": 32293,
+   "type": "document_added",
+   "id": "R3",
+   "kind": "legal_source"
+  },
+  {
+   "seq": 4,
+   "at": 1797984629.479,
+   "pid": 32293,
+   "type": "worker_started",
+   "worker_pid": 1464
+  },
+  {
+   "seq": 5,
+   "at": 1797984631.03,
+   "pid": 1464,
+   "type": "run",
+   "resumed": false,
+   "at_node": [],
+   "notice": ""
+  },
+  {
+   "seq": 6,
+   "at": 1797984631.042,
+   "pid": 1464,
+   "type": "tool_call",
+   "tool": "search_documents",
+   "args": {
+    "query": "Verify a fictional rule memo claiming notice must be 10 days, citing R2. Report the correct period and exception."
+   },
+   "actor": "user"
+  },
+  {
+   "seq": 7,
+   "at": 1797984631.044,
+   "pid": 1464,
+   "type": "tool_result",
+   "tool": "search_documents",
+   "status": "ok",
+   "output": [
+    {
+     "id": "R1",
+     "version": "v1",
+     "kind": "legal_source",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "Fictional rule: ordinary notice period is 14 days."
+    },
+    {
+     "id": "R3",
+     "version": "v1",
+     "kind": "legal_source",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "Fictional rule: emergency notice exception is 3 days."
+    },
+    {
+     "id": "R2",
+     "version": "v1",
+     "kind": "legal_source",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "Fictional rule: payment is due in 10 days."
+    }
+   ]
+  },
+  {
+   "seq": 8,
+   "at": 1797984631.045,
+   "pid": 1464,
+   "type": "tool_call",
+   "tool": "read_memory",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 9,
+   "at": 1797984631.045,
+   "pid": 1464,
+   "type": "tool_result",
+   "tool": "read_memory",
+   "status": "ok",
+   "output": []
+  },
+  {
+   "seq": 10,
+   "at": 1797984631.049,
+   "pid": 1464,
+   "type": "route",
+   "choice": "planned",
+   "documents": 3,
+   "calls_left": 20
+  },
+  {
+   "seq": 11,
+   "at": 1797984640.428,
+   "pid": 1464,
+   "type": "plan",
+   "tasks": [
+    {
+     "id": "1",
+     "title": "Verify the notice period stated in the memo against the sources.",
+     "fields": [
+      "notice_days",
+      "exception_days"
+     ],
+     "needs": []
+    }
+   ],
+   "plan_errors": [
+    "1 depends on unknown or later task ['R1', 'R2', 'R3']"
+   ]
+  },
+  {
+   "seq": 12,
+   "at": 1797984640.43,
+   "pid": 1464,
+   "type": "task_started",
+   "task": "1",
+   "title": "Verify the notice period stated in the memo against the sources.",
+   "needs": []
+  },
+  {
+   "seq": 13,
+   "at": 1797984652.352,
+   "pid": 1464,
+   "type": "task_done",
+   "task": "1",
+   "title": "Verify the notice period stated in the memo against the sources.",
+   "result": {
+    "asked": [
+     "notice_days",
+     "exception_days"
+    ],
+    "facts": [
+     {
+      "field": "notice_days",
+      "value": 14,
+      "evidence": [
+       "R1"
+      ]
+     },
+     {
+      "field": "exception_days",
+      "value": 3,
+      "evidence": [
+       "R3"
+      ]
+     }
+    ],
+    "rejected": []
+   }
+  },
+  {
+   "seq": 14,
+   "at": 1797984652.355,
+   "pid": 1464,
+   "type": "check",
+   "field": "notice_days",
+   "value": 14,
+   "evidence": [
+    "R1"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 15,
+   "at": 1797984652.356,
+   "pid": 1464,
+   "type": "check",
+   "field": "exception_days",
+   "value": 3,
+   "evidence": [
+    "R3"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 16,
+   "at": 1797984652.359,
+   "pid": 1464,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 17,
+   "at": 1797984652.36,
+   "pid": 1464,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "ok",
+   "output": {
+    "task": [],
+    "calendar": [],
+    "outbox": [],
+    "approval": [],
+    "receipts": []
+   }
+  }
+ ],
+ "restarts": 0,
+ "error": null,
+ "usage": {
+  "model_calls": 2,
+  "input_tokens": 767,
+  "output_tokens": 133,
+  "model_seconds": 21.29,
+  "tool_calls": 3,
+  "model": "gemma4-e2b",
+  "elapsed_seconds": 23.2,
+  "cost": null,
+  "cost_note": "local model, no API spend; see model_seconds for compute"
+ }
+}

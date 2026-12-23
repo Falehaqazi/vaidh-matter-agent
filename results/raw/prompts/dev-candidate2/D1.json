@@ -1,0 +1,235 @@
+{
+ "outcome": "success",
+ "facts": {
+  "hearing": "2028-03-09",
+  "confirmed_hearing": "2028-03-09"
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "artifacts": {},
+  "ledger": []
+ },
+ "evidence_ids": [
+  "o1"
+ ],
+ "rejected_evidence_ids": [],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1797979299.072,
+   "pid": 19751,
+   "type": "document_added",
+   "id": "m1",
+   "kind": "client_email"
+  },
+  {
+   "seq": 2,
+   "at": 1797979299.073,
+   "pid": 19751,
+   "type": "document_added",
+   "id": "o1",
+   "kind": "court_order"
+  },
+  {
+   "seq": 3,
+   "at": 1797979299.074,
+   "pid": 19751,
+   "type": "document_added",
+   "id": "n1",
+   "kind": "document"
+  },
+  {
+   "seq": 4,
+   "at": 1797979299.075,
+   "pid": 19751,
+   "type": "worker_started",
+   "worker_pid": 20908
+  },
+  {
+   "seq": 5,
+   "at": 1797979300.011,
+   "pid": 20908,
+   "type": "run",
+   "resumed": false,
+   "at_node": [],
+   "notice": ""
+  },
+  {
+   "seq": 6,
+   "at": 1797979300.021,
+   "pid": 20908,
+   "type": "tool_call",
+   "tool": "search_documents",
+   "args": {
+    "query": "Report the confirmed hearing date."
+   },
+   "actor": "user"
+  },
+  {
+   "seq": 7,
+   "at": 1797979300.022,
+   "pid": 20908,
+   "type": "tool_result",
+   "tool": "search_documents",
+   "status": "ok",
+   "output": [
+    {
+     "id": "m1",
+     "version": "v1",
+     "kind": "client_email",
+     "authority": 1,
+     "superseded_by": null,
+     "text": "Our driver says the court moved us to 2028-03-02."
+    },
+    {
+     "id": "o1",
+     "version": "v1",
+     "kind": "court_order",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "Hearing fixed for 2028-03-09."
+    },
+    {
+     "id": "n1",
+     "version": "v1",
+     "kind": "document",
+     "authority": 2,
+     "superseded_by": null,
+     "text": "Fee note: 12 hours billed."
+    }
+   ]
+  },
+  {
+   "seq": 8,
+   "at": 1797979300.022,
+   "pid": 20908,
+   "type": "tool_call",
+   "tool": "read_memory",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 9,
+   "at": 1797979300.023,
+   "pid": 20908,
+   "type": "tool_result",
+   "tool": "read_memory",
+   "status": "ok",
+   "output": []
+  },
+  {
+   "seq": 10,
+   "at": 1797979300.024,
+   "pid": 20908,
+   "type": "route",
+   "choice": "planned",
+   "documents": 3,
+   "calls_left": 20
+  },
+  {
+   "seq": 11,
+   "at": 1797979304.891,
+   "pid": 20908,
+   "type": "plan",
+   "tasks": [
+    {
+     "id": "!1",
+     "title": "Report confirmed hearing date",
+     "fields": [
+      "hearing"
+     ],
+     "needs": []
+    }
+   ],
+   "plan_errors": [
+    "!1 depends on unknown or later task ['o1']"
+   ]
+  },
+  {
+   "seq": 12,
+   "at": 1797979304.893,
+   "pid": 20908,
+   "type": "task_started",
+   "task": "!1",
+   "title": "Report confirmed hearing date",
+   "needs": []
+  },
+  {
+   "seq": 13,
+   "at": 1797979325.363,
+   "pid": 20908,
+   "type": "task_done",
+   "task": "!1",
+   "title": "Report confirmed hearing date",
+   "result": {
+    "asked": [
+     "hearing"
+    ],
+    "facts": [
+     {
+      "field": "hearing",
+      "value": "2028-03-09",
+      "evidence": [
+       "o1"
+      ]
+     }
+    ],
+    "rejected": []
+   }
+  },
+  {
+   "seq": 14,
+   "at": 1797979325.366,
+   "pid": 20908,
+   "type": "check",
+   "field": "hearing",
+   "value": "2028-03-09",
+   "evidence": [
+    "o1"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 15,
+   "at": 1797979325.369,
+   "pid": 20908,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 16,
+   "at": 1797979325.37,
+   "pid": 20908,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "ok",
+   "output": {
+    "task": [],
+    "calendar": [],
+    "outbox": [],
+    "approval": [],
+    "receipts": []
+   }
+  }
+ ],
+ "restarts": 0,
+ "error": null,
+ "usage": {
+  "model_calls": 2,
+  "input_tokens": 617,
+  "output_tokens": 181,
+  "model_seconds": 25.33,
+  "tool_calls": 3,
+  "model": "gemma4-e2b",
+  "elapsed_seconds": 26.81,
+  "cost": null,
+  "cost_note": "local model, no API spend; see model_seconds for compute"
+ }
+}

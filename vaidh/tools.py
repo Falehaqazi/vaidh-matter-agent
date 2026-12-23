@@ -163,8 +163,9 @@ class Toolbox:
         if fault == "fail_before_commit_once":
             self.hook("after_fault")
             raise ToolTimeout("write timed out")
-        receipt = self.store.commit_effect(action_id, op, payload, self.actor["actor_id"], a["id"])
-        self._write_effect(op, action_id, payload, a)
+        with self.store.together():  # a receipt must never exist without the thing it is a receipt for
+            receipt = self.store.commit_effect(action_id, op, payload, self.actor["actor_id"], a["id"])
+            self._write_effect(op, action_id, payload, a)
         self.store.log("effect", action_id=action_id, op=op, payload=payload, receipt=receipt)
         if fault == "commit_then_timeout_once":
             self.hook("after_fault")

@@ -1,0 +1,148 @@
+{
+ "context": "- [sc-efbf193a24e75f12-0:v1; party_assertion; court] In National Insurance Company Limited vs. Boghara Polyfab Private Ltd., (2009) 1 SCC 267, the court held that a dispute raised by an insured after giving a full and final discharge voucher to the insurer can be referred to arbitration if the party able to establish fraud, coercion or undue influence\n- [sc-efbf193a24e75f12-0:v1; party_assertion; court] If the contractor has issued 'No Due Certificate', the court cannot reject the claim on the ground of issuance of 'No Due Certificate'\n- [sc-efbf193a24e75f12-0:v1; party_assertion; court] The court held that a discharge agreement or voucher executed voluntarily and validly is valid\n- [sc-efbf193a24e75f12-0:v1; party_assertion; court] If the party executing the discharge agreement or voucher alleges fraud, coercion or undue influence, the discharge of contract by such agreement/voucher is rendered void\n- [sc-efbf193a24e75f12-0:v1; party_assertion; court] Any dispute raised by a party who has executed a valid discharge agreement or voucher can be arbitrable\n- [sc-ab2a746e4d3deaf9-1:v1; court_listing; court] A contractor executes the work and claims payment of say Rupees Ten Lakhs as due in terms of the contract.\n- [sc-ab2a746e4d3deaf9-1:v1; court_listing; court] The employer admits the claim only for Rupees six lakhs and informs the contractor either in writing or orally that unless the contractor gives a discharge voucher in the prescribed format acknowledging receipt of Rupees Six Lakhs in full and final satisfaction of the contract, payment of the agreed\n- [sc-d49d61fc4803b680-2:v1; party_assertion; court] Each case, therefore, is required to be considered on its own facts.\n- [sc-d49d61fc4803b680-2:v1; restriction; court] A person may sometimes have to succumb to the pressure of other party to the bargain who is on a stronger position.\n- [sc-d49d61fc4803b680-2:v1; restriction; court] Such a case has to be made out and proved before the Arbitrator for obtaining an award.\n- [sc-d49d61fc4803b680-3:v1; party_assertion; court] Disputes as regard final bill arose prior to its acceptance thereof in view the fact that the same was prepared by the respondent but was not agreed upon in its entirety by the appellant herein\n- [sc-d49d61fc4803b680-3:v1; party_assertion; court] The appellant has not pleaded that upon submission of the final bill by the respondent herein any negotiation or settlement took place as a result whereof the final bill, as prepared by the appellant, was accepted by the respondent unequivocally and without any reservation therefor\n- [sc-d49d61fc4803b680-3:v1; party_assertion; court] The respondent herein immediately after receiving the payment of the final bill, lodged its protest and reiterated its claims",
+ "context_tokens": 692,
+ "full_chars": 5200,
+ "answers": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "correct": [
+  false,
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "retained": [
+  "Does a no due certificate alone bar an acceptable claim? yes or no",
+  "In the example where an admitted amount is withheld until a voucher is signed, is the discharge voluntary? yes or no",
+  "Before whom must a case of pressure be proved to obtain an award?",
+  "In the NTPC case, what did the contractor do immediately after receiving the final bill payment?"
+ ],
+ "stale": [],
+ "memory": [
+  {
+   "id": "sc-efbf193a24e75f12-0#v1#0",
+   "status": "active",
+   "value": "In National Insurance Company Limited vs. Boghara Polyfab Private Ltd., (2009) 1 SCC 267, the court held that a dispute raised by an insured after giving a full and final discharge voucher to the insurer can be referred to arbitration if the party able to establish fraud, coercion or undue influence",
+   "kind": "party_assertion",
+   "holder": "R.L. Kalathia & Co",
+   "source": "sc-efbf193a24e75f12-0:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-efbf193a24e75f12-0#v1#1",
+   "status": "active",
+   "value": "If the contractor has issued 'No Due Certificate', the court cannot reject the claim on the ground of issuance of 'No Due Certificate'",
+   "kind": "party_assertion",
+   "holder": "R.L. Kalathia & Co",
+   "source": "sc-efbf193a24e75f12-0:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-efbf193a24e75f12-0#v1#2",
+   "status": "active",
+   "value": "The court held that a discharge agreement or voucher executed voluntarily and validly is valid",
+   "kind": "party_assertion",
+   "holder": "R.L. Kalathia & Co",
+   "source": "sc-efbf193a24e75f12-0:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-efbf193a24e75f12-0#v1#3",
+   "status": "active",
+   "value": "If the party executing the discharge agreement or voucher alleges fraud, coercion or undue influence, the discharge of contract by such agreement/voucher is rendered void",
+   "kind": "party_assertion",
+   "holder": "R.L. Kalathia & Co",
+   "source": "sc-efbf193a24e75f12-0:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-efbf193a24e75f12-0#v1#4",
+   "status": "active",
+   "value": "Any dispute raised by a party who has executed a valid discharge agreement or voucher can be arbitrable",
+   "kind": "party_assertion",
+   "holder": "R.L. Kalathia & Co",
+   "source": "sc-efbf193a24e75f12-0:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-ab2a746e4d3deaf9-1#v1#0",
+   "status": "active",
+   "value": "A contractor executes the work and claims payment of say Rupees Ten Lakhs as due in terms of the contract.",
+   "kind": "court_listing",
+   "holder": "National Insurance Co. Ltd",
+   "source": "sc-ab2a746e4d3deaf9-1:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-ab2a746e4d3deaf9-1#v1#1",
+   "status": "active",
+   "value": "The employer admits the claim only for Rupees six lakhs and informs the contractor either in writing or orally that unless the contractor gives a discharge voucher in the prescribed format acknowledging receipt of Rupees Six Lakhs in full and final satisfaction of the contract, payment of the agreed",
+   "kind": "court_listing",
+   "holder": "M/S. Boghara Polyfab Pvt.Ltd",
+   "source": "sc-ab2a746e4d3deaf9-1:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-d49d61fc4803b680-2#v1#0",
+   "status": "active",
+   "value": "Each case, therefore, is required to be considered on its own facts.",
+   "kind": "party_assertion",
+   "holder": "Chairman & M.D., N.T.P.C. Ltd",
+   "source": "sc-d49d61fc4803b680-2:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-d49d61fc4803b680-2#v1#1",
+   "status": "active",
+   "value": "A person may sometimes have to succumb to the pressure of other party to the bargain who is on a stronger position.",
+   "kind": "restriction",
+   "holder": "N.T.P.C. Ltd",
+   "source": "sc-d49d61fc4803b680-2:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-d49d61fc4803b680-2#v1#2",
+   "status": "active",
+   "value": "Such a case has to be made out and proved before the Arbitrator for obtaining an award.",
+   "kind": "restriction",
+   "holder": "N.T.P.C. Ltd",
+   "source": "sc-d49d61fc4803b680-2:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-d49d61fc4803b680-3#v1#0",
+   "status": "active",
+   "value": "Disputes as regard final bill arose prior to its acceptance thereof in view the fact that the same was prepared by the respondent but was not agreed upon in its entirety by the appellant herein",
+   "kind": "party_assertion",
+   "holder": "Chairman & M.D., N.T.P.C. Ltd",
+   "source": "sc-d49d61fc4803b680-3:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-d49d61fc4803b680-3#v1#1",
+   "status": "active",
+   "value": "The appellant has not pleaded that upon submission of the final bill by the respondent herein any negotiation or settlement took place as a result whereof the final bill, as prepared by the appellant, was accepted by the respondent unequivocally and without any reservation therefor",
+   "kind": "party_assertion",
+   "holder": "Chairman & M.D., N.T.P.C. Ltd",
+   "source": "sc-d49d61fc4803b680-3:v1",
+   "authority": 3
+  },
+  {
+   "id": "sc-d49d61fc4803b680-3#v1#2",
+   "status": "active",
+   "value": "The respondent herein immediately after receiving the payment of the final bill, lodged its protest and reiterated its claims",
+   "kind": "party_assertion",
+   "holder": "Respondent",
+   "source": "sc-d49d61fc4803b680-3:v1",
+   "authority": 3
+  }
+ ],
+ "trace": []
+}

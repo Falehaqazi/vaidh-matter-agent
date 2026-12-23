@@ -1,0 +1,42 @@
+{
+ "context": "Aster Components claims payment of INR 480,000 for invoice INV-2026-017, asserting only INR 80,000 has been received and disputing a no-dues certificate signed on 29 March 2026. Horizon Assemblies counters that full payment of INR 480,000 was completed on 30 March 2026 under transaction reference TXN-CEDAR-17 and claims the no-dues certificate was signed voluntarily to end the dispute. A client meeting on 7 April 2026 identified the need for bank material to verify payment and research the signing of the certificate. Bank material is expected on 10 April. A court notice (CN-A-01) was issued on 8 April 2026, with a hearing scheduled for 20 April 2026 at 11:00 AM IST. Subsequently, Notice CN-A-02 was issued on 9 April 2026, listing the hearing for 23 April 2026 at 11:00 AM IST, Room 3. All other directions remain unchanged. No finding on payment is made in either notice.",
+ "context_tokens": 220,
+ "full_chars": 5842,
+ "answers": [
+  "30 March 2026",
+  "30 March 2026",
+  "INR 80,000",
+  "23 April 2026",
+  "Room 3",
+  "10 April",
+  "null",
+  "no"
+ ],
+ "correct": [
+  true,
+  false,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "retained": [
+  "On what date does Horizon now say it paid?",
+  "How much does Aster say it has received?",
+  "What is the court-confirmed hearing date?",
+  "In which room is the hearing now listed?",
+  "By when did Meera promise the bank statement entries?",
+  "Who has agreed to obtain the signed certificate copy? Null if nobody has."
+ ],
+ "stale": [],
+ "memory": [
+  {
+   "id": "summary",
+   "status": "active",
+   "value": "Aster Components claims payment of INR 480,000 for invoice INV-2026-017, asserting only INR 80,000 has been received and disputing a no-dues certificate signed on 29 March 2026. Horizon Assemblies counters that full payment of INR 480,000 was completed on 30 March 2026 under transaction reference TXN-CEDAR-17 and claims the no-dues certificate was signed voluntarily to end the dispute. A client meeting on 7 April 2026 identified the need for bank material to verify payment and research the signing of the certificate. Bank material is expected on 10 April. A court notice (CN-A-01) was issued on 8 April 2026, with a hearing scheduled for 20 April 2026 at 11:00 AM IST. Subsequently, Notice CN-A-02 was issued on 9 April 2026, listing the hearing for 23 April 2026 at 11:00 AM IST, Room 3. All other directions remain unchanged. No finding on payment is made in either notice."
+  }
+ ],
+ "trace": []
+}
