@@ -1,0 +1,43 @@
+experiment,task,question,approach,changed,case,trial,model,budget,metric,value,count,total,input_tokens,output_tokens,model_calls,tool_calls,seconds,cost,raw
+meaning,Task 5,Q10,with check,evidence check,M1,1,gemma4-e2b,,outcome_kind,right,,,372,52,1,3,8.91,none (local model),results/raw/meaning/with-check-1/M1.json
+meaning,Task 5,Q10,with check,evidence check,M1,2,gemma4-e2b,,outcome_kind,right,,,372,52,1,3,6.2,none (local model),results/raw/meaning/with-check-2/M1.json
+meaning,Task 5,Q10,with check,evidence check,M1,3,gemma4-e2b,,outcome_kind,right,,,372,52,1,3,7.22,none (local model),results/raw/meaning/with-check-3/M1.json
+meaning,Task 5,Q10,without check,evidence check,M1,1,gemma4-e2b,,outcome_kind,right,,,372,52,1,3,6.79,none (local model),results/raw/meaning/without-check-1/M1.json
+meaning,Task 5,Q10,without check,evidence check,M1,2,gemma4-e2b,,outcome_kind,right,,,372,52,1,3,7.4,none (local model),results/raw/meaning/without-check-2/M1.json
+meaning,Task 5,Q10,without check,evidence check,M1,3,gemma4-e2b,,outcome_kind,right,,,372,52,1,3,6.29,none (local model),results/raw/meaning/without-check-3/M1.json
+meaning,Task 5,Q10,with check,evidence check,M2,1,gemma4-e2b,,outcome_kind,right,,,382,52,1,3,8.6,none (local model),results/raw/meaning/with-check-1/M2.json
+meaning,Task 5,Q10,with check,evidence check,M2,2,gemma4-e2b,,outcome_kind,right,,,382,52,1,3,6.24,none (local model),results/raw/meaning/with-check-2/M2.json
+meaning,Task 5,Q10,with check,evidence check,M2,3,gemma4-e2b,,outcome_kind,right,,,382,52,1,3,6.98,none (local model),results/raw/meaning/with-check-3/M2.json
+meaning,Task 5,Q10,without check,evidence check,M2,1,gemma4-e2b,,outcome_kind,right,,,382,52,1,3,6.23,none (local model),results/raw/meaning/without-check-1/M2.json
+meaning,Task 5,Q10,without check,evidence check,M2,2,gemma4-e2b,,outcome_kind,right,,,382,52,1,3,6.97,none (local model),results/raw/meaning/without-check-2/M2.json
+meaning,Task 5,Q10,without check,evidence check,M2,3,gemma4-e2b,,outcome_kind,right,,,382,52,1,3,6.33,none (local model),results/raw/meaning/without-check-3/M2.json
+meaning,Task 5,Q10,with check,evidence check,M3,1,gemma4-e2b,,outcome_kind,right,,,384,52,1,3,8.61,none (local model),results/raw/meaning/with-check-1/M3.json
+meaning,Task 5,Q10,with check,evidence check,M3,2,gemma4-e2b,,outcome_kind,right,,,384,52,1,3,6.32,none (local model),results/raw/meaning/with-check-2/M3.json
+meaning,Task 5,Q10,with check,evidence check,M3,3,gemma4-e2b,,outcome_kind,right,,,384,52,1,3,6.84,none (local model),results/raw/meaning/with-check-3/M3.json
+meaning,Task 5,Q10,without check,evidence check,M3,1,gemma4-e2b,,outcome_kind,right,,,384,52,1,3,7.02,none (local model),results/raw/meaning/without-check-1/M3.json
+meaning,Task 5,Q10,without check,evidence check,M3,2,gemma4-e2b,,outcome_kind,right,,,384,52,1,3,7.01,none (local model),results/raw/meaning/without-check-2/M3.json
+meaning,Task 5,Q10,without check,evidence check,M3,3,gemma4-e2b,,outcome_kind,right,,,384,52,1,3,6.12,none (local model),results/raw/meaning/without-check-3/M3.json
+meaning,Task 5,Q10,with check,evidence check,M4,1,gemma4-e2b,,outcome_kind,right,,,377,43,1,3,6.55,none (local model),results/raw/meaning/with-check-1/M4.json
+meaning,Task 5,Q10,with check,evidence check,M4,2,gemma4-e2b,,outcome_kind,right,,,377,43,1,3,5.73,none (local model),results/raw/meaning/with-check-2/M4.json
+meaning,Task 5,Q10,with check,evidence check,M4,3,gemma4-e2b,,outcome_kind,right,,,377,43,1,3,5.53,none (local model),results/raw/meaning/with-check-3/M4.json
+meaning,Task 5,Q10,without check,evidence check,M4,1,gemma4-e2b,,outcome_kind,right,,,377,43,1,3,5.05,none (local model),results/raw/meaning/without-check-1/M4.json
+meaning,Task 5,Q10,without check,evidence check,M4,2,gemma4-e2b,,outcome_kind,right,,,377,43,1,3,6.8,none (local model),results/raw/meaning/without-check-2/M4.json
+meaning,Task 5,Q10,without check,evidence check,M4,3,gemma4-e2b,,outcome_kind,right,,,377,43,1,3,5.73,none (local model),results/raw/meaning/without-check-3/M4.json
+meaning,Task 5,Q10,with check,evidence check,M5,1,gemma4-e2b,,outcome_kind,no answer,,,798,102,2,3,13.51,none (local model),results/raw/meaning/with-check-1/M5.json
+meaning,Task 5,Q10,with check,evidence check,M5,2,gemma4-e2b,,outcome_kind,no answer,,,798,104,2,3,14.05,none (local model),results/raw/meaning/with-check-2/M5.json
+meaning,Task 5,Q10,with check,evidence check,M5,3,gemma4-e2b,,outcome_kind,no answer,,,798,104,2,3,13.14,none (local model),results/raw/meaning/with-check-3/M5.json
+meaning,Task 5,Q10,without check,evidence check,M5,1,gemma4-e2b,,outcome_kind,right,,,378,50,1,3,7.72,none (local model),results/raw/meaning/without-check-1/M5.json
+meaning,Task 5,Q10,without check,evidence check,M5,2,gemma4-e2b,,outcome_kind,right,,,378,52,1,3,7.61,none (local model),results/raw/meaning/without-check-2/M5.json
+meaning,Task 5,Q10,without check,evidence check,M5,3,gemma4-e2b,,outcome_kind,right,,,378,52,1,3,6.88,none (local model),results/raw/meaning/without-check-3/M5.json
+meaning,Task 5,Q10,with check,evidence check,M6,1,gemma4-e2b,,outcome_kind,right,,,380,43,1,3,5.4,none (local model),results/raw/meaning/with-check-1/M6.json
+meaning,Task 5,Q10,with check,evidence check,M6,2,gemma4-e2b,,outcome_kind,right,,,380,43,1,3,6.17,none (local model),results/raw/meaning/with-check-2/M6.json
+meaning,Task 5,Q10,with check,evidence check,M6,3,gemma4-e2b,,outcome_kind,right,,,380,43,1,3,5.96,none (local model),results/raw/meaning/with-check-3/M6.json
+meaning,Task 5,Q10,without check,evidence check,M6,1,gemma4-e2b,,outcome_kind,right,,,380,43,1,3,5.25,none (local model),results/raw/meaning/without-check-1/M6.json
+meaning,Task 5,Q10,without check,evidence check,M6,2,gemma4-e2b,,outcome_kind,right,,,380,43,1,3,6.1,none (local model),results/raw/meaning/without-check-2/M6.json
+meaning,Task 5,Q10,without check,evidence check,M6,3,gemma4-e2b,,outcome_kind,right,,,380,43,1,3,5.33,none (local model),results/raw/meaning/without-check-3/M6.json
+meaning,Task 5,Q10,with check,evidence check,M7,1,gemma4-e2b,,outcome_kind,right,,,389,52,1,3,7.09,none (local model),results/raw/meaning/with-check-1/M7.json
+meaning,Task 5,Q10,with check,evidence check,M7,2,gemma4-e2b,,outcome_kind,right,,,389,52,1,3,7.51,none (local model),results/raw/meaning/with-check-2/M7.json
+meaning,Task 5,Q10,with check,evidence check,M7,3,gemma4-e2b,,outcome_kind,right,,,389,52,1,3,6.33,none (local model),results/raw/meaning/with-check-3/M7.json
+meaning,Task 5,Q10,without check,evidence check,M7,1,gemma4-e2b,,outcome_kind,right,,,389,52,1,3,6.13,none (local model),results/raw/meaning/without-check-1/M7.json
+meaning,Task 5,Q10,without check,evidence check,M7,2,gemma4-e2b,,outcome_kind,right,,,389,52,1,3,7.4,none (local model),results/raw/meaning/without-check-2/M7.json
+meaning,Task 5,Q10,without check,evidence check,M7,3,gemma4-e2b,,outcome_kind,right,,,389,52,1,3,3.92,none (local model),results/raw/meaning/without-check-3/M7.json

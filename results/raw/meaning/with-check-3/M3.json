@@ -1,0 +1,184 @@
+{
+ "outcome": "success",
+ "facts": {
+  "hearing": "2029-04-02",
+  "confirmed_hearing": "2029-04-02"
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "artifacts": {},
+  "ledger": []
+ },
+ "evidence_ids": [
+  "o1"
+ ],
+ "rejected_evidence_ids": [],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1798033152.045,
+   "pid": 5065,
+   "type": "document_added",
+   "id": "o1",
+   "kind": "court_order"
+  },
+  {
+   "seq": 2,
+   "at": 1798033152.046,
+   "pid": 5065,
+   "type": "worker_started",
+   "worker_pid": 5269
+  },
+  {
+   "seq": 3,
+   "at": 1798033152.539,
+   "pid": 5269,
+   "type": "run",
+   "resumed": false,
+   "at_node": [],
+   "notice": ""
+  },
+  {
+   "seq": 4,
+   "at": 1798033152.547,
+   "pid": 5269,
+   "type": "tool_call",
+   "tool": "search_documents",
+   "args": {
+    "query": "What is the date of the next court hearing in our matter?"
+   },
+   "actor": "user"
+  },
+  {
+   "seq": 5,
+   "at": 1798033152.547,
+   "pid": 5269,
+   "type": "tool_result",
+   "tool": "search_documents",
+   "status": "ok",
+   "output": [
+    {
+     "id": "o1",
+     "version": "v1",
+     "kind": "court_order",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "The hearing will now be held on 2029-04-02 instead of 2029-03-10."
+    }
+   ]
+  },
+  {
+   "seq": 6,
+   "at": 1798033152.55,
+   "pid": 5269,
+   "type": "tool_call",
+   "tool": "read_memory",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 7,
+   "at": 1798033152.55,
+   "pid": 5269,
+   "type": "tool_result",
+   "tool": "read_memory",
+   "status": "ok",
+   "output": []
+  },
+  {
+   "seq": 8,
+   "at": 1798033152.551,
+   "pid": 5269,
+   "type": "route",
+   "choice": "direct",
+   "documents": 1,
+   "calls_left": 20
+  },
+  {
+   "seq": 9,
+   "at": 1798033152.552,
+   "pid": 5269,
+   "type": "task_started",
+   "task": "answer",
+   "title": "What is the date of the next court hearing in our matter?",
+   "needs": []
+  },
+  {
+   "seq": 10,
+   "at": 1798033158.679,
+   "pid": 5269,
+   "type": "task_done",
+   "task": "answer",
+   "title": "What is the date of the next court hearing in our matter?",
+   "result": {
+    "asked": [
+     "hearing"
+    ],
+    "facts": [
+     {
+      "field": "hearing",
+      "value": "2029-04-02",
+      "evidence": [
+       "o1"
+      ]
+     }
+    ],
+    "rejected": []
+   }
+  },
+  {
+   "seq": 11,
+   "at": 1798033158.681,
+   "pid": 5269,
+   "type": "check",
+   "field": "hearing",
+   "value": "2029-04-02",
+   "evidence": [
+    "o1"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 12,
+   "at": 1798033158.687,
+   "pid": 5269,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 13,
+   "at": 1798033158.687,
+   "pid": 5269,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "ok",
+   "output": {
+    "task": [],
+    "calendar": [],
+    "outbox": [],
+    "approval": [],
+    "receipts": []
+   }
+  }
+ ],
+ "restarts": 0,
+ "error": null,
+ "usage": {
+  "model_calls": 1,
+  "input_tokens": 384,
+  "output_tokens": 52,
+  "model_seconds": 6.13,
+  "tool_calls": 3,
+  "model": "gemma4-e2b",
+  "elapsed_seconds": 6.84,
+  "cost": null,
+  "cost_note": "local model, no API spend; see model_seconds for compute"
+ }
+}
