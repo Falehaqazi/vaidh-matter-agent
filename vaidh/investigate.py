@@ -63,7 +63,11 @@ class Investigator:
         if "search_library" in self.down:
             self.store.log("tool_result", tool="search_library", status="error", error="unavailable")
             return []
-        pids = self.pool.add(lib.passages(query, **kw), why)
+        want, pids = kw.pop("k", 6), []
+        for p in lib.passages(query, k=want * 3, **kw):  # a passage already read does not use up a place
+            pids += self.pool.add([p], why)
+            if len(pids) == want:
+                break
         self.store.log("tool_result", tool="search_library", status="ok",
                        output=[{k: self.pool.items[i][k] for k in ("document_id", "title", "start", "end")} | {"pid": i} for i in pids])
         return pids
@@ -124,7 +128,7 @@ class Investigator:
                              obj(proposition=STR, query_for=SHORT, query_against=SHORT, legal_terms=SHORT), 240)
         self.store.log("enquiry", round=0, **plan)
         self.said.append(plan["proposition"])
-        queries = [plan["query_for"], plan["query_against"], plan["legal_terms"]]
+        queries = [f"{question} {plan['query_for']}", plan["query_against"], plan["legal_terms"]]  # three different angles
         if not seeds:
             seeds = self.starting_cases([question, plan["proposition"], *queries])
         docs = list(seeds)
@@ -141,7 +145,7 @@ class Investigator:
         self.store.log("enquiry", round=1, authorities=[lib.judgments()[d]["title"] for d in docs])
 
         def read(d):
-            pids = [p for q in queries for p in self.find(f"{question} {q}", "authority", document_ids=[d], k=self.per_query, roles=HOLDING)]
+            pids = [p for q in queries for p in self.find(q, "authority", document_ids=[d], k=self.per_query, roles=HOLDING)]
             if not pids:
                 return []
             return self.llm.json("inv:read", RULES, f"PASSAGES\n{self.pool.show(pids)}\n"

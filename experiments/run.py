@@ -287,6 +287,11 @@ def research_postfix():
     research(("adversarial",), "research_postfix", per_query=3, around=(0, 0))
 
 
+def research_v3():
+    """research_v2 showed two more faults: the leading case was dropped from the answer, and similar searches kept returning the same passages."""
+    research(name="research_v3")
+
+
 def research_v2():
     """All three strategies again after the general change: read around each hit, add the court's own terms, keep the whole client file."""
     research(name="research_v2")
@@ -313,6 +318,11 @@ def client_reply_postfix():
 def story_default():
     """The full replay in proactive mode, before making it the default."""
     base_story("story_proactive", "proactive")
+
+
+def story_fixed():
+    """The full replay in the default mode after the brief, the date check and the research were changed."""
+    base_story("story_fixed", "proactive")
 
 
 def base_story(folder="story", mode="adaptive"):
@@ -625,7 +635,7 @@ def benchmark():
             "| model calls", num("model_calls"), "| tokens in/out", num("input_tokens"), num("output_tokens"), "| seconds", round(num("seconds")))
 
 
-ALL = {"benchmark": benchmark, "orchestration": orchestration, "orchestration_postfix": orchestration_postfix, "rescore_orchestration": rescore_orchestration, "memory": memory, "rescore_memory": rescore_memory, "models": models, "rescore_models": rescore_models, "research": research, "research_postfix": research_postfix, "research_v2": research_v2, "story": base_story, "story_final": story_final, "story_default": story_default, "client_reply_postfix": client_reply_postfix, "workflow": workflow, "prompts": prompts, "prompts_postfix": prompts_postfix,
+ALL = {"benchmark": benchmark, "orchestration": orchestration, "orchestration_postfix": orchestration_postfix, "rescore_orchestration": rescore_orchestration, "memory": memory, "rescore_memory": rescore_memory, "models": models, "rescore_models": rescore_models, "research": research, "research_postfix": research_postfix, "research_v2": research_v2, "research_v3": research_v3, "story": base_story, "story_final": story_final, "story_default": story_default, "story_fixed": story_fixed, "client_reply_postfix": client_reply_postfix, "workflow": workflow, "prompts": prompts, "prompts_postfix": prompts_postfix,
        "evaluators": evaluate, "ablation": ablation, "ablation_hard": ablation_hard, "budget": budget, "lessons": learned}
 
 if __name__ == "__main__":
