@@ -6,7 +6,7 @@ The main idea: **the model reads and writes text, and ordinary code decides ever
 
 ## Run it
 
-You need Python 3.11 or later, about 6 GB of free RAM and no GPU.
+You need Python 3.11 or later, about 6 GB of free RAM and no GPU. Everything was run on Linux with Python 3.13, numpy 2.5.5, langgraph 1.3.6, langgraph-checkpoint-sqlite 3.2.0, streamlit 1.69.0 and pytest 9.2.0. On Windows, use WSL: the start scripts and the forced kills are written for Linux, and I have not run it on Windows directly.
 
 ```bash
 pip install -r requirements.txt
@@ -22,13 +22,16 @@ set -a; . ./.env; set +a
 | --- | --- |
 | Model | Gemma 4 E2B instruct, Q4_K_M GGUF, from Docker Hub `ai/gemma4:e2b` |
 | File sha256 | `740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8` |
-| Second model (Task 2 only) | Granite 4.0 H Tiny, GGUF, from Docker Hub `ai/` |
+| Second model (Task 2 only) | Granite 4.0 H Tiny, GGUF, from Docker Hub `ai/`, sha256 `9811e90b0eecf2b194aafad5bb386279f338a45412a9e6f86b718cca6626c495` |
 | Server | llama.cpp `llama-server`, built from the source in the `llama-cpp-python` package |
 | Settings | temperature 0, seed 7, thinking budget 0, repeat penalty 1.05 over 48 tokens |
 
 ```bash
-LLAMA_SERVER=/path/to/llama-server MODEL_FILE=/path/to/gemma4-e2b.gguf ./serve.sh
+python get_model.py             # downloads the main model (3.1 GB) and checks it
+LLAMA_SERVER=/path/to/llama-server sh serve.sh
 ```
+
+If you do not want to compile llama.cpp, its GitHub releases include ready-made `llama-server` files. I used my own build, so a release build is untested here.
 
 **Screen**
 
