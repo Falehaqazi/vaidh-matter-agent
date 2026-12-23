@@ -18,7 +18,7 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 
 from . import policy
-from .fields import COURT_DATES, FIELDS, clean, grounded, off_subject, requested_action
+from .fields import COURT_DATES, DATES, FIELDS, clean, grounded, off_subject, requested_action
 from .llm import NULLSTR, SHORT, arr, enum, obj
 from .tools import DESCRIPTIONS, ToolError, ToolTimeout
 

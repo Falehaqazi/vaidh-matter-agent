@@ -3,6 +3,8 @@ The predictions in labels/warning_predictions.json were committed before the fir
 
 python -m experiments.warning
 """
+from concurrent.futures import ThreadPoolExecutor
+
 from vaidh.agent import PROMPTS
 
 from .common import Table, cases, label
@@ -12,11 +14,16 @@ from .run import solve
 def main(trials=3):
     t, plan = Table("warning", "Task 5", "Q10"), label("warning_predictions.json")["cases"]
     pool = {k: c for f in ("warning_cases", "meaning_cases", "meaning_followup_cases", "final_cases", "dev_cases") for k, c in cases(f"{f}.json").items()}
+    prompt_of = lambda i: "static" if i in ("X2", "D2") else "manual"  # the prompts of the earlier test, where the check fired
+    todo = [(i, n) for i in plan for n in range(1, trials + 1)]
+    with ThreadPoolExecutor(2) as ex:
+        runs = dict(zip(todo, ex.map(lambda j: solve(pool[j[0]], PROMPTS[prompt_of(j[0])], t.dir, f"run-{j[1]}"), todo)))
     for i, p in plan.items():
         field = "filing_deadline" if i == "D2" else "hearing"
-        prompt = "static" if i in ("X2", "D2") else "manual"  # the prompts of the earlier test, where the check fired
         for n in range(1, trials + 1):
-            r = solve(pool[i], PROMPTS[prompt], t.dir, f"run-{n}")
+            r = runs[i, n]
+            if r["error"] or r["outcome"] == "failed":
+                raise SystemExit(f"{i} crashed, so there is no result: {r['error']}")
             said, shown = r["facts"].get(field), [u["value"] for u in r["unconfirmed"]]
             kw = dict(usage=r["usage"], trial=n, raw=t.dir / f"run-{n}" / f"{i}.json", changed="refused date shown with a warning")
             t.add("with warning", i, "wrong_date_stated_as_fact", int(said not in (None, p["right_answer"])), **kw)
