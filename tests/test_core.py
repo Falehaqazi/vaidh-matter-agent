@@ -5,6 +5,7 @@ import pytest
 
 from vaidh import evaluators, fields, lessons, library, optimise, policy
 from vaidh.agent import CALLED_OFF, INFORMAL, OFF_TOPIC, check_plan, unconfirmed
+from vaidh.investigate import Investigator, balance
 from vaidh.matter import Matter, in_own_words, paragraphs
 from vaidh.memory import Structured
 from vaidh.store import Store
@@ -137,7 +138,6 @@ def test_one_sides_corrected_reply_does_not_replace_the_other_sides_petition():
 
 
 def test_a_finding_that_repeats_the_question_is_removed(tmp_path):
-    from vaidh.investigate import Investigator
     inv = Investigator(Store(tmp_path / "x.db"), None)
     inv.said = ["Does a disputed no-dues certificate bar further payment claims?"]
     echo, real = {"claim": "A disputed no-dues certificate may bar further payment claims."}, {"claim": "The certificate was signed under pressure, so the dispute could go to arbitration."}
@@ -201,8 +201,17 @@ def test_passages_can_include_the_sentences_around_a_hit():
 
 
 def test_no_judgment_crowds_out_another():
-    from vaidh.investigate import balance
     texts = ["coercion makes a voucher invalid", "a genuine claim survives the certificate", "the final bill was accepted freely", "arbitration covers existing disputes"]
     notes = [{"claim": f"{t} in {d}", "stance": "against", "passage": d} for d in ("alpha", "beta", "gamma") for t in (f"{d}{x}" for x in texts)]
     kept = balance(notes, lambda n: n["passage"], total=6)
     assert [n["passage"] for n in kept] == ["alpha", "alpha", "beta", "beta", "gamma", "gamma"]
+
+
+def test_a_large_pile_of_passages_is_judged_in_batches(tmp_path):
+    class Scripted:
+        def json(self, purpose, system, user, *rest):
+            assert len(user) < 21000
+            return {"verdicts": [{"claim": "C1", "passage": "", "verdict": "supported" if "needle" in user else "unsupported"}]}
+    inv = Investigator(Store(tmp_path / "x.db"), Scripted())
+    inv.pool.items = {f"P{i}": {"title": "t", "text": ("needle " if i == 1 else "") + "hay " * 1000} for i in range(9)}
+    assert inv.judge(["a claim"])[0]["verdict"] == "supported"

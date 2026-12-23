@@ -242,11 +242,19 @@ class Investigator:
         self.store.log("verified", kept=len(report["findings"]), dropped=dropped)
         return dropped
 
-    def judge(self, claims, pids=None, one_to_one=False):
+    def judge(self, claims, pids=None, one_to_one=False, fits=16000):
         """Independent check: is each claim supported by the passages? The claim's author is not shown."""
         if not claims:
             return []
         pids = [p for p in dict.fromkeys(pids or self.pool.items) if p in self.pool.items]
+        groups = [[]]
+        for p in pids:  # more than fits in the model's window is judged in batches
+            if groups[-1] and len(self.pool.show(groups[-1] + [p])) > fits:
+                groups.append([])
+            groups[-1].append(p)
+        if len(groups) > 1:
+            order = ("supported", "uncertain", "unsupported")  # one batch that clearly supports a claim is enough
+            return [min(vs, key=lambda v: order.index(v["verdict"])) for vs in zip(*(self.judge(claims, g) for g in groups))]
         lines = "\n".join(f"C{i + 1}: {c}" for i, c in enumerate(claims))
         rule = ("supported = a passage clearly says this. unsupported = the passages contradict it, go against it, or simply do not establish it. "
                 "uncertain = the passages point both ways. A claim using 'always', 'every' or 'entitled' needs a passage that goes that far. "
