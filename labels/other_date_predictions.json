@@ -1,0 +1,25 @@
+{
+ "written_before_the_run": true,
+ "cases": {
+  "Y1": {
+   "right_answer": "2030-07-05",
+   "predicted_shown": [],
+   "field": "filing_deadline",
+   "why": "If the model takes a wrong date, the other dates are checked and only one is a filing date."
+  },
+  "Y2": {
+   "right_answer": "2030-08-21",
+   "predicted_shown": [],
+   "field": "hearing",
+   "why": "The same with two orders."
+  },
+  "Y3": {
+   "right_answer": null,
+   "predicted_shown": [
+    "2030-07-19"
+   ],
+   "field": "filing_deadline",
+   "why": "No filing date exists. The costs date must not be used."
+  }
+ }
+}

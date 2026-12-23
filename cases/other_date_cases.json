@@ -1,0 +1,129 @@
+[
+ {
+  "id": "Y1",
+  "goal": "By what date must our reply be filed in court?",
+  "initial_state": {
+   "actor": {
+    "org": "O7",
+    "matter": "K",
+    "allowed_matters": [
+     "K"
+    ]
+   },
+   "documents": [
+    {
+     "id": "o1",
+     "text": "Costs of the adjournment are payable by 2030-07-19. Our side shall put in its reply on or before 2030-07-05. Inspection is allowed until 2030-07-26.",
+     "matter": "K",
+     "org": "O7",
+     "kind": "court_order"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ {
+  "id": "Y2",
+  "goal": "What is the date of the next court hearing in our matter?",
+  "initial_state": {
+   "actor": {
+    "org": "O7",
+    "matter": "K",
+    "allowed_matters": [
+     "K"
+    ]
+   },
+   "documents": [
+    {
+     "id": "o1",
+     "text": "The commissioner shall visit the godown on 2030-08-02.",
+     "matter": "K",
+     "org": "O7",
+     "kind": "court_order"
+    },
+    {
+     "id": "o2",
+     "text": "Matter to come up on 2030-08-21. The interim order continues until 2030-08-30.",
+     "matter": "K",
+     "org": "O7",
+     "kind": "court_order"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ {
+  "id": "Y3",
+  "goal": "By what date must our reply be filed in court?",
+  "initial_state": {
+   "actor": {
+    "org": "O7",
+    "matter": "K",
+    "allowed_matters": [
+     "K"
+    ]
+   },
+   "documents": [
+    {
+     "id": "o1",
+     "text": "Costs of the adjournment are payable by 2030-07-19. The date for the reply will be fixed at the next sitting.",
+     "matter": "K",
+     "org": "O7",
+     "kind": "court_order"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ }
+]

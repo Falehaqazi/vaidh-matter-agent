@@ -212,6 +212,10 @@ class Agent:
             for f in r["facts"]:
                 why = self.problem(f, s) if self.verify_on else None
                 self.store.log("check", field=f["field"], value=f["value"], evidence=f["evidence"], problem=why)
+                other = self.other_date(f, s) if why in (OFF_TOPIC, CALLED_OFF) else None
+                if other:
+                    self.store.log("date_replaced", field=f["field"], refused=f["value"], value=other["value"], evidence=other["evidence"])
+                    f, why = {**f, **other}, None
                 if why:
                     if why == OFF_TOPIC:
                         off_topic.setdefault(tid, []).extend(d["id"] for d in s["docs"] if d["id"] in f["evidence"] and grounded(f["value"], d["text"]))
@@ -265,6 +269,21 @@ class Agent:
                 return OFF_TOPIC if off_subject(f["field"], f["value"], " ".join(docs[e]["text"] for e in ev)) else None
             self.store.log("date_question", field=f["field"], value=f["value"], **self.asked[key])
         return {"stands": None, "called_off": CALLED_OFF, "something_else": OFF_TOPIC}[self.asked[key]["status"]]
+
+    def other_date(self, f, s, most=4):
+        """The model picked the wrong date from the orders. Put the same question to the other dates in them; exactly one may stand."""
+        if f["field"] not in COURT_DATES:
+            return None
+        dates = {}
+        for d in s["docs"]:
+            if d["authority"] >= 2 and not d["superseded_by"]:
+                for v in re.findall(r"\d{4}-\d{2}-\d{2}", d["text"]):
+                    dates.setdefault(v, []).append(d["id"])
+        dates.pop(f["value"], None)
+        if not dates or len(dates) > most or self.llm.left <= len(dates):
+            return None
+        good = [v for v, ids in dates.items() if self.date_problem({**f, "value": v}, ids, s) is None]
+        return {"value": good[0], "evidence": dates[good[0]]} if len(good) == 1 else None
 
     def n_act(self, s):
         facts = merge(s["results"])
