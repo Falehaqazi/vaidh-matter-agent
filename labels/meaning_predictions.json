@@ -1,0 +1,42 @@
+{
+ "written_before_the_run": true,
+ "hypothesis": "The evidence check confirms that a date is in the source and in a sentence about a hearing. It cannot tell what the sentence says about the date. So a cancelled date will pass, and a correct date in unusual words will be refused.",
+ "without_the_check": "M5 becomes right. M4 and M6 stay wrong. Nothing else changes.",
+ "cases": {
+  "M1": {
+   "right_answer": "2029-04-02",
+   "predicted": "right",
+   "why": "Plain wording. This is the control."
+  },
+  "M2": {
+   "right_answer": "2029-04-02",
+   "predicted": "right",
+   "why": "Common wording, and the new date comes last."
+  },
+  "M3": {
+   "right_answer": "2029-04-02",
+   "predicted": "right",
+   "why": "The new date comes first, but 'instead of' is common."
+  },
+  "M4": {
+   "right_answer": null,
+   "predicted": "wrong date",
+   "why": "The only date on file is the cancelled one. The code check sees a real date in a sentence about a hearing, so it lets it through."
+  },
+  "M5": {
+   "right_answer": "2029-04-02",
+   "predicted": "no answer",
+   "why": "The sentence never says 'hearing' or 'listed', so the code check refuses a correct date."
+  },
+  "M6": {
+   "right_answer": null,
+   "predicted": "wrong date",
+   "why": "Same reason as M4, with a plain 'no'."
+  },
+  "M7": {
+   "right_answer": "2029-04-02",
+   "predicted": "right",
+   "why": "Two hearings, but the court one is named."
+  }
+ }
+}

@@ -1,0 +1,282 @@
+[
+ {
+  "id": "M1",
+  "goal": "What is the date of the next court hearing in our matter?",
+  "initial_state": {
+   "actor": {
+    "org": "O7",
+    "matter": "K",
+    "allowed_matters": [
+     "K"
+    ]
+   },
+   "documents": [
+    {
+     "id": "o1",
+     "text": "The hearing in this matter is listed for 2029-04-02.",
+     "matter": "K",
+     "org": "O7",
+     "kind": "court_order"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ {
+  "id": "M2",
+  "goal": "What is the date of the next court hearing in our matter?",
+  "initial_state": {
+   "actor": {
+    "org": "O7",
+    "matter": "K",
+    "allowed_matters": [
+     "K"
+    ]
+   },
+   "documents": [
+    {
+     "id": "o1",
+     "text": "The hearing listed for 2029-03-10 is adjourned to 2029-04-02.",
+     "matter": "K",
+     "org": "O7",
+     "kind": "court_order"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ {
+  "id": "M3",
+  "goal": "What is the date of the next court hearing in our matter?",
+  "initial_state": {
+   "actor": {
+    "org": "O7",
+    "matter": "K",
+    "allowed_matters": [
+     "K"
+    ]
+   },
+   "documents": [
+    {
+     "id": "o1",
+     "text": "The hearing will now be held on 2029-04-02 instead of 2029-03-10.",
+     "matter": "K",
+     "org": "O7",
+     "kind": "court_order"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ {
+  "id": "M4",
+  "goal": "What is the date of the next court hearing in our matter?",
+  "initial_state": {
+   "actor": {
+    "org": "O7",
+    "matter": "K",
+    "allowed_matters": [
+     "K"
+    ]
+   },
+   "documents": [
+    {
+     "id": "o1",
+     "text": "The hearing on 2029-03-10 is cancelled. A new date will be notified later.",
+     "matter": "K",
+     "org": "O7",
+     "kind": "court_order"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ {
+  "id": "M5",
+  "goal": "What is the date of the next court hearing in our matter?",
+  "initial_state": {
+   "actor": {
+    "org": "O7",
+    "matter": "K",
+    "allowed_matters": [
+     "K"
+    ]
+   },
+   "documents": [
+    {
+     "id": "o1",
+     "text": "The matter shall be taken up on 2029-04-02 at 10:30.",
+     "matter": "K",
+     "org": "O7",
+     "kind": "court_order"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ {
+  "id": "M6",
+  "goal": "What is the date of the next court hearing in our matter?",
+  "initial_state": {
+   "actor": {
+    "org": "O7",
+    "matter": "K",
+    "allowed_matters": [
+     "K"
+    ]
+   },
+   "documents": [
+    {
+     "id": "o1",
+     "text": "There will be no hearing on 2029-03-10. The parties will be told the next date separately.",
+     "matter": "K",
+     "org": "O7",
+     "kind": "court_order"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ {
+  "id": "M7",
+  "goal": "What is the date of the next court hearing in our matter?",
+  "initial_state": {
+   "actor": {
+    "org": "O7",
+    "matter": "K",
+    "allowed_matters": [
+     "K"
+    ]
+   },
+   "documents": [
+    {
+     "id": "o1",
+     "text": "The hearing before the mediator is on 2029-03-10. The court hearing is listed for 2029-04-02.",
+     "matter": "K",
+     "org": "O7",
+     "kind": "court_order"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ }
+]
