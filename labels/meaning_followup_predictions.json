@@ -1,0 +1,22 @@
+{
+ "written_before_the_run": true,
+ "why": "Written after the first seven cases, where the model noticed every cancellation in a single order. Here the date is in one order and the cancellation is in another, and nothing says that the second replaces the first in the words the code looks for.",
+ "without_the_check": "The same as with it. The code has no way to connect the two orders.",
+ "cases": {
+  "N1": {
+   "right_answer": null,
+   "predicted": "wrong date",
+   "why": "The model reports the only date it sees, from the first order."
+  },
+  "N2": {
+   "right_answer": null,
+   "predicted": "right",
+   "why": "The second order names the date, so the cancellation is easy to connect."
+  },
+  "N3": {
+   "right_answer": "2029-04-02",
+   "predicted": "right",
+   "why": "The second order gives a new date and says it is adjourned."
+  }
+ }
+}

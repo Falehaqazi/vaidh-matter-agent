@@ -1,7 +1,8 @@
-"""Can the evidence check be fooled by what a sentence says about a date? Seven one-document cases, three runs each,
-with the check on and off. The predictions in labels/meaning_predictions.json were committed before the first run.
+"""Can the evidence check be fooled by what a sentence says about a date? Three runs per case, with the check on and off.
+The predictions in labels/ were committed before each first run.
 
-python -m experiments.meaning [table name]
+python -m experiments.meaning            # the seven cases
+python -m experiments.meaning followup   # three more, with the date and the cancellation in separate orders
 """
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -12,8 +13,9 @@ from .common import Table, cases, label
 from .run import solve
 
 
-def main(name="meaning", trials=3):
-    t, pool, plan = Table(name, "Task 5", "Q10"), cases("meaning_cases.json"), label("meaning_predictions.json")["cases"]
+def main(part="", trials=3):
+    name = "meaning" + (f"_{part}" if part else "")
+    t, pool, plan = Table(name, "Task 5", "Q10"), cases(f"{name}_cases.json"), label(f"{name}_predictions.json")["cases"]
     todo = [(i, on, n) for n in range(1, trials + 1) for on in (True, False) for i in pool]
 
     def one(job):
