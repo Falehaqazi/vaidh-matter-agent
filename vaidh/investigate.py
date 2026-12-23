@@ -50,14 +50,15 @@ class Pool:
 
 
 class Investigator:
-    def __init__(self, store, llm, verify=True, follow_citations=True, profile=None, tools_down=(), per_query=2):
+    def __init__(self, store, llm, verify=True, follow_citations=True, profile=None, tools_down=(), per_query=3, around=(300, 600)):
         self.store, self.llm, self.verify_on = store, llm, verify
         self.follow, self.profile, self.down = follow_citations, profile, set(tools_down)
-        self.per_query = per_query  # passages read per case and query
+        self.per_query, self.around = per_query, around  # passages read per case and query, and characters added before and after each
         self.pool = Pool()
 
     def find(self, query, why, **kw):
         kw.setdefault("profile", self.profile or "plain")
+        kw.setdefault("around", self.around)
         self.store.log("tool_call", tool="search_library", args={"query": query, **{k: str(v) for k, v in kw.items()}}, why=why)
         if "search_library" in self.down:
             self.store.log("tool_result", tool="search_library", status="error", error="unavailable")
@@ -118,11 +119,12 @@ class Investigator:
 
     def s_adversarial(self, question, seeds):
         plan = self.llm.json("inv:plan", RULES, f"QUESTION: {question}\nWrite the tested proposition in one sentence, one search query for "
-                             "passages that support it and one for passages that defeat or limit it. Use words a judgment would use.",
-                             obj(proposition=STR, query_for=SHORT, query_against=SHORT), 200)
+                             "passages that support it and one for passages that defeat or limit it. Use words a judgment would use. "
+                             "legal_terms: the legal doctrines and formal terms courts use for this situation, in other words than the question.",
+                             obj(proposition=STR, query_for=SHORT, query_against=SHORT, legal_terms=SHORT), 240)
         self.store.log("enquiry", round=0, **plan)
         self.said.append(plan["proposition"])
-        queries = [plan["query_for"], plan["query_against"]]
+        queries = [plan["query_for"], plan["query_against"], plan["legal_terms"]]
         if not seeds:
             seeds = self.starting_cases([question, plan["proposition"], *queries])
         docs = list(seeds)
@@ -145,7 +147,7 @@ class Investigator:
             return self.llm.json("inv:read", RULES, f"PASSAGES\n{self.pool.show(pids)}\n"
                                  "For each passage that matters, say in one plain sentence of at most 30 words what the court held or explained and on what condition. "
                                  f"Do not repeat the proposition. stance = whether it is for, against or qualifies this proposition: {plan['proposition']}",
-                                 obj(findings=arr(finding(pids), 3)), 300)["findings"]
+                                 obj(findings=arr(finding(pids), 4)), 380)["findings"]
         with ThreadPoolExecutor(2) as ex:
             notes = [f for fs in ex.map(read, docs) for f in fs]
         ch = self.llm.json("inv:challenge", RULES + " You are the opposing reviewer.",
@@ -267,8 +269,8 @@ def balance(notes, each=3):
 HOLDING = {"RATIO", "ANALYSIS", "PRE_RELIED", "PRE_NOT_RELIED", "RPC", "RLC", "STA"}
 
 
-def client_passages(question, docs, k=3):
-    """Pick the paragraphs of the client record that bear on the question."""
+def client_passages(question, docs, k=3, fits=5000):
+    """The whole client record if it is short; otherwise the paragraphs that bear on the question."""
     q = set(lib.tokens(question)) | {"certificate", "bank", "statement", "payment"}
     out = []
     for d in docs:
@@ -279,4 +281,6 @@ def client_passages(question, docs, k=3):
             hit = q & set(lib.tokens(seg))
             out.append({"document_id": d["id"], "title": f"client record {d['id']} {d['version']}", "source_version": d["version"],
                         "start": a, "end": a + len(seg), "text": seg, "score": len(hit)})
+    if sum(len(p["text"]) for p in out) <= fits:
+        return out
     return sorted(out, key=lambda p: -p["score"])[:k + 1]

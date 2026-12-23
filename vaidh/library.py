@@ -141,12 +141,13 @@ def squash(t):
     return re.sub(r"[^a-z0-9]+", "", t.lower())
 
 
-def passages(query, document_ids=None, profile="plain", k=6, size=950, roles=None):
+def passages(query, document_ids=None, profile="plain", k=6, size=950, roles=None, around=(0, 0)):
     """Best clean_v1 passages for a query, as {document_id, start, end, text, title}.
 
     Chunks are ranked first. Inside each chunk, the run of whole sentences that
     covers most of the query's rare words is kept, so a condition and the example
-    it belongs to stay together.
+    it belongs to stay together. around adds whole sentences up to that many characters
+    before and after, because a court often states a rule and its examples side by side.
     """
     per_doc = 2 if document_ids is None else k
     q, out = set(tokens(query)), []
@@ -174,6 +175,8 @@ def passages(query, document_ids=None, profile="plain", k=6, size=950, roles=Non
         if best is None or best[0] <= 0:
             continue
         a, b = best[1], min(sents[best[2]]["end"], best[1] + 1400)
+        a = min([s["start"] for s in sents if a - around[0] <= s["start"] <= a] + [a])
+        b = max([s["end"] for s in sents if b <= s["end"] <= b + around[1]] + [b])
         if any(o["document_id"] == d and a < o["end"] and o["start"] < b for o in out):
             continue
         out.append({"document_id": d, "title": judgments()[d]["title"], "source_version": "clean_v1", "start": a, "end": b,

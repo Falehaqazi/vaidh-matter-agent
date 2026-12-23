@@ -5,7 +5,7 @@ import pytest
 
 from vaidh import evaluators, fields, lessons, library, optimise, policy
 from vaidh.agent import CALLED_OFF, INFORMAL, OFF_TOPIC, check_plan, unconfirmed
-from vaidh.matter import Matter
+from vaidh.matter import Matter, in_own_words, paragraphs
 from vaidh.memory import Structured
 from vaidh.store import Store
 from vaidh.tools import Toolbox, ToolError, ToolTimeout
@@ -183,3 +183,18 @@ def test_refused_date_is_shown_only_with_a_warning():
     assert unconfirmed("hearing", fact(OFF_TOPIC, "o2", "2030-04-02"), docs) == []
     assert unconfirmed("hearing", {"value": None, "evidence": ["o1"]}, docs) == []
     assert unconfirmed("notice_days", fact(OFF_TOPIC), docs) == []
+
+
+def test_accounts_are_copied_word_for_word():
+    text = "ASTER - PETITION\nP1. A certificate was demanded\nfrom the claimant.\nP2. INR 80,000 was received."
+    assert paragraphs(text) == [("P1", "A certificate was demanded from the claimant."), ("P2", "INR 80,000 was received.")]
+    shown = in_own_words([{"title": "ASTER - PETITION", "source": "p:v1", "says": ["P1 A certificate was demanded from the claimant."]}])
+    assert '[P1] "A certificate was demanded from the claimant."' in shown
+    assert paragraphs("REPLY\nNo dues remain. It was signed freely.") == [("s1", "No dues remain."), ("s2", "It was signed freely.")]
+
+
+def test_passages_can_include_the_sentences_around_a_hit():
+    q, d = "discharge voucher signed under coercion", "sc-efbf193a24e75f12"
+    near, wide = (library.passages(q, document_ids=[d], k=1, around=a)[0] for a in ((0, 0), (300, 600)))
+    assert wide["start"] <= near["start"] and wide["end"] >= near["end"] and wide["end"] - wide["start"] > near["end"] - near["start"]
+    assert library.judgments()[d]["text"][wide["start"]:wide["end"]] == wide["text"]

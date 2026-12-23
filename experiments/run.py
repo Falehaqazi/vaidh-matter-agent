@@ -284,7 +284,12 @@ def score_research(t, strat, qid, inv, rep, u, db, changed):
 
 def research_postfix():
     """After the comparison: the adversarial strategy missed the worked examples in Boghara. Rerun reading three passages per query, labelled as post-fix."""
-    research(("adversarial",), "research_postfix", per_query=3)
+    research(("adversarial",), "research_postfix", per_query=3, around=(0, 0))
+
+
+def research_v2():
+    """All three strategies again after the general change: read around each hit, add the court's own terms, keep the whole client file."""
+    research(name="research_v2")
 
 
 # -- Task 4 ---------------------------------------------------------------------
@@ -620,7 +625,7 @@ def benchmark():
             "| model calls", num("model_calls"), "| tokens in/out", num("input_tokens"), num("output_tokens"), "| seconds", round(num("seconds")))
 
 
-ALL = {"benchmark": benchmark, "orchestration": orchestration, "orchestration_postfix": orchestration_postfix, "rescore_orchestration": rescore_orchestration, "memory": memory, "rescore_memory": rescore_memory, "models": models, "rescore_models": rescore_models, "research": research, "research_postfix": research_postfix, "story": base_story, "story_final": story_final, "story_default": story_default, "client_reply_postfix": client_reply_postfix, "workflow": workflow, "prompts": prompts, "prompts_postfix": prompts_postfix,
+ALL = {"benchmark": benchmark, "orchestration": orchestration, "orchestration_postfix": orchestration_postfix, "rescore_orchestration": rescore_orchestration, "memory": memory, "rescore_memory": rescore_memory, "models": models, "rescore_models": rescore_models, "research": research, "research_postfix": research_postfix, "research_v2": research_v2, "story": base_story, "story_final": story_final, "story_default": story_default, "client_reply_postfix": client_reply_postfix, "workflow": workflow, "prompts": prompts, "prompts_postfix": prompts_postfix,
        "evaluators": evaluate, "ablation": ablation, "ablation_hard": ablation_hard, "budget": budget, "lessons": learned}
 
 if __name__ == "__main__":

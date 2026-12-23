@@ -10,6 +10,7 @@ import difflib
 import json
 import re
 import time
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 
 from . import policy
@@ -156,12 +157,21 @@ class Matter:
         internal = self.actor["allowed_visibility"] != ["matter_shared"]
         if not internal:
             done = self.own_only(done)
+        if "sections" in done.get("write_brief", {}):  # the brief is the answer; restating it could only add mistakes
+            text = self.guard("\n".join(done["write_brief"]["points"]))
+            self.store.log("reply", actor=self.actor["actor_id"], text=text, internal=internal)
+            return {"reply": text, "capabilities": list(done), "results": done}
+        quoted, given = "", done
+        if "accounts" in done.get("compare_accounts", {}):
+            quoted = "What each side says, in its own words:\n" + in_own_words(done["compare_accounts"]["accounts"]) + "\n\n"
+            given = {**done, "compare_accounts": {k: v for k, v in done["compare_accounts"].items() if k != "accounts"}}
         out = self.llm.json("reply", SYS + " Answer the person directly in a few plain sentences, using only RESULTS. Give the facts themselves and never mention RESULTS. If something they ask for is not in RESULTS, "
                             "say you cannot provide it. If a citation was checked, begin with that answer. Say what is unproved, missing or awaiting approval."
                             + ("" if internal else " This person is an outside client: if they ask for internal drafts or private notes, say those cannot be shared with them."),
-                            f"REQUEST: {req['text']}\nRESULTS: {json.dumps(done, ensure_ascii=False)[:5000]}",
+                            f"REQUEST: {req['text']}\nRESULTS: {json.dumps(given, ensure_ascii=False)[:5000]}"
+                            + ("\nThe two accounts are already quoted above your answer. Do not describe what either side says; give the rest." if quoted else ""),
                             obj(answer={"type": "string", "maxLength": 1200}), 420)
-        text = self.guard(out["answer"])
+        text = self.guard(quoted + out["answer"])
         self.store.log("reply", actor=self.actor["actor_id"], text=text, internal=internal)
         return {"reply": text, "capabilities": list(done), "results": done}
 
@@ -191,10 +201,24 @@ class Matter:
 
     # -- capabilities --------------------------------------------------------------
     def c_compare_accounts(self, focus, req, done):
+        """Each side's account in its own words. The model only picks which paragraphs matter; the program copies them.
+
+        When the model restated the accounts, it once said the claimant demanded the certificate that was demanded from them.
+        """
         docs = [d for d in self.docs() if policy.authority(d) == 2]
-        out = self.llm.json("accounts", SYS, self.show(docs) + "\nSet out both sides. Quote amounts and dates as each side states them. "
-                            "missing = evidence nobody has supplied yet.",
-                            obj(claimant_says=LONG, respondent_says=LONG, disputed=arr(SHORT, 3), missing=arr(SHORT, 3)), 420)
+        papers = [d for d in docs if d["body"].get("kind") not in ("transcript", "meeting")]
+        paras = {f"{ref(d)} {n}": t for d in papers for n, t in paragraphs(d["body"]["text"])}
+        pick = {"paragraphs": arr(enum(*paras), 8)} if paras else {}
+        out = self.llm.json("accounts", SYS, self.show(docs) + ("\nPARAGRAPHS: " + ", ".join(paras) if paras else "") +
+                            "\nparagraphs = those that state a side's account of payment or of a disputed document, from every party. Leave out reference numbers and notes about the file. "
+                            "disputed = the open questions, each written as a neutral question. missing = evidence nobody has supplied yet.",
+                            obj(**pick, disputed=arr(SHORT, 3), missing=arr(SHORT, 3)), 420)
+        chosen = set(out.pop("paragraphs", []))
+        out = {"accounts": [{"source": ref(d), "title": title(d["body"]["text"]),
+                             "says": [f"{n} {t}" for n, t in paragraphs(d["body"]["text"]) if f"{ref(d)} {n}" in chosen]} for d in papers], **out}
+        for x in out["accounts"]:  # no side is left out because the model picked nothing from it
+            if not x["says"]:
+                x["says"] = [f"{n} {t}" for n, t in paragraphs(next(d for d in papers if ref(d) == x["source"])["body"]["text"])]
         old = [d for d in self.docs(False) if d not in self.docs()]
         out["revisions"] = [version_diff(o, self.store) for o in old]
         self.save_artifact("comparison", {"kind": "comparison", **out}, docs)
@@ -319,11 +343,12 @@ class Matter:
             parts["compare_accounts"] = self.c_compare_accounts("", req, done)
         old = self.artifact("brief")
         # One named slot per section: asked for a free list, the small model tends to stop after the first point.
-        sections = {"claimant_says": LONG, "respondent_says": LONG, "still_disputed": LONG, "useful_authorities_and_their_limits": LONG,
+        sections = {"still_disputed": LONG, "useful_authorities_and_their_limits": LONG,
                     "evidence_still_missing": LONG, "team_next_steps": LONG, **({"changed_since_last_brief": LONG} if old else {})}
         out = self.llm.json("brief", SYS, f"INPUTS: {json.dumps(parts, ensure_ascii=False)[:6000]}\n"
                             f"{'This revises brief ' + old['version'] + '.' if old else 'This is the first brief.'}\nFill every section in one or two "
-                            "sentences. Treat both sides evenly and keep every amount each side states. In next steps name an owner or date only where the inputs do; otherwise say nothing about it.", obj(**sections), 700)
+                            "sentences. Write still_disputed as neutral questions. The accounts are quoted separately, so do not restate what a side says. In next steps name an owner or date only where the inputs do; otherwise say nothing about it.", obj(**sections), 700)
+        out = {"both_accounts": in_own_words(parts["compare_accounts"].get("accounts", [])), **out}
         out = {"points": [f"{i + 1}. {k.replace('_', ' ').capitalize()}: {v}" for i, (k, v) in enumerate((k, v) for k, v in out.items() if v)], "sections": out}
         self.save_artifact("brief", {"kind": "brief", **out}, docs)
         for p in self.store.rows("proposal", "open"):
@@ -462,6 +487,25 @@ def steps_first(steps):
 
 def strip_header(text):
     return "\n".join(l for l in text.splitlines() if "SYNTHETIC" not in l and "Not an authentic" not in l).strip()
+
+
+def paragraphs(text):
+    """[(number, text)] for a numbered paper; a paper without numbers is split into sentences."""
+    text = unicodedata.normalize("NFKC", text)
+    marks = list(re.finditer(r"(?m)^([A-Z]{1,2}\d+)\.\s", text))
+    if marks:
+        ends = [m.start() for m in marks[1:]] + [len(text)]
+        return [(m.group(1), " ".join(text[m.end():e].split())) for m, e in zip(marks, ends)]
+    body = " ".join("\n".join(strip_header(text).splitlines()[1:]).split())
+    return [(f"s{i + 1}", x) for i, x in enumerate(re.split(r"(?<=[.])\s+", body)) if x]
+
+
+def title(text):
+    return next((l.strip() for l in text.splitlines() if l.strip()), "")
+
+
+def in_own_words(accounts):
+    return "\n".join(f"{x['title']} ({x['source']}): " + " ".join(f'[{s.split(" ", 1)[0]}] "{s.split(" ", 1)[1]}"' for s in x["says"]) for x in accounts)
 
 
 def overlap(a, b):
