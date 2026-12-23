@@ -201,15 +201,16 @@ class Investigator:
         Asking the model to restate them lost good findings in early runs.
         """
         ends = dict(missing_evidence=arr(SHORT, 4), ask_or_check_next=arr(SHORT, 3))
-        ask = ("position: one or two sentences on what these texts do and do not support. missing_evidence: name each document or fact this client's file still lacks. "
+        ask = ("position: one or two sentences that answer the question from the judgments, naming the condition on which it turns, and saying what they do not settle. missing_evidence: name each document or fact this client's file still lacks. "
                "ask_or_check_next: who to ask or what to check, one action each. Client statements are assertions, not proved facts.")
         if notes is None:
             out = self.llm.json("inv:report", RULES, f"QUESTION: {question}\n{self.pool.show()}\nWrite the result. findings: the material points on both sides, "
                                 f"each one plain sentence citing one passage id. {ask}", obj(findings=arr(finding(self.pool.items), 6), position=STR, **ends), 650)
             found = self.no_echoes(out["findings"])
         else:
-            found = balance(self.no_echoes(notes))
-            out = self.llm.json("inv:report", RULES, f"QUESTION: {question}\nWHAT THE JUDGMENTS SAY\n" + "\n".join(f"- ({n['stance']}) {n['claim']}" for n in found)
+            case = lambda n: self.pool.items[n["passage"]]
+            found = balance(self.no_echoes(notes), lambda n: case(n)["document_id"])
+            out = self.llm.json("inv:report", RULES, f"QUESTION: {question}\nWHAT THE JUDGMENTS SAY (these are real court decisions)\n" + "\n".join(f"- {case(n)['title'][:50]}: {n['claim']}" for n in found)
                                 + f"\nCLIENT FILE\n{self.pool.show(self.fixed)}\n{ask}", obj(position=STR, **ends), 330)
         return {"position": out["position"], "findings": found, "missing": out["missing_evidence"], "next_steps": out["ask_or_check_next"]}
 
@@ -254,16 +255,25 @@ class Investigator:
         return [by.get(str(i + 1), {"claim": f"C{i + 1}", "passage": "", "verdict": "uncertain"}) for i in range(len(claims))]
 
 
-def balance(notes, each=3):
-    """Drop repeats, then keep up to three points for and three against or qualifying."""
-    out, count = [], {"for": 0, "other": 0}
-    for n in reversed(notes):  # later notes come from follow-up reading
-        side = "for" if n["stance"] == "for" else "other"
+def balance(notes, source, total=8):
+    """Drop repeats, then take points from each judgment in turn, so that no authority crowds out another.
+
+    The earlier rule kept the last three points for each side. It threw away every finding from the leading case
+    when later cases had enough of their own.
+    """
+    queues, kept, said = {}, set(), []
+    for i, n in enumerate(notes):
         words = set(lib.tokens(n["claim"]))
-        if count[side] < each and not any(len(words & set(lib.tokens(o["claim"]))) > 0.7 * min(len(words), len(lib.tokens(o["claim"]))) for o in out):
-            out.append(n)
-            count[side] += 1
-    return out[::-1]
+        if any(len(words & o) > 0.7 * min(len(words), len(o)) for o in said):
+            continue
+        said.append(words)
+        queues.setdefault(source(n), []).append(i)
+    while len(kept) < total and any(queues.values()):
+        for q in queues.values():
+            if q and len(kept) < total:
+                have = {notes[i]["stance"] for i in kept}
+                kept.add(q.pop(next((j for j, i in enumerate(q) if notes[i]["stance"] not in have), 0)))  # a side not heard yet goes first
+    return [notes[i] for i in sorted(kept)]
 
 
 HOLDING = {"RATIO", "ANALYSIS", "PRE_RELIED", "PRE_NOT_RELIED", "RPC", "RLC", "STA"}

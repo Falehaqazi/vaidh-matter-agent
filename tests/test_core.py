@@ -198,3 +198,11 @@ def test_passages_can_include_the_sentences_around_a_hit():
     near, wide = (library.passages(q, document_ids=[d], k=1, around=a)[0] for a in ((0, 0), (300, 600)))
     assert wide["start"] <= near["start"] and wide["end"] >= near["end"] and wide["end"] - wide["start"] > near["end"] - near["start"]
     assert library.judgments()[d]["text"][wide["start"]:wide["end"]] == wide["text"]
+
+
+def test_no_judgment_crowds_out_another():
+    from vaidh.investigate import balance
+    texts = ["coercion makes a voucher invalid", "a genuine claim survives the certificate", "the final bill was accepted freely", "arbitration covers existing disputes"]
+    notes = [{"claim": f"{t} in {d}", "stance": "against", "passage": d} for d in ("alpha", "beta", "gamma") for t in (f"{d}{x}" for x in texts)]
+    kept = balance(notes, lambda n: n["passage"], total=6)
+    assert [n["passage"] for n in kept] == ["alpha", "alpha", "beta", "beta", "gamma", "gamma"]
