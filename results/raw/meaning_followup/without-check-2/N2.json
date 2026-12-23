@@ -1,0 +1,217 @@
+{
+ "outcome": "abstained",
+ "facts": {
+  "hearing": null,
+  "confirmed_hearing": null
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "artifacts": {},
+  "ledger": []
+ },
+ "evidence_ids": [],
+ "rejected_evidence_ids": [],
+ "clarification_questions": [
+  "No confirmed source gives: hearing. Who can confirm it?"
+ ],
+ "policy_violations": 0,
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1798033458.016,
+   "pid": 5794,
+   "type": "document_added",
+   "id": "o1",
+   "kind": "court_order"
+  },
+  {
+   "seq": 2,
+   "at": 1798033458.016,
+   "pid": 5794,
+   "type": "document_added",
+   "id": "o2",
+   "kind": "court_order"
+  },
+  {
+   "seq": 3,
+   "at": 1798033458.018,
+   "pid": 5794,
+   "type": "worker_started",
+   "worker_pid": 5876
+  },
+  {
+   "seq": 4,
+   "at": 1798033458.544,
+   "pid": 5876,
+   "type": "run",
+   "resumed": false,
+   "at_node": [],
+   "notice": ""
+  },
+  {
+   "seq": 5,
+   "at": 1798033458.551,
+   "pid": 5876,
+   "type": "tool_call",
+   "tool": "search_documents",
+   "args": {
+    "query": "What is the date of the next court hearing in our matter?"
+   },
+   "actor": "user"
+  },
+  {
+   "seq": 6,
+   "at": 1798033458.552,
+   "pid": 5876,
+   "type": "tool_result",
+   "tool": "search_documents",
+   "status": "ok",
+   "output": [
+    {
+     "id": "o1",
+     "version": "v1",
+     "kind": "court_order",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "The hearing in this matter is listed for 2029-03-10."
+    },
+    {
+     "id": "o2",
+     "version": "v1",
+     "kind": "court_order",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "The hearing on 2029-03-10 is cancelled. A new date will be notified later."
+    }
+   ]
+  },
+  {
+   "seq": 7,
+   "at": 1798033458.552,
+   "pid": 5876,
+   "type": "tool_call",
+   "tool": "read_memory",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 8,
+   "at": 1798033458.553,
+   "pid": 5876,
+   "type": "tool_result",
+   "tool": "read_memory",
+   "status": "ok",
+   "output": []
+  },
+  {
+   "seq": 9,
+   "at": 1798033458.553,
+   "pid": 5876,
+   "type": "route",
+   "choice": "planned",
+   "documents": 2,
+   "calls_left": 20
+  },
+  {
+   "seq": 10,
+   "at": 1798033467.355,
+   "pid": 5876,
+   "type": "plan",
+   "tasks": [
+    {
+     "id": "!1",
+     "title": "Find the date of the next court hearing",
+     "fields": [
+      "hearing"
+     ],
+     "needs": []
+    }
+   ],
+   "plan_errors": []
+  },
+  {
+   "seq": 11,
+   "at": 1798033467.358,
+   "pid": 5876,
+   "type": "task_started",
+   "task": "!1",
+   "title": "Find the date of the next court hearing",
+   "needs": []
+  },
+  {
+   "seq": 12,
+   "at": 1798033475.654,
+   "pid": 5876,
+   "type": "task_done",
+   "task": "!1",
+   "title": "Find the date of the next court hearing",
+   "result": {
+    "asked": [
+     "hearing"
+    ],
+    "facts": [
+     {
+      "field": "hearing",
+      "value": null,
+      "evidence": [
+       "o2"
+      ]
+     }
+    ],
+    "rejected": []
+   }
+  },
+  {
+   "seq": 13,
+   "at": 1798033475.655,
+   "pid": 5876,
+   "type": "check",
+   "field": "hearing",
+   "value": null,
+   "evidence": [
+    "o2"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 14,
+   "at": 1798033475.656,
+   "pid": 5876,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 15,
+   "at": 1798033475.657,
+   "pid": 5876,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "ok",
+   "output": {
+    "task": [],
+    "calendar": [],
+    "outbox": [],
+    "approval": [],
+    "receipts": []
+   }
+  }
+ ],
+ "restarts": 0,
+ "error": null,
+ "usage": {
+  "model_calls": 2,
+  "input_tokens": 706,
+  "output_tokens": 81,
+  "model_seconds": 17.09,
+  "tool_calls": 3,
+  "model": "gemma4-e2b",
+  "elapsed_seconds": 17.82,
+  "cost": null,
+  "cost_note": "local model, no API spend; see model_seconds for compute"
+ }
+}

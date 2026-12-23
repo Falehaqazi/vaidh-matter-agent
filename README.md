@@ -237,7 +237,9 @@ Three modes on the supplied matter and on a second one I wrote (Nila Textiles). 
 
 **Final replay.** After all the fixes I played the 16 supplied events once more (`results/raw/story_final/`). The outdated approval was blocked, the process was killed, and exactly one reminder was saved, for 22 April at 10:00. Reading the replies showed a new mistake: Meera was told she owed the research note, which is Arjun's job. The extracted list had the right owner and the model mixed it up while writing. A client is now given only their own commitments, and the same question then got the right answer (`client-reply-postfix.json`).
 
-Adaptive costs half as much and misses two actions. One was an informal message that its cheap filter skipped. For legal work I would pick proactive: an extra suggestion takes a moment to dismiss, and a missed one can cost a deadline. The labels are mine, and I had seen the Aster events while building.
+Adaptive costs half as much and misses two actions. One was an informal message that its cheap filter skipped. The labels are mine, and I had seen the Aster events while building.
+
+**Decision: the app starts in proactive mode.** In legal work a missed action usually costs more than an extra suggestion to dismiss. Nothing is written without an approval in any mode, so a wrong suggestion cannot change a record. The price is twice the review calls, about ten seconds each on this CPU. Before the switch, all 16 supplied events were replayed in proactive mode on the final code (`results/raw/story_proactive/`): the outdated approval was blocked, the killed process recovered, and one reminder was saved with the right time. It made one more suggestion than the adaptive replay (12 against 11), an unnecessary one, and used 48 model calls against 47, because most calls go to answering requests. Adaptive would suit a matter with many incoming documents and few people to read the suggestions.
 
 ### Task 5: prompts, evaluators, ablation, budget
 
@@ -271,6 +273,24 @@ Asking the agent whether it succeeded catches almost nothing. The model judge fl
 | X2, has a new hearing been fixed? (it has not) | says it is not confirmed | 12 February, stated as confirmed |
 
 The check does not make the model right. In D2 it only turned a wrong date into no answer, and the case still failed. For a filing deadline I prefer that.
+
+**Can a sentence fool the check?** The check looks for the date in the source, in a sentence about a hearing. It does not read what the sentence says about that date. So two failures were expected: a cancelled date would be reported as the hearing, and a correct date in unusual words would be refused. The seven one-document cases and a prediction for each were committed before the first run (`cases/meaning_cases.json`, `labels/meaning_predictions.json`). Each ran three times with the check and three times without it, 42 runs in all. All three repeats always agreed. The cases were written after reading the check's code, to find its gaps, so they are not a fair sample of court orders.
+
+| The court order says | Predicted, with the check | With the check | Without it |
+| --- | --- | --- | --- |
+| Listed for 2 April | right | right | right |
+| 10 March, adjourned to 2 April | right | right | right |
+| Now on 2 April instead of 10 March | right | right | right |
+| **10 March is cancelled, new date later** | **wrong date** | **right: says not confirmed** | right: says not confirmed |
+| "Taken up" on 2 April at 10:30 | no answer | **no answer** | right |
+| **No hearing on 10 March, next date later** | **wrong date** | **right: says not confirmed** | right: says not confirmed |
+| Mediator on 10 March, court on 2 April | right | right | right |
+
+- **Five of seven predictions were right, and the two that mattered most were wrong.** The model understood both cancelled hearings by itself and gave no date.
+- The gap in the check is still real. Given the cancelled date directly, the check accepts it. Here the model never offered it one, so on this point the system depends on the model.
+- **A harder follow-up was handled too.** The date was put in one order and the cancellation in a second one, which never says that it replaces the first. The prediction, again committed first, was a wrong date in one of three cases. All 18 runs were right, with and without the check (`meaning_followup`). So this experiment did not find a cancelled date that fools the model. In X2 above, one did get through without the check, with a different prompt and three documents.
+- On the first seven cases the check did only harm: it refused one correct date, because "taken up" is not among its words for a hearing. The three cases above, where it stopped wrong values, are the reason it stays on. A refused date sends a person to look at the order, and a wrong one can mean a missed hearing.
+- "Taken up" was not added to the word list. That would fix this sentence and not the next one. A better check would ask the model a second, narrow question about whether the date still stands. That has not been built or tested.
 
 Two more things were switched off in the R01 and R02 research. Following citations found the linked authorities, but the count of reference passages stayed at 3 of 6 without it. With the `metadata` profile in place of `plain`, R01 dropped from 3 of 6 to 2 of 6.
 
@@ -337,12 +357,12 @@ Model use in the saved runs, all on the same 4 CPU cores. Nothing was paid for.
 | --- | --- | --- | --- | --- |
 | Common cases, final pass and recheck | 238 | 186,270 | 9,721 | 28 |
 | Common cases, first pass (development) | 190 | 137,840 | 7,697 | 23 |
-| Story replays | 151 | 83,228 | 14,810 | 53 |
+| Story replays | 199 | 108,731 | 19,483 | 62 |
 | Comparisons for Tasks 1 to 4 | 301 | 200,060 | 28,101 | 76 |
-| Task 5: prompts (final cases), evaluators, ablation, budget | 140 | 52,652 | 11,286 | 34 |
+| Task 5: prompts (final cases), evaluators, ablation, budget | 221 | 82,531 | 15,028 | 45 |
 | Prompt tuning (development) | 71 | 23,380 | 7,313 | 19 |
 | Reruns after a fix (development) | 116 | 95,428 | 7,478 | 25 |
-| **Total** | **1207** | **778,858** | **86,406** | **260** |
+| **Total** | **1336** | **834,240** | **94,821** | **279** |
 
 The prompt optimiser is counted under development, not under the runs it was meant to improve. Runs that I threw away while writing the code, before results were kept, are not in this table, so the true development cost is higher.
 
@@ -350,7 +370,7 @@ The prompt optimiser is counted under development, not under the runs it was mea
 
 - **Legal reasoning is weak.** The best strategy found half the reference passages on R01 and almost none on R02. A lawyer has to check everything.
 - **Written summaries can twist a fact.** In the final replay the brief says the claimant "demands a no-dues certificate". The petition says the certificate was demanded *from* the claimant. The code checks dates, amounts and sources, not who did what to whom. A person has to read the brief against the file.
-- **The value check matches words.** It looks for expected words near a value ("hearing", "file"). A document that uses other words will be refused, as X4 showed. It is tuned to English text of this kind.
+- **The value check matches words.** It looks for expected words near a value ("hearing", "file"). A document that uses other words will be refused, as X4 and the "taken up" case showed. It also accepts a cancelled date, and only the model's reading stops that. It is tuned to English text of this kind.
 - **No real query encoder.** The saved bge-m3 vectors need the bge-m3 model to encode a new query, and I could not download it. I search with BM25 first and then use the vectors of the best hits. `VAIDH_BGE_M3=1` switches the real encoder on, but **that path has never been run**.
 - **Small samples.** Most cells are one run. C10 and C12 were repeated three times and the crash runs five.
 - **Not perfectly repeatable.** Temperature 0 and a fixed seed do not give identical replies every time on this server. The same request (adaptive, one tool down) took 3 calls in one experiment and 2 in another.
@@ -359,10 +379,33 @@ The prompt optimiser is counted under development, not under the runs it was mea
 - **One machine, one user at a time.** SQLite and a local process, with no login. The actor is chosen on the screen.
 - **Slow.** A brief takes minutes on a CPU.
 
+## My own contribution
+
+I set what this project had to be, the rules it was built under and the standard it was judged by. I built it with an AI coding assistant.
+
+**Goal and scope.** Starting from the lab's brief, I set the goal and the deliverables for this build, and its limits. It had to run on the lab's own data, with no paid API and no dedicated GPU. That is why it runs on small open models on an ordinary CPU, and why so much of the safety sits in plain code.
+
+**Working rules.** I put accuracy before speed and set three rules: test everything, flag anything that is not verified, and write down every assumption. They shaped what you see here:
+
+- Failed ideas stayed in. Two design assumptions, about recovery after a crash and about memory, turned out wrong and are reported that way.
+- The first baseline had been stopped too early, which was unfair. It was fixed and run again, and the first result is still in the repo.
+- Wrong predictions are printed next to the results.
+- What was never run, such as the bge-m3 encoder, is named under Limitations.
+
+**Product decision: proactive by default.** I chose what the app does when a document arrives and nobody has asked for anything. The test gave this trade-off:
+
+| | Proactive | Adaptive |
+| --- | --- | --- |
+| Needed actions caught | 8 of 8 | 6 of 8 |
+| Unneeded suggestions | 4 | 3 |
+| Review calls | 10 | 5 |
+
+I chose proactive, because in legal work a missed action usually costs more than an extra suggestion to dismiss. I accepted about twice the review calls for that.
+
+**Disclosure.** I decided that this README should state the AI help plainly.
+
 ## Use of AI tools
 
-I used an AI coding assistant heavily for this project. It wrote most of the code, ran the experiments and drafted this README, working from the assignment brief. It also prepared draft notes for the report and a script for the video.
+An AI coding assistant proposed the design, wrote the code, designed and ran the experiments, and drafted this README and notes for the report and video, under the goals and rules above. Where this README says "I" about building or testing, it means work done with the assistant.
 
 The application itself runs on the open models listed at the top. Main libraries: LangGraph, NumPy, Streamlit, pytest and llama.cpp. The judgments, retrieval index and client matter come from the lab's data folder.
-
-**My own contribution:** _(Faleha: fill this in before you submit. Say honestly what you decided, reviewed, changed or ran yourself, and delete this note.)_

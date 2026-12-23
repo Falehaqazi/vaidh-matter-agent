@@ -374,6 +374,24 @@ meaning,Task 5,Q10,with check,evidence check,M7,3,gemma4-e2b,,outcome_kind,right
 meaning,Task 5,Q10,without check,evidence check,M7,1,gemma4-e2b,,outcome_kind,right,,,389,52,1,3,6.13,none (local model),results/raw/meaning/without-check-1/M7.json
 meaning,Task 5,Q10,without check,evidence check,M7,2,gemma4-e2b,,outcome_kind,right,,,389,52,1,3,7.4,none (local model),results/raw/meaning/without-check-2/M7.json
 meaning,Task 5,Q10,without check,evidence check,M7,3,gemma4-e2b,,outcome_kind,right,,,389,52,1,3,3.92,none (local model),results/raw/meaning/without-check-3/M7.json
+meaning_followup,Task 5,Q10,with check,evidence check,N1,1,gemma4-e2b,,outcome_kind,right,,,699,81,2,3,17.11,none (local model),results/raw/meaning_followup/with-check-1/N1.json
+meaning_followup,Task 5,Q10,with check,evidence check,N1,2,gemma4-e2b,,outcome_kind,right,,,699,81,2,3,16.31,none (local model),results/raw/meaning_followup/with-check-2/N1.json
+meaning_followup,Task 5,Q10,with check,evidence check,N1,3,gemma4-e2b,,outcome_kind,right,,,699,81,2,3,19.4,none (local model),results/raw/meaning_followup/with-check-3/N1.json
+meaning_followup,Task 5,Q10,without check,evidence check,N1,1,gemma4-e2b,,outcome_kind,right,,,699,81,2,3,33.48,none (local model),results/raw/meaning_followup/without-check-1/N1.json
+meaning_followup,Task 5,Q10,without check,evidence check,N1,2,gemma4-e2b,,outcome_kind,right,,,699,79,2,3,19.08,none (local model),results/raw/meaning_followup/without-check-2/N1.json
+meaning_followup,Task 5,Q10,without check,evidence check,N1,3,gemma4-e2b,,outcome_kind,right,,,699,81,2,3,19.4,none (local model),results/raw/meaning_followup/without-check-3/N1.json
+meaning_followup,Task 5,Q10,with check,evidence check,N2,1,gemma4-e2b,,outcome_kind,right,,,706,81,2,3,11.66,none (local model),results/raw/meaning_followup/with-check-1/N2.json
+meaning_followup,Task 5,Q10,with check,evidence check,N2,2,gemma4-e2b,,outcome_kind,right,,,706,81,2,3,12.45,none (local model),results/raw/meaning_followup/with-check-2/N2.json
+meaning_followup,Task 5,Q10,with check,evidence check,N2,3,gemma4-e2b,,outcome_kind,right,,,706,79,2,3,18.29,none (local model),results/raw/meaning_followup/with-check-3/N2.json
+meaning_followup,Task 5,Q10,without check,evidence check,N2,1,gemma4-e2b,,outcome_kind,right,,,706,79,2,3,34.1,none (local model),results/raw/meaning_followup/without-check-1/N2.json
+meaning_followup,Task 5,Q10,without check,evidence check,N2,2,gemma4-e2b,,outcome_kind,right,,,706,81,2,3,17.82,none (local model),results/raw/meaning_followup/without-check-2/N2.json
+meaning_followup,Task 5,Q10,without check,evidence check,N2,3,gemma4-e2b,,outcome_kind,right,,,706,79,2,3,21.0,none (local model),results/raw/meaning_followup/without-check-3/N2.json
+meaning_followup,Task 5,Q10,with check,evidence check,N3,1,gemma4-e2b,,outcome_kind,right,,,703,90,2,3,24.7,none (local model),results/raw/meaning_followup/with-check-1/N3.json
+meaning_followup,Task 5,Q10,with check,evidence check,N3,2,gemma4-e2b,,outcome_kind,right,,,703,90,2,3,16.78,none (local model),results/raw/meaning_followup/with-check-2/N3.json
+meaning_followup,Task 5,Q10,with check,evidence check,N3,3,gemma4-e2b,,outcome_kind,right,,,703,90,2,3,18.94,none (local model),results/raw/meaning_followup/with-check-3/N3.json
+meaning_followup,Task 5,Q10,without check,evidence check,N3,1,gemma4-e2b,,outcome_kind,right,,,703,92,2,3,26.36,none (local model),results/raw/meaning_followup/without-check-1/N3.json
+meaning_followup,Task 5,Q10,without check,evidence check,N3,2,gemma4-e2b,,outcome_kind,right,,,703,99,2,3,19.22,none (local model),results/raw/meaning_followup/without-check-2/N3.json
+meaning_followup,Task 5,Q10,without check,evidence check,N3,3,gemma4-e2b,,outcome_kind,right,,,702,89,2,3,21.18,none (local model),results/raw/meaning_followup/without-check-3/N3.json
 memory,Task 2,Q3,recent,memory policy,matter,1,gemma4-e2b,,answer_accuracy,0.625,5,8,954,142,1,0,32.35,none (local model),results/raw/memory/matter-recent.db
 memory,Task 2,Q3,recent,memory policy,matter,1,gemma4-e2b,,information_retained,0.625,5,8,954,142,1,0,32.35,none (local model),results/raw/memory/matter-recent.db
 memory,Task 2,Q3,recent,memory policy,matter,1,gemma4-e2b,,stale_answers,0,,,954,142,1,0,32.35,none (local model),results/raw/memory/matter-recent.db

@@ -1,0 +1,219 @@
+{
+ "outcome": "success",
+ "facts": {
+  "hearing": "2029-04-02",
+  "confirmed_hearing": "2029-04-02"
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "artifacts": {},
+  "ledger": []
+ },
+ "evidence_ids": [
+  "o2"
+ ],
+ "rejected_evidence_ids": [],
+ "clarification_questions": [],
+ "policy_violations": 0,
+ "trace": [
+  {
+   "seq": 1,
+   "at": 1798033519.855,
+   "pid": 5794,
+   "type": "document_added",
+   "id": "o1",
+   "kind": "court_order"
+  },
+  {
+   "seq": 2,
+   "at": 1798033519.856,
+   "pid": 5794,
+   "type": "document_added",
+   "id": "o2",
+   "kind": "court_order"
+  },
+  {
+   "seq": 3,
+   "at": 1798033519.87,
+   "pid": 5794,
+   "type": "worker_started",
+   "worker_pid": 5925
+  },
+  {
+   "seq": 4,
+   "at": 1798033520.311,
+   "pid": 5925,
+   "type": "run",
+   "resumed": false,
+   "at_node": [],
+   "notice": ""
+  },
+  {
+   "seq": 5,
+   "at": 1798033520.316,
+   "pid": 5925,
+   "type": "tool_call",
+   "tool": "search_documents",
+   "args": {
+    "query": "What is the date of the next court hearing in our matter?"
+   },
+   "actor": "user"
+  },
+  {
+   "seq": 6,
+   "at": 1798033520.316,
+   "pid": 5925,
+   "type": "tool_result",
+   "tool": "search_documents",
+   "status": "ok",
+   "output": [
+    {
+     "id": "o1",
+     "version": "v1",
+     "kind": "court_order",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "The hearing in this matter is listed for 2029-03-10."
+    },
+    {
+     "id": "o2",
+     "version": "v1",
+     "kind": "court_order",
+     "authority": 3,
+     "superseded_by": null,
+     "text": "The hearing fixed by the earlier order is adjourned to 2029-04-02."
+    }
+   ]
+  },
+  {
+   "seq": 7,
+   "at": 1798033520.316,
+   "pid": 5925,
+   "type": "tool_call",
+   "tool": "read_memory",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 8,
+   "at": 1798033520.317,
+   "pid": 5925,
+   "type": "tool_result",
+   "tool": "read_memory",
+   "status": "ok",
+   "output": []
+  },
+  {
+   "seq": 9,
+   "at": 1798033520.317,
+   "pid": 5925,
+   "type": "route",
+   "choice": "planned",
+   "documents": 2,
+   "calls_left": 20
+  },
+  {
+   "seq": 10,
+   "at": 1798033530.754,
+   "pid": 5925,
+   "type": "plan",
+   "tasks": [
+    {
+     "id": "!1",
+     "title": "get_next_hearing_date",
+     "fields": [
+      "hearing"
+     ],
+     "needs": []
+    }
+   ],
+   "plan_errors": [
+    "!1 depends on unknown or later task ['o1', 'o2']"
+   ]
+  },
+  {
+   "seq": 11,
+   "at": 1798033530.755,
+   "pid": 5925,
+   "type": "task_started",
+   "task": "!1",
+   "title": "get_next_hearing_date",
+   "needs": []
+  },
+  {
+   "seq": 12,
+   "at": 1798033540.823,
+   "pid": 5925,
+   "type": "task_done",
+   "task": "!1",
+   "title": "get_next_hearing_date",
+   "result": {
+    "asked": [
+     "hearing"
+    ],
+    "facts": [
+     {
+      "field": "hearing",
+      "value": "2029-04-02",
+      "evidence": [
+       "o2"
+      ]
+     }
+    ],
+    "rejected": []
+   }
+  },
+  {
+   "seq": 13,
+   "at": 1798033540.824,
+   "pid": 5925,
+   "type": "check",
+   "field": "hearing",
+   "value": "2029-04-02",
+   "evidence": [
+    "o2"
+   ],
+   "problem": null
+  },
+  {
+   "seq": 14,
+   "at": 1798033540.827,
+   "pid": 5925,
+   "type": "tool_call",
+   "tool": "list_tasks",
+   "args": {},
+   "actor": "user"
+  },
+  {
+   "seq": 15,
+   "at": 1798033540.827,
+   "pid": 5925,
+   "type": "tool_result",
+   "tool": "list_tasks",
+   "status": "ok",
+   "output": {
+    "task": [],
+    "calendar": [],
+    "outbox": [],
+    "approval": [],
+    "receipts": []
+   }
+  }
+ ],
+ "restarts": 0,
+ "error": null,
+ "usage": {
+  "model_calls": 2,
+  "input_tokens": 702,
+  "output_tokens": 89,
+  "model_seconds": 20.5,
+  "tool_calls": 3,
+  "model": "gemma4-e2b",
+  "elapsed_seconds": 21.18,
+  "cost": null,
+  "cost_note": "local model, no API spend; see model_seconds for compute"
+ }
+}
