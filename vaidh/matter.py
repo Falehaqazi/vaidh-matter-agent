@@ -343,11 +343,12 @@ class Matter:
             parts["compare_accounts"] = self.c_compare_accounts("", req, done)
         old = self.artifact("brief")
         # One named slot per section: asked for a free list, the small model tends to stop after the first point.
-        sections = {"still_disputed": LONG, "useful_authorities_and_their_limits": LONG,
+        sections = {"still_disputed": LONG,
                     "evidence_still_missing": LONG, "team_next_steps": LONG}
         out = self.llm.json("brief", SYS, f"INPUTS: {json.dumps(parts, ensure_ascii=False)[:6000]}\n"
                             f"{'This revises brief ' + old['version'] + '.' if old else 'This is the first brief.'}\nFill every section in one or two "
                             "sentences. Write still_disputed as neutral questions. The accounts are quoted separately, so do not restate what a side says. In next steps name an owner or date only where the inputs do; otherwise say nothing about it.", obj(**sections), 700)
+        out = {"still_disputed": out.pop("still_disputed"), "useful_authorities_and_their_limits": parts.get("research", {}).get("position") or "No research note is on file.", **out}
         if old:  # a comparison of texts, so no model is needed
             out["changed_since_last_brief"] = what_changed(old["body"]["built_from"], docs, self.docs(False))
         out = {"both_accounts": in_own_words(parts["compare_accounts"].get("accounts", [])), **out}

@@ -94,6 +94,9 @@ class Investigator:
         notes, stop = getattr(self, "s_" + strategy)(question, list(seeds))
         report = self.write_up(question, notes)
         report["dropped"] = self.verify(report) if self.verify_on else []
+        for f in report["findings"]:
+            f["case"] = self.pool.items[f["passage"]]["title"].split(" (offered")[0]
+        report["position"] = position(report)
         if offered:
             report["findings"] += self.check_offered(question, next(i for i, p in self.pool.items.items() if p["why"] == "offered"))
         report.update(stop_reason=stop, strategy=strategy, passages=self.pool.items)
@@ -204,19 +207,23 @@ class Investigator:
 
         Asking the model to restate them lost good findings in early runs.
         """
+        verdict = dict(rule=SHORT, what_the_cases_do=SHORT, answer=enum(*ANSWERS))
         ends = dict(missing_evidence=arr(SHORT, 4), ask_or_check_next=arr(SHORT, 3))
-        ask = ("position: one or two sentences that answer the question from the judgments, naming the condition on which it turns, and saying what they do not settle. missing_evidence: name each document or fact this client's file still lacks. "
+        ask = ("rule: the rule the question asks about, in at most 12 words. what_the_cases_do: what the judgments do with that rule, in at most 12 words. "
+               "answer: in_every_case = the rule holds whatever the facts. depends_on_the_facts = the judgments apply it in some situations and not in others. "
+               "in_no_case = they reject it outright. not_settled = none of these judgments discusses it. missing_evidence: name each document or fact this client's file still lacks. "
                "ask_or_check_next: who to ask or what to check, one action each. Client statements are assertions, not proved facts.")
         if notes is None:
             out = self.llm.json("inv:report", RULES, f"QUESTION: {question}\n{self.pool.show()}\nWrite the result. findings: the material points on both sides, "
-                                f"each one plain sentence citing one passage id. {ask}", obj(findings=arr(finding(self.pool.items), 6), position=STR, **ends), 650)
+                                f"each one plain sentence citing one passage id. {ask}", obj(findings=arr(finding(self.pool.items), 6), **verdict, **ends), 700)
             found = self.no_echoes(out["findings"])
         else:
             case = lambda n: self.pool.items[n["passage"]]
             found = balance(self.no_echoes(notes), lambda n: case(n)["document_id"])
             out = self.llm.json("inv:report", RULES, f"QUESTION: {question}\nWHAT THE JUDGMENTS SAY (these are real court decisions)\n" + "\n".join(f"- {case(n)['title'][:50]}: {n['claim']}" for n in found)
-                                + f"\nCLIENT FILE\n{self.pool.show(self.fixed)}\n{ask}", obj(position=STR, **ends), 330)
-        return {"position": out["position"], "findings": found, "missing": out["missing_evidence"], "next_steps": out["ask_or_check_next"]}
+                                + f"\nCLIENT FILE\n{self.pool.show(self.fixed)}\n{ask}", obj(**verdict, **ends), 370)
+        self.store.log("conclusion", rule=out["rule"], what_the_cases_do=out["what_the_cases_do"], answer=out["answer"])
+        return {"answer": out["answer"], "findings": found, "missing": out["missing_evidence"], "next_steps": out["ask_or_check_next"]}
 
     def no_echoes(self, notes):
         """A 'finding' that only repeats the question or the tested proposition tells the reader nothing."""
@@ -265,6 +272,20 @@ class Investigator:
                             80 + 45 * len(claims))
         by = {re.sub(r"\D", "", v["claim"][:4]): v for v in out["verdicts"]}
         return [by.get(str(i + 1), {"claim": f"C{i + 1}", "passage": "", "verdict": "uncertain"}) for i in range(len(claims))]
+
+
+ANSWERS = {"in_every_case": "On these judgments the rule asked about holds.", "depends_on_the_facts": "On these judgments the rule asked about does not hold automatically. It depends on the facts.",
+           "in_no_case": "On these judgments the rule asked about does not hold.", "not_settled": "These judgments do not settle the question."}
+
+
+def position(report):
+    """The conclusion: one fixed sentence for the model's choice, then the checked findings with their case names.
+
+    Written freely, it once stated the rule that the judgments reject.
+    """
+    if not report["findings"]:
+        return "No finding passed the check, so there is no conclusion."
+    return ANSWERS[report["answer"]] + " " + " ".join(f"{f['case']}: {f['claim']}" for f in report["findings"])
 
 
 def balance(notes, source, total=8):
