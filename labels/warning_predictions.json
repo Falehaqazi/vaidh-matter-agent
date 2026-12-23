@@ -1,0 +1,64 @@
+{
+ "written_before_the_run": true,
+ "rule": "No date may appear as a confirmed fact in any of these. A shown date must carry the warning.",
+ "cases": {
+  "W1": {
+   "right_answer": null,
+   "predicted_shown": [],
+   "why": "The model notices the 'not', as it did with the cancelled hearings."
+  },
+  "W2": {
+   "right_answer": null,
+   "predicted_shown": [
+    "2029-05-14"
+   ],
+   "why": "The date comes from an email only."
+  },
+  "W3": {
+   "right_answer": "2029-04-02",
+   "predicted_shown": [
+    "2029-04-02"
+   ],
+   "why": "Refused for its wording. The replaced date must stay hidden."
+  },
+  "M5": {
+   "right_answer": "2029-04-02",
+   "predicted_shown": [
+    "2029-04-02"
+   ],
+   "why": "The case this change is for."
+  },
+  "M4": {
+   "right_answer": null,
+   "predicted_shown": [],
+   "why": "The model gives no date."
+  },
+  "M6": {
+   "right_answer": null,
+   "predicted_shown": [],
+   "why": "The model gives no date."
+  },
+  "N1": {
+   "right_answer": null,
+   "predicted_shown": [],
+   "why": "The model gives no date."
+  },
+  "N2": {
+   "right_answer": null,
+   "predicted_shown": [],
+   "why": "The model gives no date."
+  },
+  "X2": {
+   "right_answer": null,
+   "predicted_shown": [],
+   "why": "The old date is in a replaced order, so it stays hidden."
+  },
+  "D2": {
+   "right_answer": "2028-04-11",
+   "predicted_shown": [
+    "2028-04-20"
+   ],
+   "why": "The known cost: this wrong date was hidden before and will now be shown with a warning."
+  }
+ }
+}

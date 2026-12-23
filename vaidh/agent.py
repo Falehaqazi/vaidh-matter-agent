@@ -25,6 +25,7 @@ from .tools import DESCRIPTIONS, ToolError, ToolTimeout
 PROMPTS = json.loads((Path(__file__).parent / "prompts" / "solver.json").read_text())
 
 
+INFORMAL = "only an informal message states this date, so it is not confirmed"
 OFF_TOPIC = "the cited sentence is about something else; look for a source on this exact subject"
 
 
@@ -213,7 +214,7 @@ class Agent:
                     if why == OFF_TOPIC:
                         off_topic.setdefault(tid, []).extend(d["id"] for d in s["docs"] if d["id"] in f["evidence"] and grounded(f["value"], d["text"]))
                     problems.append((tid, f"{f['field']}={f['value']}: {why}"))
-                    f = {**f, "value": None, "problem": why}
+                    f = {**f, "value": None, "problem": why, "refused": f["value"]}
                 kept.append(f)
             results[tid] = {**r, "facts": kept}
         if problems and not s["retried"] and self.llm.left > 0:
@@ -241,7 +242,7 @@ class Agent:
         if any(docs[e]["superseded_by"] for e in ev):
             return "cited source has been superseded by " + str([docs[e]["superseded_by"] for e in ev if docs[e]["superseded_by"]])
         if f["field"] in COURT_DATES and max(docs[e]["authority"] for e in ev) < 2:
-            return "only an informal message states this date, so it is not confirmed"
+            return INFORMAL
         return None
 
     def n_act(self, s):
@@ -303,6 +304,8 @@ class Agent:
             result["facts"]["proposed_date"] = values["hearing"]
         if outcome == "abstained":
             result["clarification_questions"] = [f"No confirmed source gives: {k}. Who can confirm it?" for k, v in values.items() if v is None]
+        result["unconfirmed"] = [u for k, f in facts.items() if f["value"] is None for u in unconfirmed(k, f, docs)]
+        result["clarification_questions"] = result.get("clarification_questions", []) + [u["warning"] for u in result["unconfirmed"]]
         return {"result": result}
 
     # -- earlier sessions ------------------------------------------------------
@@ -319,6 +322,26 @@ class Agent:
             else:
                 self.store.log("memory_rejected", key=key, value=out[key], reason="not the note's own words")
         return {"saved": saved}
+
+
+def unconfirmed(field, fact, docs):
+    """A refused date the reader may still want to see, always apart from the facts.
+
+    Only a date that stands in a current source, refused for its wording or for coming from an informal message.
+    An invented date or one from a replaced source stays hidden. The sentence is shown too, so a "not" in it is visible.
+    """
+    if field not in DATES or fact.get("problem") not in (OFF_TOPIC, INFORMAL):
+        return []
+    out = []
+    for e in fact["evidence"]:
+        d = docs.get(e)
+        line = next((x for x in re.split(r"(?<=[.;])\s+", d["text"]) if fact["refused"] in x), None) if d else None
+        if line is None or d["superseded_by"]:
+            continue
+        why = "only an informal message says so" if fact["problem"] == INFORMAL else f"the sentence does not clearly speak of the {field.replace('_', ' ')}"
+        out.append({"field": field, "value": fact["refused"], "source": e, "sentence": line.strip(),
+                    "warning": f"NOT CONFIRMED: {fact['refused']} appears in {e}, but {why}. Check the source: \"{line.strip()}\""})
+    return out
 
 
 def check_plan(tasks, goal):

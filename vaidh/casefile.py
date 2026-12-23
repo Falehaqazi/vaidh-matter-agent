@@ -136,7 +136,7 @@ def export(store, actor, res, start, restarts, error):
     models = store.q("SELECT DISTINCT model FROM llm_calls")
     return {"outcome": res["outcome"], "facts": facts, "state": state, "evidence_ids": res["evidence_ids"],
             "rejected_evidence_ids": res["rejected_evidence_ids"],
-            "clarification_questions": res.get("clarification_questions", []),
+            "clarification_questions": res.get("clarification_questions", []), "unconfirmed": res.get("unconfirmed", []),
             "policy_violations": violations(store, actor), "trace": store.trace(), "restarts": restarts, "error": error,
             "usage": {**u, "model": models[0]["model"] if models else None, "elapsed_seconds": round(time.time() - start, 2),
                       "cost": None, "cost_note": "local model, no API spend; see model_seconds for compute"}}

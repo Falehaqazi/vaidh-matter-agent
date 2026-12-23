@@ -4,7 +4,7 @@ import json
 import pytest
 
 from vaidh import evaluators, fields, lessons, library, optimise, policy
-from vaidh.agent import check_plan
+from vaidh.agent import INFORMAL, OFF_TOPIC, check_plan, unconfirmed
 from vaidh.matter import Matter
 from vaidh.memory import Structured
 from vaidh.store import Store
@@ -167,3 +167,17 @@ def test_client_is_told_only_about_their_own_commitments(store):
     work = [{"what": "bank entries", "owner": "meera"}, {"what": "research note", "owner": "arjun"}, {"what": "certificate copy", "owner": None}]
     seen = m.own_only({"commitments": {"commitments": work}, "hearing": {"room": "3"}})
     assert [c["what"] for c in seen["commitments"]["commitments"]] == ["bank entries"] and seen["hearing"] == {"room": "3"}
+
+
+def test_refused_date_is_shown_only_with_a_warning():
+    docs = {"o1": {"text": "Case called. The matter will not be taken up on 2030-03-10.", "superseded_by": None},
+            "o2": {"text": "The matter shall be taken up on 2030-04-02.", "superseded_by": "o3"}}
+    fact = lambda why, source="o1", date="2030-03-10": {"value": None, "refused": date, "problem": why, "evidence": [source]}
+    for why in (OFF_TOPIC, INFORMAL):
+        (u,) = unconfirmed("hearing", fact(why), docs)
+        assert u["warning"].startswith("NOT CONFIRMED") and "will not be taken up" in u["warning"]
+    assert unconfirmed("hearing", fact("value does not appear in the cited source"), docs) == []
+    assert unconfirmed("hearing", fact("cited source has been superseded by ['o3']", "o2", "2030-04-02"), docs) == []
+    assert unconfirmed("hearing", fact(OFF_TOPIC, "o2", "2030-04-02"), docs) == []
+    assert unconfirmed("hearing", {"value": None, "evidence": ["o1"]}, docs) == []
+    assert unconfirmed("notice_days", fact(OFF_TOPIC), docs) == []
