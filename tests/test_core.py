@@ -6,7 +6,7 @@ import pytest
 from vaidh import evaluators, fields, lessons, library, optimise, policy
 from vaidh.agent import CALLED_OFF, INFORMAL, OFF_TOPIC, check_plan, unconfirmed
 from vaidh.investigate import Investigator, balance
-from vaidh.matter import Matter, in_own_words, paragraphs
+from vaidh.matter import Matter, in_own_words, paragraphs, what_changed
 from vaidh.memory import Structured
 from vaidh.store import Store
 from vaidh.tools import Toolbox, ToolError, ToolTimeout
@@ -215,3 +215,12 @@ def test_a_large_pile_of_passages_is_judged_in_batches(tmp_path):
     inv = Investigator(Store(tmp_path / "x.db"), Scripted())
     inv.pool.items = {f"P{i}": {"title": "t", "text": ("needle " if i == 1 else "") + "hay " * 1000} for i in range(9)}
     assert inv.judge(["a claim"])[0]["verdict"] == "supported"
+
+
+def test_what_changed_names_the_paragraph_and_both_texts():
+    d = lambda id, v, text: {"id": id, "version": v, "body": {"text": text}}
+    old, new = d("reply", "v1", "REPLY\nR1. Same.\nR2. Paid on 28 March."), d("reply", "v2", "REPLY\nR1. Same.\nR2. Paid on 30 March.")
+    note = d("notice", "v1", "NOTICE 7\nListed.")
+    said = what_changed(["reply:v1"], [new, note], [old, new, note])
+    assert said == 'reply:v2 [R2] now says "Paid on 30 March." Before: "Paid on 28 March." New on file: NOTICE 7 (notice:v1).'
+    assert what_changed(["reply:v2"], [new], [old, new]) == "No source has changed."

@@ -344,10 +344,12 @@ class Matter:
         old = self.artifact("brief")
         # One named slot per section: asked for a free list, the small model tends to stop after the first point.
         sections = {"still_disputed": LONG, "useful_authorities_and_their_limits": LONG,
-                    "evidence_still_missing": LONG, "team_next_steps": LONG, **({"changed_since_last_brief": LONG} if old else {})}
+                    "evidence_still_missing": LONG, "team_next_steps": LONG}
         out = self.llm.json("brief", SYS, f"INPUTS: {json.dumps(parts, ensure_ascii=False)[:6000]}\n"
                             f"{'This revises brief ' + old['version'] + '.' if old else 'This is the first brief.'}\nFill every section in one or two "
                             "sentences. Write still_disputed as neutral questions. The accounts are quoted separately, so do not restate what a side says. In next steps name an owner or date only where the inputs do; otherwise say nothing about it.", obj(**sections), 700)
+        if old:  # a comparison of texts, so no model is needed
+            out["changed_since_last_brief"] = what_changed(old["body"]["built_from"], docs, self.docs(False))
         out = {"both_accounts": in_own_words(parts["compare_accounts"].get("accounts", [])), **out}
         out = {"points": [f"{i + 1}. {k.replace('_', ' ').capitalize()}: {v}" for i, (k, v) in enumerate((k, v) for k, v in out.items() if v)], "sections": out}
         self.save_artifact("brief", {"kind": "brief", **out}, docs)
@@ -506,6 +508,24 @@ def title(text):
 
 def in_own_words(accounts):
     return "\n".join(f"{x['title']} ({x['source']}): " + " ".join(f'[{s.split(" ", 1)[0]}] "{s.split(" ", 1)[1]}"' for s in x["says"]) for x in accounts)
+
+
+def what_changed(built_from, docs, every):
+    """Which sources are new since an artifact was built, and which paragraphs of a replaced one read differently."""
+    was = {d["id"]: d for d in every if ref(d) in built_from}
+    out = []
+    for d in docs:
+        if ref(d) in built_from:
+            continue
+        old = was.get(d["id"])
+        if not old:
+            out.append(f"New on file: {title(d['body']['text'])} ({ref(d)}).")
+            continue
+        before = dict(paragraphs(old["body"]["text"]))
+        for n, t in paragraphs(d["body"]["text"]):
+            if before.get(n) != t:
+                out.append(f'{ref(d)} [{n}] now says "{t}"' + (f' Before: "{before[n]}"' if n in before else ""))
+    return " ".join(out) or "No source has changed."
 
 
 def overlap(a, b):
