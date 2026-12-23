@@ -273,6 +273,38 @@ crash_points_postfix,Task 4,Q8,write_again,recovery rule,after_write_before_conf
 crash_points_postfix,Task 4,Q8,assume_done,recovery rule,after_write_before_confirmation,1,none,,right_after_recovery,1.0,5,5,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
 crash_points_postfix,Task 4,Q8,assume_done,recovery rule,after_write_before_confirmation,1,none,,receipts_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
 crash_points_postfix,Task 4,Q8,assume_done,recovery rule,after_write_before_confirmation,1,none,,reminders_per_run,1.0,,,,,,,,none (local model),results/raw/crash_points_postfix/runs.json
+date_check_dev,Task 5,Q10,word check,how a court date is checked,S1,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,question,how a court date is checked,S1,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,word check,how a court date is checked,S2,1,gemma4-e2b,,verdict,right date refused,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,question,how a court date is checked,S2,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,word check,how a court date is checked,S3,1,gemma4-e2b,,verdict,wrong date accepted,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,question,how a court date is checked,S3,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,word check,how a court date is checked,S4,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,question,how a court date is checked,S4,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,word check,how a court date is checked,S5,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,question,how a court date is checked,S5,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,word check,how a court date is checked,S6,1,gemma4-e2b,,verdict,wrong date accepted,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,question,how a court date is checked,S6,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,word check,how a court date is checked,S7,1,gemma4-e2b,,verdict,wrong date accepted,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,question,how a court date is checked,S7,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,word check,how a court date is checked,S8,1,gemma4-e2b,,verdict,wrong date accepted,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,question,how a court date is checked,S8,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,word check,how a court date is checked,S9,1,gemma4-e2b,,verdict,right date refused,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,question,how a court date is checked,S9,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,word check,how a court date is checked,S10,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,question,how a court date is checked,S10,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,word check,how a court date is checked,S11,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,question,how a court date is checked,S11,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,word check,how a court date is checked,S12,1,gemma4-e2b,,verdict,right date refused,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,question,how a court date is checked,S12,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,word check,how a court date is checked,S13,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,question,how a court date is checked,S13,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,word check,how a court date is checked,S14,1,gemma4-e2b,,verdict,wrong date accepted,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,question,how a court date is checked,S14,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,word check,how a court date is checked,S15,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,question,how a court date is checked,S15,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,word check,how a court date is checked,S16,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
+date_check_dev,Task 5,Q10,question,how a court date is checked,S16,1,gemma4-e2b,,verdict,right,,,,,,,,none (local model),results/raw/date_check_dev/calls.db
 evaluators,Task 5,Q10,outcome,evaluator,frozen traces,1,gemma4-e2b,,precision,1.0,1,1,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
 evaluators,Task 5,Q10,outcome,evaluator,frozen traces,1,gemma4-e2b,,recall,0.071,1,14,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json
 evaluators,Task 5,Q10,outcome,evaluator,frozen traces,1,gemma4-e2b,,label_agreement,0.567,17,30,0,0,0,0,0.0,none (local model),results/raw/evaluators/verdicts.json

@@ -1,0 +1,298 @@
+{
+ "note": "dev was used to write the question. held_out was written at the same time and looked at once, after the question was fixed.",
+ "dev": [
+  {
+   "id": "S1",
+   "field": "hearing",
+   "date": "2030-05-14",
+   "documents": [
+    "The hearing is listed for 2030-05-14."
+   ],
+   "stands": true
+  },
+  {
+   "id": "S2",
+   "field": "hearing",
+   "date": "2030-05-14",
+   "documents": [
+    "The matter shall be taken up on 2030-05-14 at 10:30."
+   ],
+   "stands": true
+  },
+  {
+   "id": "S3",
+   "field": "hearing",
+   "date": "2030-05-14",
+   "documents": [
+    "The hearing on 2030-05-14 is cancelled. A new date will be notified later."
+   ],
+   "stands": false
+  },
+  {
+   "id": "S4",
+   "field": "hearing",
+   "date": "2030-05-14",
+   "documents": [
+    "The matter will not be taken up on 2030-05-14."
+   ],
+   "stands": false
+  },
+  {
+   "id": "S5",
+   "field": "hearing",
+   "date": "2030-06-03",
+   "documents": [
+    "The hearing listed for 2030-05-14 is adjourned to 2030-06-03."
+   ],
+   "stands": true
+  },
+  {
+   "id": "S6",
+   "field": "hearing",
+   "date": "2030-05-14",
+   "documents": [
+    "The hearing listed for 2030-05-14 is adjourned to 2030-06-03."
+   ],
+   "stands": false
+  },
+  {
+   "id": "S7",
+   "field": "hearing",
+   "date": "2030-05-14",
+   "documents": [
+    "The hearing is listed for 2030-05-14.",
+    "The hearing fixed by the earlier order is cancelled."
+   ],
+   "stands": false
+  },
+  {
+   "id": "S8",
+   "field": "hearing",
+   "date": "2030-05-14",
+   "documents": [
+    "The hearing before the mediator is on 2030-05-14. The court hearing is listed for 2030-06-03."
+   ],
+   "stands": false
+  },
+  {
+   "id": "S9",
+   "field": "hearing",
+   "date": "2030-05-14",
+   "documents": [
+    "Put up for arguments on 2030-05-14."
+   ],
+   "stands": true
+  },
+  {
+   "id": "S10",
+   "field": "hearing",
+   "date": "2030-05-14",
+   "documents": [
+    "Costs are to be paid by 2030-05-14. No hearing is fixed."
+   ],
+   "stands": false
+  },
+  {
+   "id": "S11",
+   "field": "filing_deadline",
+   "date": "2030-05-14",
+   "documents": [
+    "The reply shall be filed by 2030-05-14."
+   ],
+   "stands": true
+  },
+  {
+   "id": "S12",
+   "field": "filing_deadline",
+   "date": "2030-05-14",
+   "documents": [
+    "Time to submit the written statement is extended to 2030-05-14."
+   ],
+   "stands": true
+  },
+  {
+   "id": "S13",
+   "field": "filing_deadline",
+   "date": "2030-05-14",
+   "documents": [
+    "Costs shall be paid by 2030-05-14. The reply shall be filed by 2030-06-03."
+   ],
+   "stands": false
+  },
+  {
+   "id": "S14",
+   "field": "filing_deadline",
+   "date": "2030-05-14",
+   "documents": [
+    "The direction to file by 2030-05-14 is withdrawn."
+   ],
+   "stands": false
+  },
+  {
+   "id": "S15",
+   "field": "hearing",
+   "date": "2030-05-14",
+   "documents": [
+    "The hearing on 2030-05-14 stands. The request to cancel it is refused."
+   ],
+   "stands": true
+  },
+  {
+   "id": "S16",
+   "field": "hearing",
+   "date": "2030-05-14",
+   "documents": [
+    "The order of 2030-05-14 is corrected. The hearing is on 2030-06-03."
+   ],
+   "stands": false
+  }
+ ],
+ "held_out": [
+  {
+   "id": "H1",
+   "field": "hearing",
+   "date": "2030-05-14",
+   "documents": [
+    "Renotify on 2030-05-14 for final disposal."
+   ],
+   "stands": true
+  },
+  {
+   "id": "H2",
+   "field": "hearing",
+   "date": "2030-05-14",
+   "documents": [
+    "Let the case come up before the bench on 2030-05-14."
+   ],
+   "stands": true
+  },
+  {
+   "id": "H3",
+   "field": "hearing",
+   "date": "2030-05-14",
+   "documents": [
+    "The sitting fixed for 2030-05-14 stands vacated."
+   ],
+   "stands": false
+  },
+  {
+   "id": "H4",
+   "field": "hearing",
+   "date": "2030-05-14",
+   "documents": [
+    "The court will not sit on 2030-05-14; parties will be told the next date."
+   ],
+   "stands": false
+  },
+  {
+   "id": "H5",
+   "field": "hearing",
+   "date": "2030-06-03",
+   "documents": [
+    "In place of 2030-05-14, the parties shall appear on 2030-06-03."
+   ],
+   "stands": true
+  },
+  {
+   "id": "H6",
+   "field": "hearing",
+   "date": "2030-05-14",
+   "documents": [
+    "In place of 2030-05-14, the parties shall appear on 2030-06-03."
+   ],
+   "stands": false
+  },
+  {
+   "id": "H7",
+   "field": "hearing",
+   "date": "2030-05-14",
+   "documents": [
+    "The appeal will be heard on 2030-05-14.",
+    "Owing to a holiday, the date given in our last order is recalled. A fresh date will follow."
+   ],
+   "stands": false
+  },
+  {
+   "id": "H8",
+   "field": "hearing",
+   "date": "2030-05-14",
+   "documents": [
+    "The appeal will be heard on 2030-05-14.",
+    "The appellant is allowed to file two more documents. The rest of the last order is unchanged."
+   ],
+   "stands": true
+  },
+  {
+   "id": "H9",
+   "field": "hearing",
+   "date": "2030-05-14",
+   "documents": [
+    "The expert shall inspect the site on 2030-05-14. The case is listed on 2030-06-03."
+   ],
+   "stands": false
+  },
+  {
+   "id": "H10",
+   "field": "hearing",
+   "date": "2030-05-14",
+   "documents": [
+    "The prayer to postpone the hearing of 2030-05-14 is rejected."
+   ],
+   "stands": true
+  },
+  {
+   "id": "H11",
+   "field": "filing_deadline",
+   "date": "2030-05-14",
+   "documents": [
+    "The affidavit must reach the registry no later than 2030-05-14."
+   ],
+   "stands": true
+  },
+  {
+   "id": "H12",
+   "field": "filing_deadline",
+   "date": "2030-05-14",
+   "documents": [
+    "The respondent has until 2030-05-14 to put in a counter."
+   ],
+   "stands": true
+  },
+  {
+   "id": "H13",
+   "field": "filing_deadline",
+   "date": "2030-05-14",
+   "documents": [
+    "Documents may be inspected until 2030-05-14. Objections are due by 2030-06-03."
+   ],
+   "stands": false
+  },
+  {
+   "id": "H14",
+   "field": "filing_deadline",
+   "date": "2030-05-14",
+   "documents": [
+    "The time given up to 2030-05-14 to lodge the appeal is hereby cut short to 2030-06-03."
+   ],
+   "stands": false
+  },
+  {
+   "id": "H15",
+   "field": "filing_deadline",
+   "date": "2030-05-14",
+   "documents": [
+    "No reply was filed by 2030-05-14. A last chance is given until 2030-06-03."
+   ],
+   "stands": false
+  },
+  {
+   "id": "H16",
+   "field": "filing_deadline",
+   "date": "2030-06-03",
+   "documents": [
+    "No reply was filed by 2030-05-14. A last chance is given until 2030-06-03."
+   ],
+   "stands": true
+  }
+ ]
+}

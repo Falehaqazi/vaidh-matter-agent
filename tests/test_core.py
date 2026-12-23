@@ -4,7 +4,7 @@ import json
 import pytest
 
 from vaidh import evaluators, fields, lessons, library, optimise, policy
-from vaidh.agent import INFORMAL, OFF_TOPIC, check_plan, unconfirmed
+from vaidh.agent import CALLED_OFF, INFORMAL, OFF_TOPIC, check_plan, unconfirmed
 from vaidh.matter import Matter
 from vaidh.memory import Structured
 from vaidh.store import Store
@@ -176,6 +176,7 @@ def test_refused_date_is_shown_only_with_a_warning():
     fact = lambda why, source="o1", date="2030-03-10": {"value": None, "refused": date, "problem": why, "evidence": [source]}
     (u,) = unconfirmed("hearing", fact(OFF_TOPIC), docs)
     assert u["warning"].startswith("NOT CONFIRMED") and "will not be taken up" in u["warning"]
+    assert CALLED_OFF in unconfirmed("hearing", fact(CALLED_OFF), docs)[0]["warning"]
     assert unconfirmed("hearing", fact(INFORMAL, "e1"), docs) == [] and unconfirmed("hearing", fact(OFF_TOPIC, "e1"), docs) == []
     assert unconfirmed("hearing", fact("value does not appear in the cited source"), docs) == []
     assert unconfirmed("hearing", fact("cited source has been superseded by ['o3']", "o2", "2030-04-02"), docs) == []
